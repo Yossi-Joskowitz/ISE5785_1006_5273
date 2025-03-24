@@ -1,0 +1,28 @@
+package geometries;
+
+import primitives.*;
+
+/**
+ * Sphere class represents a 3D sphere.
+ */
+public class Sphere extends RadialGeometry {
+
+    /** Center point of the sphere */
+    private final Point center;
+
+    /**
+     * Sphere constructor that initializes the center and radius.
+     * @param center the center of the sphere
+     * @param radius the radius of the sphere
+     */
+    public Sphere(Point center, double radius) {
+        super(radius); // Call the constructor of RadialGeometry
+        this.center = center;
+    }
+
+
+    @Override
+    public Vector getNormal(Point point) {
+        return null;
+    }
+}
