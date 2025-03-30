@@ -7,11 +7,14 @@ import primitives.*;
  */
 public class Sphere extends RadialGeometry {
 
-    /** Center point of the sphere */
+    /**
+     * Center point of the sphere
+     */
     private final Point center;
 
     /**
      * Sphere constructor that initializes the center and radius.
+     *
      * @param center the center of the sphere
      * @param radius the radius of the sphere
      */

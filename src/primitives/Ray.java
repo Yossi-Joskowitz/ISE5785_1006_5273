@@ -19,7 +19,7 @@ public class Ray {
     /**
      * Constructor to initialize a ray with a given point and direction vector.
      *
-     * @param p The starting point of the ray.
+     * @param p         The starting point of the ray.
      * @param direction The direction vector of the ray.
      * @throws IllegalArgumentException if the direction vector is a zero vector.
      */

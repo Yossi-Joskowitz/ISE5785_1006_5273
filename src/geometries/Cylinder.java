@@ -2,13 +2,15 @@ package geometries;
 
 import primitives.*;
 
+import static primitives.Util.alignZero;
+
 /**
  * This class represents a cylinder in 3D space, defined by a height and a central axis (ray).
  */
 public class Cylinder extends Tube {
 
     /**
-     *  The height of the cylinder
+     * The height of the cylinder
      */
     private final double height;
 
@@ -18,12 +20,12 @@ public class Cylinder extends Tube {
      *
      * @param height The height of the cylinder.
      * @param radius The radius of the cylinder.
-     * @param axis The central axis of the cylinder.
+     * @param axis   The central axis of the cylinder.
      * @throws IllegalArgumentException If the height is less than or equal to zero.
      */
-    public Cylinder(double height,double radius, Ray axis) {
+    public Cylinder(double height, double radius, Ray axis) {
         super(radius, axis);
-        if (height <= 0) {
+        if (alignZero(height) <= 0) {
             throw new IllegalArgumentException("The height must be greater than zero.");
         }
         this.height = height;

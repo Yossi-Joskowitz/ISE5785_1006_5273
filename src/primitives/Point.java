@@ -5,10 +5,14 @@ package primitives;
  */
 public class Point {
 
-    /** The coordinates of the point. */
-    protected final  Double3 coordinates;
+    /**
+     * The coordinates of the point.
+     */
+    protected final Double3 coordinates;
 
-    /** The zero point (origin of the coordinate system). */
+    /**
+     * The zero point (origin of the coordinate system).
+     */
     public static final Point ZERO = new Point(0, 0, 0);
 
     /**
@@ -58,8 +62,10 @@ public class Point {
      * @return The squared distance
      */
     public double distanceSquared(Point other) {
-        Double3 diff = this.coordinates.subtract(other.coordinates);
-        return diff.d1() * diff.d1() + diff.d2() * diff.d2() + diff.d3() * diff.d3();
+        double dx = this.coordinates.d1() - other.coordinates.d1();
+        double dy = this.coordinates.d2() - other.coordinates.d2();
+        double dz = this.coordinates.d3() - other.coordinates.d3();
+        return dx * dx + dy * dy + dz * dz;
     }
 
     /**

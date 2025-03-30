@@ -7,14 +7,16 @@ import primitives.*;
  */
 public class Tube extends RadialGeometry {
 
-    /** The ray of the tube */
+    /**
+     * The ray of the tube
+     */
     private final Ray axis;
 
     /**
      * Constructor that creates a tube from a radius and an axis (ray).
      *
      * @param radius The radius of the tube.
-     * @param axis The central axis of the tube.
+     * @param axis   The central axis of the tube.
      * @throws IllegalArgumentException If the radius is less than or equal to zero.
      */
     public Tube(double radius, Ray axis) {

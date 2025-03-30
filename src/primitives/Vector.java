@@ -76,8 +76,8 @@ public class Vector extends Point {
      */
     public Vector crossProduct(Vector other) {
         return new Vector(this.coordinates.d2() * other.coordinates.d3() - this.coordinates.d3() * other.coordinates.d2(),
-                         this.coordinates.d3() * other.coordinates.d1() - this.coordinates.d1() * other.coordinates.d3(),
-                        this.coordinates.d1() * other.coordinates.d2() - this.coordinates.d2() * other.coordinates.d1());
+                this.coordinates.d3() * other.coordinates.d1() - this.coordinates.d1() * other.coordinates.d3(),
+                this.coordinates.d1() * other.coordinates.d2() - this.coordinates.d2() * other.coordinates.d1());
     }
 
 
@@ -87,9 +87,7 @@ public class Vector extends Point {
      * @return The squared length of the vector.
      */
     public double lengthSquared() {
-        return this.coordinates.d1() * this.coordinates.d1()
-                + this.coordinates.d2() * this.coordinates.d2()
-                + this.coordinates.d3() * this.coordinates.d3();
+        return this.dotProduct(this);
     }
 
     /**

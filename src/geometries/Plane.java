@@ -7,14 +7,19 @@ import primitives.*;
  */
 public class Plane extends Geometry {
 
-    /** A point on the plane */
+    /**
+     * A point on the plane
+     */
     private final Point point;
 
-    /** The normal vector to the plane */
+    /**
+     * The normal vector to the plane
+     */
     private final Vector normal;
 
     /**
      * Plane constructor that defines the plane using three points.
+     *
      * @param p1 the first point on the plane
      * @param p2 the second point on the plane
      * @param p3 the third point on the plane
@@ -26,7 +31,8 @@ public class Plane extends Geometry {
 
     /**
      * Plane constructor that defines the plane using a point and a normal vector.
-     * @param point the point on the plane
+     *
+     * @param point  the point on the plane
      * @param normal the normal vector to the plane (can be non-normalized, but will be normalized)
      */
     public Plane(Point point, Vector normal) {
@@ -36,6 +42,7 @@ public class Plane extends Geometry {
 
     /**
      * Get the normal vector to the plane.
+     *
      * @param point a point on the plane (the plane's normal is independent of the point)
      * @return the normal vector to the plane
      */
