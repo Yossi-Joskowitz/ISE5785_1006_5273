@@ -28,7 +28,7 @@ public class Vector extends Point {
      * @throws IllegalArgumentException if the vector is a zero vector (0,0,0).
      */
     public Vector(Double3 coordinates) {
-        super(coordinates);  // Calls the constructor of the parent class (Point)
+        super(coordinates);
         if (coordinates.equals(Double3.ZERO)) {
             throw new IllegalArgumentException("Zero vector is not allowed");
         }

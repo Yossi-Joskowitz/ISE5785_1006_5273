@@ -25,8 +25,18 @@ public class Plane extends Geometry {
      * @param p3 the third point on the plane
      */
     public Plane(Point p1, Point p2, Point p3) {
+        if (p1.equals(p2) || p1.equals(p3) || p2.equals(p3)) {
+            throw new IllegalArgumentException("Points must be distinct");
+        }
+        Vector v1 = p2.subtract(p1);
+        Vector v2 = p3.subtract(p1);
+        Vector n = v1.crossProduct(v2);
+        if (n.length() == 0) {
+            throw new IllegalArgumentException("The points are collinear");
+        }
+
         this.point = p1;
-        this.normal = null;
+        this.normal = n;
     }
 
     /**
