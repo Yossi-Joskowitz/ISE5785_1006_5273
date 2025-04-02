@@ -9,7 +9,7 @@ public class Ray {
     /**
      * The starting point of the ray
      */
-    private final Point p;
+    private final Point head;
 
     /**
      * The direction vector of the ray
@@ -27,21 +27,41 @@ public class Ray {
         if (direction.coordinates.equals(Double3.ZERO)) {
             throw new IllegalArgumentException("Direction vector cannot be the zero vector.");
         }
-        this.p = p;
+        this.head = p;
         this.direction = direction.normalize();
     }
+
+    /**
+     * Constructor to initialize a ray with a given point and direction vector.
+     * The direction vector is normalized upon initialization.
+     * @return The normalized direction vector of the ray.
+     */
+    public Point getHead() {
+        return head;
+    }
+
+    /**
+     * Returns the direction vector of the ray.
+     *
+     * @return The direction vector of the ray.
+     */
+    public Vector getDirection() {
+        return direction;
+    }
+
+
 
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         return (obj instanceof Ray other) &&
-                this.p.equals(other.p) &&
+                this.head.equals(other.head) &&
                 this.direction.equals(other.direction);
     }
 
     @Override
     public String toString() {
-        return "Ray(" + p + ", " + direction + ")";
+        return "Ray(" + head + ", " + direction + ")";
     }
 
 }

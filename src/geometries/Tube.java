@@ -24,14 +24,13 @@ public class Tube extends RadialGeometry {
         this.axis = axis;
     }
 
-    /**
-     * Returns the normal vector of the tube at a given point.
-     *
-     * @param point A point on the tube.
-     * @return The normal vector to the tube at the given point.
-     */
     @Override
     public Vector getNormal(Point point) {
-        return null;
+        double t = axis.getDirection().dotProduct(point.subtract(axis.getHead()));
+        if (t == 0) {
+            return point.subtract(axis.getHead()).normalize();
+        }
+        Point o = axis.getHead().add(axis.getDirection().scale(t));
+        return point.subtract(o).normalize();
     }
 }
