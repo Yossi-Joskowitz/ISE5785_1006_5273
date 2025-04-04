@@ -33,4 +33,12 @@ public class Tube extends RadialGeometry {
         Point o = axis.getHead().add(axis.getDirection().scale(t));
         return point.subtract(o).normalize();
     }
+    /**
+     * Returns the axis of the tube.
+     *
+     * @return The axis of the tube.
+     */
+    public Ray getAxis() {
+        return axis;
+    }
 }

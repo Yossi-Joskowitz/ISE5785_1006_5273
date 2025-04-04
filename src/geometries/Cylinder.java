@@ -39,6 +39,20 @@ public class Cylinder extends Tube {
      */
     @Override
     public Vector getNormal(Point point) {
-        return null;
+        // Calculate the projection of the point on the cylinder's axis
+        // This computes the dot product of the vector from the axis origin to the point and the axis direction
+        double t = getAxis().getDirection().dotProduct(point.subtract(getAxis().getHead()));
+
+        // Check if the point lies on the top or bottom bases of the cylinder
+        // If t == 0, the point is on the bottom base; if t == height, the point is on the top base
+        if (alignZero(t) == 0 || alignZero(t - height) == 0) {
+            return getAxis().getDirection();  // Normal is aligned with the axis direction on the bases
+        }
+
+        // Calculate the point o on the axis closest to the given point
+        Point o = getAxis().getHead().add(getAxis().getDirection().scale(t));
+
+        // The normal is the vector from point o to the given point, normalized to a unit vector
+        return point.subtract(o).normalize();
     }
 }
