@@ -34,7 +34,7 @@ class TubeTest {
     @Test
     void testConstructor() {
         // ============ Equivalence Partitions Tests ==============
-        Ray r1 =new Ray(p1, new Vector(0, 0, 1));
+        Ray r1 = new Ray(p1, new Vector(0, 0, 1));
         // TC01: Testing the constructor of the tube
         assertDoesNotThrow(() -> new Tube(1, r1), "Failed constructing a correct tube");
 

@@ -29,7 +29,7 @@ class SphereTest {
     void testConstructor() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Testing the constructor of the sphere
-        assertDoesNotThrow(() -> new Sphere(new Point(0, 0, 0),1), "Failed constructing a correct sphere");
+        assertDoesNotThrow(() -> new Sphere(new Point(0, 0, 0), 1), "Failed constructing a correct sphere");
         //TC02: Testing the sphere that was radius is 0 or negative
         assertThrows(IllegalArgumentException.class, () -> new Sphere(new Point(0, 0, 0), 0), "Failed constructing a correct sphere");
         assertThrows(IllegalArgumentException.class, () -> new Sphere(new Point(0, 0, 0), -1), "Failed constructing a correct sphere");

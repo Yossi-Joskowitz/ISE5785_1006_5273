@@ -43,7 +43,7 @@ class CylinderTest {
         assertThrows(IllegalArgumentException.class, () -> new Cylinder(3, 0, new Ray(p1, v1)), "Radius of cylinder must be greater than zero");
 
         // TC05: Radius is negative
-        assertThrows(IllegalArgumentException.class, () -> new Cylinder(3, -1, new Ray(p1,v1)), "Radius of cylinder must be greater than zero");
+        assertThrows(IllegalArgumentException.class, () -> new Cylinder(3, -1, new Ray(p1, v1)), "Radius of cylinder must be greater than zero");
     }
 
     /**

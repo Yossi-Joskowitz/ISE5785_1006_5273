@@ -32,7 +32,7 @@ class PointTest {
         assertEquals(new Point(5, 7, 9), p.add(new Vector(4, 5, 6)), "ERROR: add() wrong result");
 
         // TC02 : Adding a negative vector
-        assertEquals(Point.ZERO , p.add(new Vector(-1, -2, -3)), "ERROR: add() wrong result");
+        assertEquals(Point.ZERO, p.add(new Vector(-1, -2, -3)), "ERROR: add() wrong result");
 
     }
 
@@ -44,7 +44,7 @@ class PointTest {
     void subtract() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Simple test
-        assertEquals(new Vector(1, 2, 3), p.subtract(Point.ZERO ), "ERROR: subtract() wrong result");
+        assertEquals(new Vector(1, 2, 3), p.subtract(Point.ZERO), "ERROR: subtract() wrong result");
     }
 
 
@@ -55,7 +55,7 @@ class PointTest {
     void distanceSquared() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: distance to another point
-        assertEquals(14, p.distanceSquared(Point.ZERO),DELTA, "ERROR: distanceSquared() wrong result");
+        assertEquals(14, p.distanceSquared(Point.ZERO), DELTA, "ERROR: distanceSquared() wrong result");
 
         // TC02: distance to another point
         assertEquals(14, Point.ZERO.distanceSquared(p), DELTA, "ERROR: distanceSquared() wrong result");
@@ -73,12 +73,12 @@ class PointTest {
     void distance() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: istance to another point
-        assertEquals(Math.sqrt(14), p.distance(Point.ZERO ), DELTA,"ERROR: distance() wrong result");
+        assertEquals(Math.sqrt(14), p.distance(Point.ZERO), DELTA, "ERROR: distance() wrong result");
 
         // TC02: distance to another point
-        assertEquals(Math.sqrt(14), Point.ZERO.distance(p),DELTA, "ERROR: distance() wrong result");
+        assertEquals(Math.sqrt(14), Point.ZERO.distance(p), DELTA, "ERROR: distance() wrong result");
 
         // TC03: distance to itself
-        assertEquals(0, p.distance(p), DELTA,"ERROR: distance() wrong result");
+        assertEquals(0, p.distance(p), DELTA, "ERROR: distance() wrong result");
     }
 }
