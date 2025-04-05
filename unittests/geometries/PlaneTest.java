@@ -5,7 +5,14 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-
+/**
+ * Test class for {@link Plane}.
+ * <p>
+ * This class contains unit tests for the methods of the {@link Plane} class.
+ * It includes tests for the constructor of the plane with three points, as well as the {@link Plane#getNormal(Point)} method.
+ * The tests cover valid inputs, as well as boundary conditions for the constructor and normal vector calculation.
+ * </p>
+ */
 class PlaneTest {
 
     /**

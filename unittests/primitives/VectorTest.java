@@ -85,7 +85,10 @@ class VectorTest {
         assertThrows(IllegalArgumentException.class, () -> v.subtract(v), "Subtracting a negative vector did not throw an exception");
     }
 
-
+    /**
+     * Test method for {@link Vector#scale(double)}.
+     * This test covers scaling a vector by a scalar value.
+     */
     @Test
     void testScale() {
         // ============ Equivalence Partitions Tests ==============
@@ -117,7 +120,11 @@ class VectorTest {
 
 
 
-
+    /**
+     * Test method for {@link Vector#crossProduct(Vector)}.
+     * This test checks the correctness of the cross product operation, including both
+     * valid operations and exceptions thrown for invalid (parallel) vectors.
+     */
     @Test
     void testCrossProduct() {
         // ============ Equivalence Partitions Tests ==============
@@ -139,6 +146,10 @@ class VectorTest {
         assertThrows(IllegalArgumentException.class, () -> v.crossProduct(new Vector(-2, -4, -6)), "crossProduct() for parallel vectors does not throw an exception");
         }
 
+    /**
+     * Test method for {@link Vector#lengthSquared()}.
+     * This test checks the squared length (magnitude) of a vector.
+     */
     @Test
     void testLengthSquared() {
         // ============ Equivalence Partitions Tests ==============
@@ -146,6 +157,11 @@ class VectorTest {
         assertEquals(14, v.lengthSquared(),DELTA, "Length squared failed for simple case");
     }
 
+
+    /**
+     * Test method for {@link Vector#length()}.
+     * This test checks the length (magnitude) of a vector.
+     */
     @Test
     void testLength() {
         // ============ Equivalence Partitions Tests ==============
@@ -153,6 +169,11 @@ class VectorTest {
         assertEquals(Math.sqrt(14), v.length(),DELTA, "Length failed for simple case");
     }
 
+    /**
+     * Test method for {@link Vector#normalize()}.
+     * This test verifies the normalization of a vector,
+     * ensuring it is unit-length and parallel to the original vector.
+     */
     @Test
     void testNormalize() {
         // ============ Equivalence Partitions Tests ==============

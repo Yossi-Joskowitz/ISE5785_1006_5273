@@ -34,6 +34,7 @@ public class Ray {
     /**
      * Constructor to initialize a ray with a given point and direction vector.
      * The direction vector is normalized upon initialization.
+     *
      * @return The normalized direction vector of the ray.
      */
     public Point getHead() {
@@ -48,7 +49,6 @@ public class Ray {
     public Vector getDirection() {
         return direction;
     }
-
 
 
     @Override

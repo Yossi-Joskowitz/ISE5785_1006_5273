@@ -32,9 +32,8 @@ public class Plane extends Geometry {
         Vector v2 = p3.subtract(p1);
         Vector n;
         try {
-             n = v1.crossProduct(v2);
-        }
-        catch (IllegalArgumentException e) {
+            n = v1.crossProduct(v2);
+        } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("The points are collinear");
         }
 

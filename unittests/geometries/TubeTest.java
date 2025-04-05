@@ -5,6 +5,14 @@ import primitives.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Test class for {@link Tube}.
+ * <p>
+ * This class contains unit tests for the methods of the {@link Tube} class.
+ * It includes tests for the constructor of the tube and the {@link Tube#getNormal(Point)} method.
+ * The tests cover valid inputs, as well as boundary conditions for both the constructor and normal vector calculation.
+ * </p>
+ */
 class TubeTest {
 
 
@@ -20,7 +28,8 @@ class TubeTest {
 
 
     /**
-     *
+     * Test method for {@link Tube#Tube(double, Ray)} constructor.
+     * This test verifies proper behavior for creating a tube with valid and invalid parameters.
      */
     @Test
     void testConstructor() {
@@ -56,9 +65,4 @@ class TubeTest {
         // TC03: Check if the normal vector is perpendicular to the tube's radius
         assertEquals(new Vector(0, 1, 0), normal, "The normal vector is incorrect");
     }
-
-
-
-
-
 }

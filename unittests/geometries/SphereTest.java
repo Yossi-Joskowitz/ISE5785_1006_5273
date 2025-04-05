@@ -6,6 +6,13 @@ import primitives.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ * Test class for {@link Sphere}.
+ * <p>
+ * This class contains unit tests for the methods of the {@link Sphere} class.
+ * It includes tests for the constructor of the sphere and the {@link Sphere#getNormal(Point)} method.
+ * The tests cover valid and invalid inputs, as well as boundary conditions.
+ */
 class SphereTest {
 
     /**
@@ -14,7 +21,10 @@ class SphereTest {
      */
     private static final double DELTA = 0.000001;
 
-
+    /**
+     * Test method for {@link Sphere#Sphere(Point, double)} constructor.
+     * This test verifies correct behavior when constructing a Sphere with valid and invalid radii.
+     */
     @Test
     void testConstructor() {
         // ============ Equivalence Partitions Tests ==============

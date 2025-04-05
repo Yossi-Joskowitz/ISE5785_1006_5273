@@ -31,28 +31,38 @@ public class Cylinder extends Tube {
         this.height = height;
     }
 
-    /**
-     * Returns the normal vector of the cylinder at a given point.
-     *
-     * @param point A point on the cylinder.
-     * @return The normal vector to the cylinder at the given point.
-     */
     @Override
     public Vector getNormal(Point point) {
-        // Calculate the projection of the point on the cylinder's axis
-        // This computes the dot product of the vector from the axis origin to the point and the axis direction
-        double t = getAxis().getDirection().dotProduct(point.subtract(getAxis().getHead()));
+        // Get the direction vector of the axis and base point
+        Vector dir = axis.getDirection();
+        Point base = axis.getHead();
 
-        // Check if the point lies on the top or bottom bases of the cylinder
-        // If t == 0, the point is on the bottom base; if t == height, the point is on the top base
-        if (alignZero(t) == 0 || alignZero(t - height) == 0) {
-            return getAxis().getDirection();  // Normal is aligned with the axis direction on the bases
+        // Check if the point is at the center of the bottom base
+        if (point.equals(base)) {
+            return dir.scale(-1); // Normal is opposite to the direction of the axis for bottom center
         }
 
-        // Calculate the point o on the axis closest to the given point
-        Point o = getAxis().getHead().add(getAxis().getDirection().scale(t));
+        // Calculate projection (t) of the point onto the axis
+        double t = alignZero(dir.dotProduct(point.subtract(base)));
 
-        // The normal is the vector from point o to the given point, normalized to a unit vector
-        return point.subtract(o).normalize();
+        // Check if the point is on the bottom base
+        if (t == 0) {
+            return dir.scale(-1); // Normal points opposite to the axis at the bottom base
+        }
+
+        // Check if the point is on the top base
+        if (alignZero(t - height) == 0) {
+            return dir; // Normal points in the same direction as the axis at the top base
+        }
+
+        // Check if the point is at the center of the top base
+        Point upperBase = base.add(dir.scale(height));
+        if (point.equals(upperBase)) {
+            return dir; // Normal points in the direction of the axis for top center
+        }
+
+        // Point is on the curved surface
+        Point o = base.add(dir.scale(t)); // Closest point on the axis
+        return point.subtract(o).normalize(); // Normal is perpendicular to the curved surface
     }
 }
