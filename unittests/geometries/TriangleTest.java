@@ -9,11 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Test class for {@link Triangle}.
- * <p>
- * This class contains unit tests for the methods of the {@link Triangle} class.
- * It includes tests for the constructor of the triangle and the {@link Triangle#getNormal(Point)} method.
- * The tests cover valid inputs, as well as boundary conditions and correctness of normal vector calculations.
- * </p>
  */
 class TriangleTest {
 
@@ -31,11 +26,27 @@ class TriangleTest {
     @Test
     void testConstructor() {
 
+        Point p1 = new Point(0, 0, 1);
+        Point p2 = new Point(1, 0, 0);
+        Point p3 = new Point(0, 0, 2);
         // ============ Equivalence Partitions Tests ==============
 
         //TC01: Testing the triangle that was made by three point
-        assertDoesNotThrow(() -> new Triangle(new Point(0, 0, 1), new Point(1, 0, 0), new Point(0, 0, 2)),
+        assertDoesNotThrow(() -> new Triangle(p1, p2, p3),
                 "Failed constructing a correct triangle");
+
+        // =============== Boundary Values Tests ==================
+        // TC02: Two points are the same
+        assertThrows(IllegalArgumentException.class, () -> new Triangle(p1, p2, p2),
+                "Two points are the same");
+
+        // TC03: All three points are the same
+        assertThrows(IllegalArgumentException.class, () -> new Triangle(p1, p1, p1),
+                "All three points are the same");
+
+        // TC04: Points are collinear
+        assertThrows(IllegalArgumentException.class, () -> new Triangle(p1, p3, Point.ZERO),
+                "Points are collinear");
     }
 
     /**

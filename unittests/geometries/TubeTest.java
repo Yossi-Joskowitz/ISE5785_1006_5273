@@ -7,11 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test class for {@link Tube}.
- * <p>
- * This class contains unit tests for the methods of the {@link Tube} class.
- * It includes tests for the constructor of the tube and the {@link Tube#getNormal(Point)} method.
- * The tests cover valid inputs, as well as boundary conditions for both the constructor and normal vector calculation.
- * </p>
  */
 class TubeTest {
 
@@ -34,13 +29,13 @@ class TubeTest {
     @Test
     void testConstructor() {
         // ============ Equivalence Partitions Tests ==============
-        Ray r1 =new Ray(p1, new Vector(0, 0, 1));
+        Ray r1 = new Ray(p1, new Vector(0, 0, 1));
         // TC01: Testing the constructor of the tube
         assertDoesNotThrow(() -> new Tube(1, r1), "Failed constructing a correct tube");
 
         // TC02: Testing the tube that was radius is 0 or negative
-        assertThrows(IllegalArgumentException.class, () -> new Tube(0, r1), "Failed constructing a correct tube");
-        assertThrows(IllegalArgumentException.class, () -> new Tube(-1, r1), "Failed constructing a correct tube");
+        assertThrows(IllegalArgumentException.class, () -> new Tube(0, r1), "Tube with radius not exists");
+        assertThrows(IllegalArgumentException.class, () -> new Tube(-1, r1), "Tube with a negative radius");
     }
 
     /**

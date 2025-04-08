@@ -8,10 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Test class for {@link Sphere}.
- * <p>
- * This class contains unit tests for the methods of the {@link Sphere} class.
- * It includes tests for the constructor of the sphere and the {@link Sphere#getNormal(Point)} method.
- * The tests cover valid and invalid inputs, as well as boundary conditions.
  */
 class SphereTest {
 
@@ -29,10 +25,10 @@ class SphereTest {
     void testConstructor() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Testing the constructor of the sphere
-        assertDoesNotThrow(() -> new Sphere(new Point(0, 0, 0),1), "Failed constructing a correct sphere");
+        assertDoesNotThrow(() -> new Sphere(new Point(0, 0, 0), 1), "Failed constructing a correct sphere");
         //TC02: Testing the sphere that was radius is 0 or negative
-        assertThrows(IllegalArgumentException.class, () -> new Sphere(new Point(0, 0, 0), 0), "Failed constructing a correct sphere");
-        assertThrows(IllegalArgumentException.class, () -> new Sphere(new Point(0, 0, 0), -1), "Failed constructing a correct sphere");
+        assertThrows(IllegalArgumentException.class, () -> new Sphere(new Point(0, 0, 0), 0), "Sphere with radius not exists");
+        assertThrows(IllegalArgumentException.class, () -> new Sphere(new Point(0, 0, 0), -1), "Sphere with a negative radius");
     }
 
     /**
@@ -54,7 +50,7 @@ class SphereTest {
         // TC02: Check if the normal vector has a unit length (should be 1)
         assertEquals(1, normal.length(), DELTA, "The normal vector is not unit length");
 
-        // TC03: Check if the normal vector is perpendicular to the sphere's radius
+        // TC03: Check if the normal is the correct vector
         assertEquals(new Vector(0, 1, 0), normal, "The normal vector is incorrect");
     }
 }

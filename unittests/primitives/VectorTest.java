@@ -5,7 +5,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for the Vector class.
+ * Unit tests for the {@link Vector} class.
+ * <p>
+ * This class contains unit tests for the methods of the {@link Vector} class.
+ * </p>
  */
 class VectorTest {
 
@@ -34,7 +37,7 @@ class VectorTest {
         // =============== Boundary Values Tests ==================
 
         // TC02: Zero vector
-        assertThrows(IllegalArgumentException.class, () -> new Vector(0, 0, 0), "Zero vector was created" );
+        assertThrows(IllegalArgumentException.class, () -> new Vector(0, 0, 0), "Zero vector was created");
     }
 
 
@@ -63,7 +66,7 @@ class VectorTest {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Simple test
 
-        assertEquals(new Vector(5,7,9), v.add(new Vector(4, 5, 6)), "Add method failed for simple case");
+        assertEquals(new Vector(5, 7, 9), v.add(new Vector(4, 5, 6)), "Add method failed for simple case");
 
         // =============== Boundary Values Tests ==================
         // TC02: Adding a negative vector
@@ -107,17 +110,16 @@ class VectorTest {
     void testDotProduct() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Simple test
-        assertEquals(32, v.dotProduct(new Vector(4, 5, 6)),DELTA, "Dot product failed for simple case");
+        assertEquals(32, v.dotProduct(new Vector(4, 5, 6)), DELTA, "Dot product failed for simple case");
 
         // =============== Boundary Values Tests ==================
 
         // TC02: Two vectors are orthogonal to each other
-        assertEquals(0, v.dotProduct(new Vector(0, -3, 2)),DELTA, "Dot product failed for orthogonal vectors");
+        assertEquals(0, v.dotProduct(new Vector(0, -3, 2)), DELTA, "Dot product failed for orthogonal vectors");
 
         // TC03:One vector is the unit vector.
-        assertEquals(1, v.dotProduct(new Vector(1, 0, 0)),DELTA, "Dot product failed for unit vector");
-        }
-
+        assertEquals(1, v.dotProduct(new Vector(1, 0, 0)), DELTA, "Dot product failed for unit vector");
+    }
 
 
     /**
@@ -144,7 +146,7 @@ class VectorTest {
 
         // TC04: Opposite direction not the same size
         assertThrows(IllegalArgumentException.class, () -> v.crossProduct(new Vector(-2, -4, -6)), "crossProduct() for parallel vectors does not throw an exception");
-        }
+    }
 
     /**
      * Test method for {@link Vector#lengthSquared()}.
@@ -154,7 +156,7 @@ class VectorTest {
     void testLengthSquared() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Simple test
-        assertEquals(14, v.lengthSquared(),DELTA, "Length squared failed for simple case");
+        assertEquals(14, v.lengthSquared(), DELTA, "Length squared failed for simple case");
     }
 
 
@@ -166,7 +168,7 @@ class VectorTest {
     void testLength() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Simple test
-        assertEquals(Math.sqrt(14), v.length(),DELTA, "Length failed for simple case");
+        assertEquals(Math.sqrt(14), v.length(), DELTA, "Length failed for simple case");
     }
 
     /**

@@ -42,6 +42,12 @@ public class Cylinder extends Tube {
             return dir.scale(-1); // Normal is opposite to the direction of the axis for bottom center
         }
 
+        // Check if the point is at the center of the top base
+        Point upperBase = base.add(dir.scale(height));
+        if (point.equals(upperBase)) {
+            return dir; // Normal points in the direction of the axis for top center
+        }
+
         // Calculate projection (t) of the point onto the axis
         double t = alignZero(dir.dotProduct(point.subtract(base)));
 
@@ -53,12 +59,6 @@ public class Cylinder extends Tube {
         // Check if the point is on the top base
         if (alignZero(t - height) == 0) {
             return dir; // Normal points in the same direction as the axis at the top base
-        }
-
-        // Check if the point is at the center of the top base
-        Point upperBase = base.add(dir.scale(height));
-        if (point.equals(upperBase)) {
-            return dir; // Normal points in the direction of the axis for top center
         }
 
         // Point is on the curved surface
