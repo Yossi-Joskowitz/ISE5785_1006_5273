@@ -4,16 +4,45 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e0629ade-765e-4da8-a373-7984de320b11" name="Changes" comment="middle of stage 2">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/geometries/Cylinder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/geometries/Cylinder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unittests/geometries/CylinderTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/unittests/geometries/CylinderTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unittests/geometries/PlaneTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/unittests/geometries/PlaneTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unittests/geometries/SphereTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/unittests/geometries/SphereTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unittests/geometries/TriangleTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/unittests/geometries/TriangleTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unittests/geometries/TubeTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/unittests/geometries/TubeTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unittests/primitives/PointTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/unittests/primitives/PointTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unittests/primitives/VectorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/unittests/primitives/VectorTest.java" afterDir="false" />
+    <list default="true" id="e0629ade-765e-4da8-a373-7984de320b11" name="Changes" comment="end of stage 2">
+      <change beforePath="$PROJECT_DIR$/doc/geometries/Cylinder.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/Cylinder.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/Geometry.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/Geometry.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/Plane.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/Plane.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/Polygon.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/Polygon.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/RadialGeometry.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/RadialGeometry.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/Sphere.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/Sphere.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/Triangle.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/Triangle.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/Tube.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/Tube.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/package-summary.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/package-summary.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/geometries/package-tree.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/geometries/package-tree.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-1.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-1.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-10.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-10.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-11.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-11.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-12.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-12.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-13.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-13.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-14.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-14.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-15.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-15.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-16.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-16.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-17.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-17.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-18.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-18.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-2.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-2.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-3.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-3.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-4.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-4.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-5.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-5.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-6.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-6.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-7.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-7.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-8.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-8.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/index-files/index-9.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/index-files/index-9.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/primitives/Double3.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/primitives/Double3.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/primitives/Point.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/primitives/Point.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/primitives/Ray.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/primitives/Ray.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/primitives/Util.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/primitives/Util.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/primitives/Vector.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/primitives/Vector.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/primitives/package-summary.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/primitives/package-summary.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/primitives/package-tree.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/primitives/package-tree.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/test/Main.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/test/Main.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/test/package-summary.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/test/package-summary.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/test/package-tree.html" beforeDir="false" afterPath="$PROJECT_DIR$/doc/test/package-tree.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -282,7 +311,15 @@
       <option name="project" value="LOCAL‎" />
       <updated>1743775070531</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL‎-00008" summary="end of stage 2">
+      <option name="closed" value="true" />
+      <created>1744102899821</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL‎-00008" />
+      <option name="project" value="LOCAL‎" />
+      <updated>1744102899821</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -303,7 +340,8 @@
     <MESSAGE value="Init java project" />
     <MESSAGE value="end of stage 1" />
     <MESSAGE value="middle of stage 2" />
-    <option name="LAST_COMMIT_MESSAGE" value="middle of stage 2" />
+    <MESSAGE value="end of stage 2" />
+    <option name="LAST_COMMIT_MESSAGE" value="end of stage 2" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
