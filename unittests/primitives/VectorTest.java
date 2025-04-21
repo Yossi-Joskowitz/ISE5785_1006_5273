@@ -21,7 +21,7 @@ class VectorTest {
     /**
      * Test vector for the test cases
      */
-    Vector v = new Vector(1, 2, 3);
+    private static final Vector v = new Vector(1, 2, 3);
 
 
     /**
@@ -184,14 +184,14 @@ class VectorTest {
 
 
         // =============== Boundary Values Tests ==================
-        // TC02: Equal to 1
-        assertEquals(1, v.normalize().length(), "Normalization failed for simple case");
-
-        // TC03:  test that the vectors are co-lined
-        assertThrows(IllegalArgumentException.class, () -> v.crossProduct(v.normalize()), "The normalized vector is not parallel to the original one");
-
-        // TC04:  the normalized vector is opposite to the original one
-        assertTrue(v.dotProduct(v.normalize()) > 0, "The normalized vector is opposite to the original one");
+        // TC02: Test correct normalization result
+        Vector result = v.normalize();
+        // test the length = 1
+        assertEquals(1, result.length(), "Normalization failed for simple case");
+        // test that the vectors are co-lined
+        assertThrows(IllegalArgumentException.class, () -> v.crossProduct(result), "The normalized vector is not parallel to the original one");
+        //the normalized vector is in the same direction to the original one
+        assertTrue(v.dotProduct(result) > 0, "The normalized vector is opposite to the original one");
     }
 
 }

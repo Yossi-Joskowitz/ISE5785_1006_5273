@@ -22,7 +22,7 @@ class PointTest {
     /**
      * Test point for the test cases
      */
-    Point p = new Point(1, 2, 3);
+    private static final Point p = new Point(1, 2, 3);
 
     /**
      * Test method for {@link Point#Point(double, double, double)}.
@@ -34,6 +34,7 @@ class PointTest {
         // TC01: Simple test
         assertEquals(new Point(5, 7, 9), p.add(new Vector(4, 5, 6)), "ERROR: add() wrong result");
 
+        // =============== Boundary Values Tests ==================
         // TC02 : Adding a negative vector
         assertEquals(Point.ZERO, p.add(new Vector(-1, -2, -3)), "ERROR: add() wrong result");
 
@@ -63,6 +64,7 @@ class PointTest {
         // TC02: distance to another point
         assertEquals(14, Point.ZERO.distanceSquared(p), DELTA, "ERROR: distanceSquared() wrong result");
 
+        // =============== Boundary Values Tests ==================
         // TC03: distance to itself
         assertEquals(0, p.distanceSquared(p), DELTA, "ERROR: distanceSquared() wrong result");
 
@@ -75,12 +77,13 @@ class PointTest {
     @Test
     void testDistance() {
         // ============ Equivalence Partitions Tests ==============
-        // TC01: istance to another point
+        // TC01: distance to another point
         assertEquals(Math.sqrt(14), p.distance(Point.ZERO), DELTA, "ERROR: distance() wrong result");
 
         // TC02: distance to another point
         assertEquals(Math.sqrt(14), Point.ZERO.distance(p), DELTA, "ERROR: distance() wrong result");
 
+        // =============== Boundary Values Tests ==================
         // TC03: distance to itself
         assertEquals(0, p.distance(p), DELTA, "ERROR: distance() wrong result");
     }

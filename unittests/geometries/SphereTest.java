@@ -44,13 +44,9 @@ class SphereTest {
         //TC01: Testing the getNormal in the sphere
         assertDoesNotThrow(() -> sphere.getNormal(p), "ERROR: getNormal of sphere doesn't throw if the point is the center");
 
-        // Compute the normal
         Vector normal = sphere.getNormal(p);
 
-        // TC02: Check if the normal vector has a unit length (should be 1)
-        assertEquals(1, normal.length(), DELTA, "The normal vector is not unit length");
-
-        // TC03: Check if the normal is the correct vector
+        // TC02: Check if the normal is the correct vector
         assertEquals(new Vector(0, 1, 0), normal, "The normal vector is incorrect");
     }
 }

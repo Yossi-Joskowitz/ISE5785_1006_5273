@@ -50,14 +50,12 @@ class TubeTest {
         // TC01: Testing the getNormal in the tube
         assertDoesNotThrow(() -> tube.getNormal(p), "ERROR: getNormal of tube doesn't throw if the point is the center");
 
-        // Compute the normal
-        Vector normal = tube.getNormal(p);
-
-        // TC02: Check if the normal vector has a unit length (should be 1)
-        assertEquals(1, normal.length(), "The normal vector is not unit length");
 
         //============== Boundary Values Tests ==================
-        // TC03: Check if the normal vector is perpendicular to the tube's radius
+        // TC02: Check if the normal vector is orthogonal to the tube's ray
+
+        Vector normal = tube.getNormal(p);
+
         assertEquals(new Vector(0, 1, 0), normal, "The normal vector is incorrect");
     }
 }

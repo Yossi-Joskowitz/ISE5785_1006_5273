@@ -54,34 +54,27 @@ class CylinderTest {
         // ============ Equivalence Partitions Tests ==============
 
         // TC01: Point on the curved surface
-        Point p1 = new Point(1, 0, 1);
-        assertEquals(new Vector(1, 0, 0), cylinder.getNormal(p1), "ERROR: Incorrect normal on the curved surface");
+        assertEquals(new Vector(1, 0, 0), cylinder.getNormal(new Point(1, 0, 1)), "ERROR: Incorrect normal on the curved surface");
 
         // TC02: Point on the bottom base
-        Point p2 = new Point(0.5, 0.5, 0);
-        assertEquals(new Vector(0, 0, -1), cylinder.getNormal(p2), "ERROR: Incorrect normal on the bottom base");
+        assertEquals(new Vector(0, 0, -1), cylinder.getNormal(new Point(0.5, 0.5, 0)), "ERROR: Incorrect normal on the bottom base");
 
         // TC03: Point on the top base
-        Point p3 = new Point(-0.5, -0.5, 3);
-        assertEquals(new Vector(0, 0, 1), cylinder.getNormal(p3), "ERROR: Incorrect normal on the top base");
+        assertEquals(new Vector(0, 0, 1), cylinder.getNormal(new Point(-0.5, -0.5, 3)), "ERROR: Incorrect normal on the top base");
 
         // =============== Boundary Values Tests ==================
 
         // TC04: Center of the bottom base
-        Point p4 = new Point(0, 0, 0);
-        assertEquals(new Vector(0, 0, -1), cylinder.getNormal(p4), "ERROR: Incorrect normal at bottom center");
+        assertEquals(new Vector(0, 0, -1), cylinder.getNormal(new Point(0, 0, 0)), "ERROR: Incorrect normal at bottom center");
 
         // TC05: Center of the top base
-        Point p5 = new Point(0, 0, 3);
-        assertEquals(new Vector(0, 0, 1), cylinder.getNormal(p5), "ERROR: Incorrect normal at top center");
+        assertEquals(new Vector(0, 0, 1), cylinder.getNormal(new Point(0, 0, 3)), "ERROR: Incorrect normal at top center");
 
         // TC06: Edge between curved surface and bottom base
-        Point p6 = new Point(1, 0, 0);
-        assertEquals(new Vector(0, 0, -1), cylinder.getNormal(p6), "ERROR: Incorrect normal at bottom edge");
+        assertEquals(new Vector(0, 0, -1), cylinder.getNormal(new Point(1, 0, 0)), "ERROR: Incorrect normal at bottom edge");
 
         // TC07: Edge between curved surface and top base
-        Point p7 = new Point(1, 0, 3);
-        assertEquals(new Vector(0, 0, 1), cylinder.getNormal(p7), "ERROR: Incorrect normal at top edge");
+        assertEquals(new Vector(0, 0, 1), cylinder.getNormal(new Point(1, 0, 3)), "ERROR: Incorrect normal at top edge");
     }
 
 }
