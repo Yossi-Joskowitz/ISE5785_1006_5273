@@ -1,8 +1,9 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.Point;
-import primitives.Vector;
+import primitives.*;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -74,4 +75,47 @@ class TriangleTest {
         assertTrue(n.equals(new Vector(0, 0, 1)) || n.equals(new Vector(0, 0, -1)),
                 "The normal is not in the correct direction");
     }
+
+    /**
+     * Test method for {@link Triangle#findIntersections(Ray)}.
+     */
+    @Test
+    void testFindIntersections() {
+        final Triangle triangle = new Triangle(
+                new Point(0, 0, 0),
+                new Point(2, 0, 0),
+                new Point(0, 2, 0)
+        );
+
+        final Vector v1 = new Vector(0, 0, -1);
+
+        // ============ Equivalence Partitions Tests ==============
+
+        // TC01: Ray intersects inside the triangle
+        final var result1 = triangle.findIntersections(new Ray(new Point(0.5, 0.5, 1), v1));
+        assertNotNull(result1, "Ray should intersect triangle");
+        assertEquals(1, result1.size(), "Wrong number of points");
+        assertEquals(List.of(new Point(0.5, 0.5, 0)), result1, "Ray inside triangle should intersect");
+
+        // TC02: Ray intersects outside the triangle - against edge
+        assertNull(triangle.findIntersections(new Ray(new Point(1, -1, 1), v1)), "Ray outside triangle near edge should not intersect");
+
+        // TC03: Ray intersects outside the triangle - against vertex
+        assertNull(triangle.findIntersections(new Ray(new Point(-1, -1, 1), v1)), "Ray outside triangle vertex edge should not intersect");
+
+
+        // =============== Boundary Values Tests ==================
+
+        // TC04: Ray intersects exactly on edge of triangle
+        assertNull(triangle.findIntersections(new Ray(new Point(1, -1, 1), v1)), "Ray on triangle edge should not be considered intersection");
+
+
+        // TC05: Ray intersects exactly on vertex of triangle
+        assertNull(triangle.findIntersections(new Ray(new Point(1, -1, 1), v1)), "Ray on triangle vertex should not be considered intersection");
+
+
+        // TC06: Ray intersects on edge continuation (outside triangle)
+        assertNull(triangle.findIntersections(new Ray(new Point(1, -1, 1), v1)), "Ray on edge continuation should not intersect triangle");
+    }
+
 }

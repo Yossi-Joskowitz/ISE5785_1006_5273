@@ -2,6 +2,8 @@ package geometries;
 
 import primitives.*;
 
+import java.util.List;
+
 /**
  * Plane class represents a two-dimensional plane in 3D space.
  */
@@ -45,15 +47,14 @@ public class Plane extends Geometry {
         this.point = point;
     }
 
-    /**
-     * Get the normal vector to the plane.
-     *
-     * @param point a point on the plane (the plane's normal is independent of the point)
-     * @return the normal vector to the plane
-     */
+
     @Override
     public Vector getNormal(Point point) {
         return normal;
     }
 
+    @Override
+    public List<Point> findIntersections(Ray ray) {
+        return null;
+    }
 }

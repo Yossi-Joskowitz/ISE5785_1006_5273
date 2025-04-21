@@ -3,6 +3,8 @@ package geometries;
 import primitives.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -87,4 +89,57 @@ class PlaneTest {
 
 
     }
+
+    /**
+     * Test method for {@link Plane#findIntersections(Ray)}.
+     */
+    @Test
+    void testFindIntersections() {
+        final Plane plane = new Plane(Point.ZERO, new Vector(0, 0, 1));
+        final Vector v001 = new Vector(0, 0, 1);
+        final Vector v100 = new Vector(1, 0, 0);
+        final Point p100 = new Point(1, 0, 0);
+        final Point p001 = new Point(0, 0, 1);
+        // ============ Equivalence Partitions Tests ==============
+
+        // TC01: Ray intersects the plane
+        final var result1 = plane.findIntersections(new Ray(p001, new Vector(0, 1, -1)));
+        assertNotNull(result1, "Ray intersects the plane");
+        assertEquals(1, result1.size(), "Wrong number of points");
+        assertEquals(List.of(new Point(0, 0.5, 0)), result1, "Ray intersects the plane");
+
+        // TC02: Ray does not intersect the plane
+        assertNull(plane.findIntersections(new Ray(p100, new Vector(0, 1, 2))), "Ray does not intersect the plane");
+
+        // =============== Boundary Values Tests ==================
+
+        // Group 1: Ray is parallel to the plane
+
+        // TC11: Ray is outside the plane
+        assertNull(plane.findIntersections(new Ray(new Point(0, 0, 2), v100)), "Ray parallel and outside plane");
+
+        // TC12: Ray is in the plane
+        assertNull(plane.findIntersections(new Ray(p100, v100)), "Ray in the plane");
+
+        // Group 2: Ray is orthogonal to the plane
+
+        // TC21: Ray starts before the plane
+        final var result2 = plane.findIntersections(new Ray(new Point(0, 0, -1), v001));
+        assertNotNull(result2, "Ray orthogonal to plane");
+        assertEquals(1, result2.size(), "Wrong number of points");
+        assertEquals(List.of(Point.ZERO), result2, "Ray orthogonal to plane");
+
+        // TC22: Ray starts in the plane
+        assertNull(plane.findIntersections(new Ray(Point.ZERO, v001)), "Orthogonal ray starts in plane");
+
+        // TC23: Ray starts after the plane
+        assertNull(plane.findIntersections(new Ray(p001, v001)), "Orthogonal ray starts after plane");
+
+        // Group 3: Ray is neither parallel non orthogonal but starts in the plane
+        assertNull(plane.findIntersections(new Ray(p100, v001)), "Ray starts in plane and goes out");
+
+        // Group 4: Ray starts at the plane's reference point
+        assertNull(plane.findIntersections(new Ray(Point.ZERO, new Vector(0, 1, 1))), "Ray starts at plane's reference point");
+    }
+
 }

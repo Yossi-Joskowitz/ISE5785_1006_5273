@@ -2,6 +2,8 @@ package geometries;
 
 import primitives.*;
 
+import java.util.List;
+
 /**
  * Sphere class represents a 3D sphere.
  */
@@ -27,6 +29,10 @@ public class Sphere extends RadialGeometry {
     public Vector getNormal(Point point) {
         // Return the normal vector
         return point.subtract(center).normalize();
+    }
 
+    @Override
+    public List<Point> findIntersections(Ray ray) {
+        return null;
     }
 }
