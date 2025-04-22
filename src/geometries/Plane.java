@@ -75,6 +75,6 @@ public class Plane extends Geometry {
 
         double t = alignZero(numerator / denominator);
 
-        return t <= 0 ?  null :  List.of(p0.add(v.scale(t)));
+        return t <= 0 ? null : List.of(ray.getPoint(t));
     }
 }

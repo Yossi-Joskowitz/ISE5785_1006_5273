@@ -45,7 +45,7 @@ public class Sphere extends RadialGeometry {
         Vector u = center.subtract(p0);
 
         double tm = alignZero(u.dotProduct(v));
-        double d = alignZero(Math.sqrt(u.lengthSquared() - tm * tm));
+        double d = alignZero(Math.sqrt(alignZero(u.lengthSquared() - (tm * tm))));
 
         if (d >= radius) {
             return null;
@@ -57,11 +57,11 @@ public class Sphere extends RadialGeometry {
         double t2 = alignZero(tm + th);
 
         if (t1 > 0 && t2 > 0) {
-            return List.of(p0.add(v.scale(t1)), p0.add(v.scale(t2)));
+            return List.of(ray.getPoint(t1), ray.getPoint(t2));
         } else if (t1 > 0) {
-            return List.of(p0.add(v.scale(t1)));
+            return List.of(ray.getPoint(t1));
         } else if (t2 > 0) {
-            return List.of(p0.add(v.scale(t2)));
+            return List.of(ray.getPoint(t2));
         }
         return null;
     }

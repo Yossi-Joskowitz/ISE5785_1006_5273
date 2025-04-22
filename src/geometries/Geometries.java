@@ -13,6 +13,9 @@ import java.util.List;
  */
 public class Geometries implements Intersectable {
 
+    /**
+     * List of geometries in the collection.
+     */
     private final List<Intersectable> geometries = new LinkedList<>();
 
     /**
@@ -36,19 +39,24 @@ public class Geometries implements Intersectable {
      *
      * @param geometries The geometry to be added.
      */
-    public void add(Intersectable ... geometries) {
-            this.geometries.addAll(Arrays.asList(geometries));
+    public void add(Intersectable... geometries) {
+        this.geometries.addAll(Arrays.asList(geometries));
     }
 
     @Override
     public List<Point> findIntersections(Ray ray) {
-        List<Point> intersections = new ArrayList<>();
+        List<Point> intersections = null;
+
         for (Intersectable geometry : geometries) {
-            List<Point> geoIntersections = geometry.findIntersections(ray);
-            if (geoIntersections != null) {
-                intersections.addAll(geoIntersections);
+            List<Point> tempIntersections = geometry.findIntersections(ray);
+            if (tempIntersections != null) {
+                if (intersections == null) {
+                    intersections = new LinkedList<>();
+                }
+                intersections.addAll(tempIntersections);
             }
         }
-        return intersections.isEmpty() ? null : intersections;
+
+        return intersections;
     }
 }

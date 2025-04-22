@@ -62,7 +62,6 @@ public class Cylinder extends Tube {
         }
 
         // Point is on the curved surface
-        Point o = base.add(dir.scale(t)); // Closest point on the axis
-        return point.subtract(o).normalize(); // Normal is perpendicular to the curved surface
+        return point.subtract(axis.getPoint(t)).normalize(); // Normal is perpendicular to the curved surface
     }
 }
