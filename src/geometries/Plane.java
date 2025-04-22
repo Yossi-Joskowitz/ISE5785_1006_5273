@@ -4,6 +4,8 @@ import primitives.*;
 
 import java.util.List;
 
+import static primitives.Util.*;
+
 /**
  * Plane class represents a two-dimensional plane in 3D space.
  */
@@ -53,8 +55,26 @@ public class Plane extends Geometry {
         return normal;
     }
 
+
     @Override
     public List<Point> findIntersections(Ray ray) {
-        return null;
+        Point p0 = ray.getHead();
+        Vector v = ray.getDirection();
+
+        if (p0.equals(point)) {
+            return null;
+        }
+
+        double numerator = alignZero(normal.dotProduct(point.subtract(p0)));
+        double denominator = normal.dotProduct(v);
+
+        // if denominator is 0 → the ray is parallel to the plane
+        if (isZero(denominator)) {
+            return null;
+        }
+
+        double t = alignZero(numerator / denominator);
+
+        return t <= 0 ?  null :  List.of(p0.add(v.scale(t)));
     }
 }

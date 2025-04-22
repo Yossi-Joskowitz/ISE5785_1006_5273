@@ -106,7 +106,7 @@ class PlaneTest {
         final var result1 = plane.findIntersections(new Ray(p001, new Vector(0, 1, -1)));
         assertNotNull(result1, "Ray intersects the plane");
         assertEquals(1, result1.size(), "Wrong number of points");
-        assertEquals(List.of(new Point(0, 0.5, 0)), result1, "Ray intersects the plane");
+        assertEquals(List.of(new Point(0, 1, 0)), result1, "Ray intersects the plane");
 
         // TC02: Ray does not intersect the plane
         assertNull(plane.findIntersections(new Ray(p100, new Vector(0, 1, 2))), "Ray does not intersect the plane");

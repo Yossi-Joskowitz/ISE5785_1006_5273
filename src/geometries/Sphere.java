@@ -4,6 +4,8 @@ import primitives.*;
 
 import java.util.List;
 
+import static primitives.Util.alignZero;
+
 /**
  * Sphere class represents a 3D sphere.
  */
@@ -33,6 +35,35 @@ public class Sphere extends RadialGeometry {
 
     @Override
     public List<Point> findIntersections(Ray ray) {
+        Point p0 = ray.getHead();
+        Vector v = ray.getDirection();
+
+        if (p0.equals(center)) {
+            return List.of(p0.add(v.scale(radius)));
+        }
+
+        Vector u = center.subtract(p0);
+
+        double tm = alignZero(u.dotProduct(v));
+        double d = alignZero(Math.sqrt(u.lengthSquared() - tm * tm));
+
+        if (d >= radius) {
+            return null;
+        }
+
+        double th = alignZero(Math.sqrt(radius * radius - d * d));
+
+        double t1 = alignZero(tm - th);
+        double t2 = alignZero(tm + th);
+
+        if (t1 > 0 && t2 > 0) {
+            return List.of(p0.add(v.scale(t1)), p0.add(v.scale(t2)));
+        } else if (t1 > 0) {
+            return List.of(p0.add(v.scale(t1)));
+        } else if (t2 > 0) {
+            return List.of(p0.add(v.scale(t2)));
+        }
         return null;
     }
+
 }
