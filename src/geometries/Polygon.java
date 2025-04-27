@@ -96,8 +96,42 @@ public class Polygon extends Geometry {
         return plane.getNormal(point);
     }
 
+
     @Override
     public List<Point> findIntersections(Ray ray) {
-        return List.of();
+
+        List<Point> planeIntersections = plane.findIntersections(ray);
+        if (planeIntersections == null) return null;
+
+        Point p0 = ray.getHead();
+        Vector dir = ray.getDirection();
+        Point p = planeIntersections.getFirst();
+
+
+        int size = vertices.size();
+
+        boolean positive = false, negative = false;
+
+        for (int i = 0; i < size; i++) {
+            Point p1 = vertices.get(i);
+            Point p2 = vertices.get((i + 1) % size);
+
+            Vector edge1 = p1.subtract(p0);
+            Vector edge2 = p2.subtract(p0);
+
+            Vector n = edge1.crossProduct(edge2);
+
+            double sign = alignZero(n.dotProduct(dir));
+
+            if (sign == 0) return null;
+
+            if (sign > 0) positive = true;
+            else if (sign < 0) negative = true;
+
+            if (positive && negative) return null;
+        }
+
+        return List.of(p);
     }
+
 }

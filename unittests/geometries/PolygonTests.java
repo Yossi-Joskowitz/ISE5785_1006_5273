@@ -93,4 +93,47 @@ class PolygonTests {
             assertEquals(0d, result.dotProduct(pts[i].subtract(pts[i == 0 ? 3 : i - 1])), DELTA,
                     "Polygon's normal is not orthogonal to one of the edges");
     }
+
+    /**
+     * Test method for {@link geometries.Polygon#findIntersections(Ray)}.
+     */
+    @Test
+    void testFindIntersections() {
+        // מרובע במישור XY
+        final Polygon polygon = new Polygon(
+                new Point(0, 0, 0),
+                new Point(2, 0, 0),
+                new Point(2, 2, 0),
+                new Point(0, 2, 0)
+        );
+
+        final Vector v1 = new Vector(0, 0, -1);
+
+        // ============ Equivalence Partitions Tests ==============
+
+        // TC01: Ray intersects inside the polygon
+        var result = polygon.findIntersections(new Ray(new Point(1, 1, 1), v1));
+        assertNotNull(result, "Ray should intersect polygon");
+        assertEquals(1, result.size(), "Wrong number of points");
+        assertEquals(List.of(new Point(1, 1, 0)), result, "Wrong intersection point inside polygon");
+
+        // TC02: Ray intersects outside polygon - near edge
+        assertNull(polygon.findIntersections(new Ray(new Point(3, 1, 1), v1)), "Ray outside near edge should not intersect");
+
+        // TC03: Ray intersects outside polygon - near vertex
+        assertNull(polygon.findIntersections(new Ray(new Point(3, 3, 1), v1)), "Ray outside near vertex should not intersect");
+
+        // =============== Boundary Values Tests ==================
+
+        // TC04: Ray intersects exactly on edge of polygon
+        assertNull(polygon.findIntersections(new Ray(new Point(1, 0, 1), v1)), "Ray on edge should not be considered intersection");
+
+        // TC05: Ray intersects exactly on vertex of polygon
+        assertNull(polygon.findIntersections(new Ray(new Point(2, 0, 1), v1)), "Ray on vertex should not be considered intersection");
+
+        // TC06: Ray intersects on edge continuation (extends beyond polygon)
+        assertNull(polygon.findIntersections(new Ray(new Point(2.5, 0, 1), v1)), "Ray on edge continuation should not intersect");
+
+    }
+
 }
