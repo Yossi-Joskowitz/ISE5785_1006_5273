@@ -55,7 +55,6 @@ public class Plane extends Geometry {
         return normal;
     }
 
-
     @Override
     public List<Point> findIntersections(Ray ray) {
         Point p0 = ray.getHead();
