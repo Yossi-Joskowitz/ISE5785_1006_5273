@@ -1,14 +1,13 @@
 package geometries;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
-import org.junit.jupiter.api.Test;
-
-import geometries.Plane;
-import geometries.Polygon;
-import primitives.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Testing Polygons
@@ -99,7 +98,6 @@ class PolygonTests {
      */
     @Test
     void testFindIntersections() {
-        // מרובע במישור XY
         final Polygon polygon = new Polygon(
                 new Point(0, 0, 0),
                 new Point(2, 0, 0),

@@ -1,12 +1,13 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.*;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Test class for {@link Triangle}.
@@ -63,17 +64,10 @@ class TriangleTest {
         //TC01: Testing the getNormal in the triangle
         assertDoesNotThrow(() -> t1.getNormal(p1), "The get normal function does not work.");
 
-
-        // TC02: Check if the normal is correct
         Vector n = t1.getNormal(p1);
 
-        // Check if the normal vector is perpendicular to the plane's direction vectors
-        assertEquals(0, n.dotProduct(p2.subtract(p1)), DELTA, "The nurmal is not whit the correct direction");
-        assertEquals(0, n.dotProduct(Point.ZERO.subtract(p1)), DELTA, "The nurmal is not whit the correct direction");
-
-        // Check if the normal is in the correct direction (either (0,0,1) or (0,0,-1))
         assertTrue(n.equals(new Vector(0, 0, 1)) || n.equals(new Vector(0, 0, -1)),
-                "The normal is not in the correct direction");
+                "The normal is not the correct normal vector");
     }
 
     /**
@@ -87,35 +81,78 @@ class TriangleTest {
                 new Point(0, 2, 0)
         );
 
+        final Plane plane = triangle.plane;
         final Vector v1 = new Vector(0, 0, -1);
+        final Point p100 = new Point(1, 0, 0);
+        final Point p001 = new Point(0, 0, 1);
+        final Vector v100 = new Vector(1, 0, 0);
+        final Vector v001 = new Vector(0, 0, 1);
 
         // ============ Equivalence Partitions Tests ==============
 
-        // TC01: Ray intersects inside the triangle
+        // check if the ray is in the plane of the triangle
+
+        // TC01: Ray does not intersect the plane of the triangle
+        assertNull(plane.findIntersections(new Ray(new Point(0, 0, 1), new Vector(0, 1, 2))), "Ray does not intersect the plane of the triangle");
+
+        // check if the ray is in the triangle
+
+        // TC02: Ray intersects inside the triangle
         final var result1 = triangle.findIntersections(new Ray(new Point(0.5, 0.5, 1), v1));
         assertNotNull(result1, "Ray should intersect triangle");
         assertEquals(1, result1.size(), "Wrong number of points");
         assertEquals(List.of(new Point(0.5, 0.5, 0)), result1, "Ray inside triangle should intersect");
 
-        // TC02: Ray intersects outside the triangle - against edge
+        // TC03: Ray intersects outside the triangle - against edge
         assertNull(triangle.findIntersections(new Ray(new Point(1, -1, 1), v1)), "Ray outside triangle near edge should not intersect");
 
-        // TC03: Ray intersects outside the triangle - against vertex
+        // TC04: Ray intersects outside the triangle - against vertex
         assertNull(triangle.findIntersections(new Ray(new Point(-1, -1, 1), v1)), "Ray outside triangle vertex edge should not intersect");
 
 
         // =============== Boundary Values Tests ==================
 
-        // TC04: Ray intersects exactly on edge of triangle
-        assertNull(triangle.findIntersections(new Ray(new Point(1, -1, 1), v1)), "Ray on triangle edge should not be considered intersection");
+
+        // check if the ray is in the plane of the triangle
+
+        // Group 1: Ray is parallel to the plane of the triangle
+
+        // TC11: Ray is outside the plane of the triangle
+        assertNull(plane.findIntersections(new Ray(new Point(0, 0, 2), v100)), "Ray parallel and outside plane of triangle");
+
+        // TC12: Ray is in the plane of the triangle
+        assertNull(plane.findIntersections(new Ray(p100, v100)), "Ray in the plane of the triangle");
+
+        // Group 2: Ray is orthogonal to the plane
+
+        // TC21: Ray starts before the plane of the triangle
+        final var result2 = plane.findIntersections(new Ray(new Point(0.5, 0.5, -1), v001));
+        assertNotNull(result2, "Ray orthogonal to plane should intersect");
+        assertEquals(1, result2.size(), "Wrong number of points");
+        assertEquals(List.of(new Point(0.5, 0.5, 0)), result2, "Ray orthogonal to plane should intersect at origin");
+
+        // TC22: Ray starts in the plane
+        assertNull(plane.findIntersections(new Ray(new Point(0.5, 0.5, 0), v001)), "Orthogonal ray starts in plane");
+
+        // TC23: Ray starts after the plane
+        assertNull(plane.findIntersections(new Ray(p001, v001)), "Orthogonal ray starts after plane");
+
+        // TC31: Ray is neither parallel non orthogonal but starts in the plane
+        assertNull(plane.findIntersections(new Ray(p100, v001)), "Ray starts in plane and goes out");
 
 
-        // TC05: Ray intersects exactly on vertex of triangle
-        assertNull(triangle.findIntersections(new Ray(new Point(1, -1, 1), v1)), "Ray on triangle vertex should not be considered intersection");
+        //Group 4: check if the ray is in the plane of the triangle
+
+        // TC41: Ray intersects exactly on edge of triangle
+        assertNull(triangle.findIntersections(new Ray(new Point(0, 0.5, 1), v1)), "Ray on triangle edge should not be considered intersection");
 
 
-        // TC06: Ray intersects on edge continuation (outside triangle)
-        assertNull(triangle.findIntersections(new Ray(new Point(1, -1, 1), v1)), "Ray on edge continuation should not intersect triangle");
+        // TC42: Ray intersects exactly on vertex of triangle
+        assertNull(triangle.findIntersections(new Ray(new Point(0, 0, 1), v1)), "Ray on triangle vertex should not be considered intersection");
+
+        // TC43: Ray intersects on edge continuation (outside triangle)
+        assertNull(triangle.findIntersections(new Ray(new Point(0, -0.5, 1), v1)), "Ray on edge continuation should not intersect triangle");
+
     }
 
 }
