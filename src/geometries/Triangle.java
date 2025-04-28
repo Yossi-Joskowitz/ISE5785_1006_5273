@@ -1,6 +1,8 @@
 package geometries;
 
-import primitives.*;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
@@ -26,33 +28,27 @@ public class Triangle extends Polygon {
 
     @Override
     public List<Point> findIntersections(Ray ray) {
-
         List<Point> planeIntersections = plane.findIntersections(ray);
-        if (planeIntersections == null) {
-            return null;
-        }
+        if (planeIntersections == null) return null;
 
         Point p0 = ray.getHead();
         Vector v = ray.getDirection();
-        Point p = planeIntersections.getFirst();
 
-        Point p1 = vertices.get(0);
-        Point p2 = vertices.get(1);
-        Point p3 = vertices.get(2);
-
-        Vector v1p = p1.subtract(p0);
-        Vector v2p = p2.subtract(p0);
-        Vector v3p = p3.subtract(p0);
-
+        Vector v1p = vertices.get(0).subtract(p0);
+        Vector v2p = vertices.get(1).subtract(p0);
         Vector n1 = v1p.crossProduct(v2p).normalize();
-        Vector n2 = v2p.crossProduct(v3p).normalize();
-        Vector n3 = v3p.crossProduct(v1p).normalize();
-
         double sign1 = alignZero(v.dotProduct(n1));
-        double sign2 = alignZero(v.dotProduct(n2));
-        double sign3 = alignZero(v.dotProduct(n3));
+        if (sign1 == 0) return null;
 
-        return ((sign1 > 0 && sign2 > 0 && sign3 > 0) ||
-                (sign1 < 0 && sign2 < 0 && sign3 < 0)) ? List.of(p) : null;
+        Vector v3p = vertices.get(2).subtract(p0);
+        Vector n2 = v2p.crossProduct(v3p).normalize();
+        double sign2 = alignZero(v.dotProduct(n2));
+        if (sign1 * sign2 <= 0) return null;
+
+        Vector n3 = v3p.crossProduct(v1p).normalize();
+        double sign3 = alignZero(v.dotProduct(n3));
+        if (sign1 * sign3 <= 0) return null;
+
+        return List.of(planeIntersections.getFirst());
     }
 }

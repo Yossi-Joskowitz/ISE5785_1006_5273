@@ -1,6 +1,8 @@
 package geometries;
 
-import primitives.*;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
@@ -35,35 +37,25 @@ public class Sphere extends RadialGeometry {
 
     @Override
     public List<Point> findIntersections(Ray ray) {
-        Point p0 = ray.getHead();
-        Vector v = ray.getDirection();
-
-        if (p0.equals(center)) {
-            return List.of(p0.add(v.scale(radius)));
+        Vector u;
+        try {
+            u = center.subtract(ray.getHead());
+        } catch (IllegalArgumentException ignored) {
+            return List.of(ray.getPoint(radius));
         }
 
-        Vector u = center.subtract(p0);
-
-        double tm = alignZero(u.dotProduct(v));
-        double d = alignZero(Math.sqrt(alignZero(u.lengthSquared() - (tm * tm))));
-
-        if (d >= radius) {
+        double tm = alignZero(u.dotProduct(ray.getDirection()));
+        double dSquared = u.lengthSquared() - (tm * tm);
+        double thSquared = alignZero(radiusSquared - dSquared);
+        if (thSquared <= 0)
             return null;
-        }
+        double th = Math.sqrt(thSquared);
 
-        double th = alignZero(Math.sqrt(radius * radius - d * d));
+        double t2 = alignZero(tm + th); // t2 > t1
+        if (t2 <= 0) return null;
 
         double t1 = alignZero(tm - th);
-        double t2 = alignZero(tm + th);
-
-        if (t1 > 0 && t2 > 0) {
-            return List.of(ray.getPoint(t1), ray.getPoint(t2));
-        } else if (t1 > 0) {
-            return List.of(ray.getPoint(t1));
-        } else if (t2 > 0) {
-            return List.of(ray.getPoint(t2));
-        }
-        return null;
+        return t1 <= 0 ? List.of(ray.getPoint(t2)) : List.of(ray.getPoint(t1), ray.getPoint(t2));
     }
 
 }

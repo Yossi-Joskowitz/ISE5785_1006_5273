@@ -1,7 +1,5 @@
 package primitives;
 
-import static primitives.Util.isZero;
-
 /**
  * This class represents a ray, which is a half-line in geometry, defined by a starting point and a direction vector.
  * The vector defining the ray is normalized upon initialization.
@@ -55,8 +53,11 @@ public class Ray {
      * @return A point on the ray at the specified distance.
      */
     public Point getPoint(double t) {
-        return isZero(t) ? head :
-                head.add(direction.scale(t));
+        try {
+            return head.add(direction.scale(t));
+        } catch (IllegalArgumentException ignored) {
+            return head;
+        }
     }
 
 

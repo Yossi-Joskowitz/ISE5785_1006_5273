@@ -1,10 +1,10 @@
 package geometries;
 
-import primitives.*;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
-
-import static primitives.Util.isZero;
 
 /**
  * This class represents a tube in 3D space, defined by a radius and a central axis (ray).
@@ -31,9 +31,7 @@ public class Tube extends RadialGeometry {
     @Override
     public Vector getNormal(Point point) {
         double t = axis.getDirection().dotProduct(point.subtract(axis.getHead()));
-        return isZero(t) ? point.subtract(axis.getHead()).normalize() :
-                point.subtract(axis.getHead().add(axis.getDirection().scale(t))).normalize();
-
+        return point.subtract(axis.getPoint(t)).normalize();
     }
 
     @Override
