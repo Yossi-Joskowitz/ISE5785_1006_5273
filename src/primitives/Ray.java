@@ -32,6 +32,7 @@ public class Ray {
 
     /**
      * Returns the starting point of the ray.
+     *
      * @return The starting point of the ray.
      */
     public Point getHead() {
