@@ -5,7 +5,7 @@ import primitives.*;
 /**
  * This abstract class represents a geometric shape.
  */
-public abstract class Geometry {
+public abstract class Geometry implements Intersectable {
 
     /**
      * Returns the normal vector of the geometry at a given point.

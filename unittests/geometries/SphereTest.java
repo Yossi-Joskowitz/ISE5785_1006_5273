@@ -3,15 +3,12 @@ package geometries;
 import org.junit.jupiter.api.Test;
 import primitives.*;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Test class for {@link Sphere}.
- * <p>
- * This class contains unit tests for the methods of the {@link Sphere} class.
- * It includes tests for the constructor of the sphere and the {@link Sphere#getNormal(Point)} method.
- * The tests cover valid and invalid inputs, as well as boundary conditions.
  */
 class SphereTest {
 
@@ -21,6 +18,17 @@ class SphereTest {
      */
     private static final double DELTA = 0.000001;
 
+
+    /**
+     * A point used in some tests
+     */
+    private final Point p100 = new Point(1, 0, 0);
+    /**
+     * A vector used in some tests
+     */
+    private final Vector v001 = new Vector(0, 0, 1);
+
+
     /**
      * Test method for {@link Sphere#Sphere(Point, double)} constructor.
      * This test verifies correct behavior when constructing a Sphere with valid and invalid radii.
@@ -29,10 +37,10 @@ class SphereTest {
     void testConstructor() {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Testing the constructor of the sphere
-        assertDoesNotThrow(() -> new Sphere(new Point(0, 0, 0), 1), "Failed constructing a correct sphere");
+        assertDoesNotThrow(() -> new Sphere(Point.ZERO, 1), "Failed constructing a correct sphere");
         //TC02: Testing the sphere that was radius is 0 or negative
-        assertThrows(IllegalArgumentException.class, () -> new Sphere(new Point(0, 0, 0), 0), "Failed constructing a correct sphere");
-        assertThrows(IllegalArgumentException.class, () -> new Sphere(new Point(0, 0, 0), -1), "Failed constructing a correct sphere");
+        assertThrows(IllegalArgumentException.class, () -> new Sphere(Point.ZERO, 0), "Sphere with radius not exists");
+        assertThrows(IllegalArgumentException.class, () -> new Sphere(Point.ZERO, -1), "Sphere with a negative radius");
     }
 
     /**
@@ -42,19 +50,120 @@ class SphereTest {
     void testGetNormal() {
         // ============ Equivalence Partitions Tests ==============
 
-        Sphere sphere = new Sphere(new Point(0, 0, 0), 5);
+        Sphere sphere = new Sphere(Point.ZERO, 5);
         Point p = new Point(0, 5, 0);
 
         //TC01: Testing the getNormal in the sphere
         assertDoesNotThrow(() -> sphere.getNormal(p), "ERROR: getNormal of sphere doesn't throw if the point is the center");
 
-        // Compute the normal
         Vector normal = sphere.getNormal(p);
 
-        // TC02: Check if the normal vector has a unit length (should be 1)
-        assertEquals(1, normal.length(), DELTA, "The normal vector is not unit length");
-
-        // TC03: Check if the normal vector is perpendicular to the sphere's radius
+        // TC02: Check if the normal is the correct vector
         assertEquals(new Vector(0, 1, 0), normal, "The normal vector is incorrect");
+    }
+
+    /**
+     * Test method for {@link Sphere#findIntersections(Ray)}.
+     */
+    @Test
+    public void testFindIntersections() {
+
+        Sphere sphere = new Sphere(this.p100, 1d);
+        final Point gp1 = new Point(0.0651530771650466, 0.355051025721682, 0);
+        final Point gp2 = new Point(1.53484692283495, 0.844948974278318, 0);
+        final var exp = List.of(gp1, gp2);
+        final Vector v310 = new Vector(3, 1, 0);
+        final Vector v110 = new Vector(1, 1, 0);
+        final Vector v100 = new Vector(1, 0, 0);
+        final Vector v010 = new Vector(0, 1, 0);
+        final Point p01 = new Point(-1, 0, 0);
+        final Point p200 = new Point(2, 0, 0);
+
+
+        // ============ Equivalence Partitions Tests ==============
+        // TC01: Ray's line is outside the sphere (0 points)
+        assertNull(sphere.findIntersections(new Ray(p01, v110)), "Ray's line out of sphere");
+
+        // TC02: Ray starts before and crosses the sphere (2 points)
+        final var result1 = sphere.findIntersections(new Ray(p01, v310));
+        assertNotNull(result1, "Can't be empty list");
+        assertEquals(2, result1.size(), "Wrong number of points");
+        assertEquals(exp, result1, "Ray crosses sphere");
+
+        // TC03: Ray starts inside the sphere (1 point)
+        final var result2 = sphere.findIntersections(new Ray(this.p100, v001));
+        assertNotNull(result2, "Can't be empty list");
+        assertEquals(1, result2.size(), "Wrong number of points");
+        assertEquals(List.of(new Point(1, 0, 1)), result2, "Ray starts inside sphere");
+
+        // TC04: Ray starts after the sphere (0 points)
+        assertNull(sphere.findIntersections(new Ray(p01, new Vector(-2, 0, 0))), "Ray's line out of sphere");
+
+        // =============== Boundary Values Tests ==================
+
+        // **** Group 1: Ray's line crosses the sphere (but not the center)
+
+        // TC11: Ray starts at sphere and goes inside (1 points)
+        final var result3 = sphere.findIntersections(new Ray(gp1, v310));
+        assertNotNull(result3, "Can't be empty list");
+        assertEquals(1, result2.size(), "Wrong number of points");
+        assertEquals(List.of(gp2), result3, "Ray starts at sphere and goes inside");
+
+        // TC12: Ray starts at sphere and goes outside (0 points)
+        assertNull(sphere.findIntersections(new Ray(gp1, new Vector(-1, 0, 0))), "Ray's line out of sphere");
+
+        // **** Group 2: Ray's line goes through the center
+
+        // TC21: Ray starts before the sphere (2 points)
+        final var result4 = sphere.findIntersections(new Ray(p01, v100));
+        assertNotNull(result4, "Can't be empty list");
+        assertEquals(2, result4.size(), "Wrong number of points");
+        assertEquals(List.of(Point.ZERO, p200), result4, "Ray starts before the sphere");
+
+        // TC22: Ray starts at sphere and goes inside (1 points)
+        final var result5 = sphere.findIntersections(new Ray(p200, new Vector(-1, 0, 0)));
+        assertNotNull(result5, "Can't be empty list");
+        assertEquals(1, result5.size(), "Wrong number of points");
+        assertEquals(List.of(Point.ZERO), result5, "Ray starts before the sphere");
+
+        // TC23: Ray starts inside (1 points)
+        final var result6 = sphere.findIntersections(new Ray(new Point(0.5, 0, 0), v100));
+        assertNotNull(result6, "Can't be empty list");
+        assertEquals(1, result6.size(), "Wrong number of points");
+        assertEquals(List.of(p200), result6, "Ray starts inside sphere");
+
+        // TC24: Ray starts at the center (1 points)
+        final var result7 = sphere.findIntersections(new Ray(new Point(1, 0, 0), v100));
+        assertNotNull(result7, "Can't be empty list");
+        assertEquals(1, result7.size(), "Wrong number of points");
+        assertEquals(List.of(p200), result7, "Ray starts at the center");
+
+        // TC25: Ray starts at sphere and goes outside (0 points)
+        assertNull(sphere.findIntersections(new Ray(p200, v100)), "Ray's line out of sphere");
+
+        // TC26: Ray starts after sphere (0 points)
+        assertNull(sphere.findIntersections(new Ray(new Point(3, 0, 0), v100)), "Ray's line out of sphere");
+
+        // **** Group 3: Ray's line is tangent to the sphere (all tests 0 points)
+
+        // TC31: Ray starts before the tangent point
+        assertNull(sphere.findIntersections(new Ray(new Point(0, -1, 0), v010)), "Ray's line out of sphere");
+
+        // TC32: Ray starts at the tangent point
+        assertNull(sphere.findIntersections(new Ray(p200, v010)), "Ray's line out of sphere");
+
+        // TC33: Ray starts after the tangent point
+        assertNull(sphere.findIntersections(new Ray(new Point(0, 1, 0), v010)), "Ray's line out of sphere");
+
+        // **** Group 4: Special cases
+
+        // TC41: Ray's line is outside sphere, ray is orthogonal to ray start to sphere's center line
+        assertNull(sphere.findIntersections(new Ray(new Point(3, 0, 0), v010)), "Ray's line out of sphere");
+
+        // TC42: Ray's starts inside, ray is orthogonal to ray start to sphere's center line
+        final var result8 = sphere.findIntersections(new Ray(new Point(0.5, 0, 0), v010));
+        assertNotNull(result8, "Can't be empty list");
+        assertEquals(1, result8.size(), "Wrong number of points");
+        assertEquals(List.of(new Point(0.5, 0.8660254037844386, 0)), result8, "Ray's line out of sphere");
     }
 }

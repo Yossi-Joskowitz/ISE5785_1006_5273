@@ -7,11 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test class for {@link Tube}.
- * <p>
- * This class contains unit tests for the methods of the {@link Tube} class.
- * It includes tests for the constructor of the tube and the {@link Tube#getNormal(Point)} method.
- * The tests cover valid inputs, as well as boundary conditions for both the constructor and normal vector calculation.
- * </p>
  */
 class TubeTest {
 
@@ -39,8 +34,8 @@ class TubeTest {
         assertDoesNotThrow(() -> new Tube(1, r1), "Failed constructing a correct tube");
 
         // TC02: Testing the tube that was radius is 0 or negative
-        assertThrows(IllegalArgumentException.class, () -> new Tube(0, r1), "Failed constructing a correct tube");
-        assertThrows(IllegalArgumentException.class, () -> new Tube(-1, r1), "Failed constructing a correct tube");
+        assertThrows(IllegalArgumentException.class, () -> new Tube(0, r1), "Tube with radius not exists");
+        assertThrows(IllegalArgumentException.class, () -> new Tube(-1, r1), "Tube with a negative radius");
     }
 
     /**
@@ -55,14 +50,12 @@ class TubeTest {
         // TC01: Testing the getNormal in the tube
         assertDoesNotThrow(() -> tube.getNormal(p), "ERROR: getNormal of tube doesn't throw if the point is the center");
 
-        // Compute the normal
-        Vector normal = tube.getNormal(p);
-
-        // TC02: Check if the normal vector has a unit length (should be 1)
-        assertEquals(1, normal.length(), "The normal vector is not unit length");
 
         //============== Boundary Values Tests ==================
-        // TC03: Check if the normal vector is perpendicular to the tube's radius
+        // TC02: Check if the normal vector is orthogonal to the tube's ray
+
+        Vector normal = tube.getNormal(p);
+
         assertEquals(new Vector(0, 1, 0), normal, "The normal vector is incorrect");
     }
 }

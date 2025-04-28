@@ -3,16 +3,13 @@ package geometries;
 import primitives.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Test class for {@link Plane}.
- * <p>
- * This class contains unit tests for the methods of the {@link Plane} class.
- * It includes tests for the constructor of the plane with three points, as well as the {@link Plane#getNormal(Point)} method.
- * The tests cover valid inputs, as well as boundary conditions for the constructor and normal vector calculation.
- * </p>
+ * Unit tests for {@link Plane} class.
  */
 class PlaneTest {
 
@@ -41,13 +38,9 @@ class PlaneTest {
         // ============ Equivalence Partitions Tests ==============
 
         //TC01: Testing the plane that was made by three point
-        Plane p123 = null;
-        try {
-            p123 = new Plane(p1, p2, Point.ZERO);
-        } catch (IllegalArgumentException ex) {
-            fail("the Ctor plane with 3 points doesn't work (TC01)");
-        }
+        assertDoesNotThrow(() -> new Plane(p1, p2, Point.ZERO), "the Ctor plane with 3 points doesn't work (TC01)");
 
+        Plane p123 = new Plane(p1, p2, Point.ZERO);
         Vector n = p123.getNormal(p1);
 
         // TC02: Check if the normal vector has a unit length (should be 1)
@@ -84,18 +77,69 @@ class PlaneTest {
         // TC01: Testing the getNormal in the Plane
         assertDoesNotThrow(() -> p123.getNormal(p1), "The get normal function does not work.");
 
+        // TC01 Normal in any point at the plane
         Vector n = p123.getNormal(p1);
 
-        // TC02: Check if the normal vector has a unit length (should be 1)
+        // Check if the normal vector has a unit length (should be 1)
         assertEquals(1, n.length(), DELTA, "The nurmal is not whit the correct length");
 
-        // TC03: Check if the normal vector is perpendicular to the plane's direction vectors
+        // Check if the normal vector is perpendicular to the plane's direction vectors
         assertEquals(0, n.dotProduct(p2.subtract(p1)), DELTA, "The nurmal is not whit the correct direction");
         assertEquals(0, n.dotProduct(Point.ZERO.subtract(p1)), DELTA, "The nurmal is not whit the correct direction");
 
-        // TC04: Check if the normal is in the correct direction (either (0,0,1) or (0,0,-1))
-        assertTrue(n.equals(new Vector(0, 0, 1)) || n.equals(new Vector(0, 0, -1)),
-                "The normal is not in the correct direction");
 
     }
+
+    /**
+     * Test method for {@link Plane#findIntersections(Ray)}.
+     */
+    @Test
+    void testFindIntersections() {
+        final Plane plane = new Plane(Point.ZERO, new Vector(0, 0, 1));
+        final Vector v001 = new Vector(0, 0, 1);
+        final Vector v100 = new Vector(1, 0, 0);
+        final Point p100 = new Point(1, 0, 0);
+        final Point p001 = new Point(0, 0, 1);
+        // ============ Equivalence Partitions Tests ==============
+
+        // TC01: Ray intersects the plane
+        final var result1 = plane.findIntersections(new Ray(p001, new Vector(0, 1, -1)));
+        assertNotNull(result1, "Ray intersects the plane");
+        assertEquals(1, result1.size(), "Wrong number of points");
+        assertEquals(List.of(new Point(0, 1, 0)), result1, "Ray intersects the plane");
+
+        // TC02: Ray does not intersect the plane
+        assertNull(plane.findIntersections(new Ray(p100, new Vector(0, 1, 2))), "Ray does not intersect the plane");
+
+        // =============== Boundary Values Tests ==================
+
+        // Group 1: Ray is parallel to the plane
+
+        // TC11: Ray is outside the plane
+        assertNull(plane.findIntersections(new Ray(new Point(0, 0, 2), v100)), "Ray parallel and outside plane");
+
+        // TC12: Ray is in the plane
+        assertNull(plane.findIntersections(new Ray(p100, v100)), "Ray in the plane");
+
+        // Group 2: Ray is orthogonal to the plane
+
+        // TC21: Ray starts before the plane
+        final var result2 = plane.findIntersections(new Ray(new Point(0, 0, -1), v001));
+        assertNotNull(result2, "Ray orthogonal to plane");
+        assertEquals(1, result2.size(), "Wrong number of points");
+        assertEquals(List.of(Point.ZERO), result2, "Ray orthogonal to plane");
+
+        // TC22: Ray starts in the plane
+        assertNull(plane.findIntersections(new Ray(Point.ZERO, v001)), "Orthogonal ray starts in plane");
+
+        // TC23: Ray starts after the plane
+        assertNull(plane.findIntersections(new Ray(p001, v001)), "Orthogonal ray starts after plane");
+
+        // Group 3: Ray is neither parallel non orthogonal but starts in the plane
+        assertNull(plane.findIntersections(new Ray(p100, v001)), "Ray starts in plane and goes out");
+
+        // Group 4: Ray starts at the plane's reference point
+        assertNull(plane.findIntersections(new Ray(Point.ZERO, new Vector(0, 1, 1))), "Ray starts at plane's reference point");
+    }
+
 }

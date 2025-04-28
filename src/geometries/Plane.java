@@ -2,6 +2,10 @@ package geometries;
 
 import primitives.*;
 
+import java.util.List;
+
+import static primitives.Util.*;
+
 /**
  * Plane class represents a two-dimensional plane in 3D space.
  */
@@ -23,19 +27,12 @@ public class Plane extends Geometry {
      * @param p1 the first point on the plane
      * @param p2 the second point on the plane
      * @param p3 the third point on the plane
+     * @throws IllegalArgumentException if the points are collinear
      */
     public Plane(Point p1, Point p2, Point p3) {
-        if (p1.equals(p2) || p1.equals(p3) || p2.equals(p3)) {
-            throw new IllegalArgumentException("Points must be distinct");
-        }
         Vector v1 = p2.subtract(p1);
         Vector v2 = p3.subtract(p1);
-        Vector n;
-        try {
-            n = v1.crossProduct(v2);
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("The points are collinear");
-        }
+        Vector n = v1.crossProduct(v2);
 
         this.point = p1;
         this.normal = n.normalize();
@@ -52,15 +49,32 @@ public class Plane extends Geometry {
         this.point = point;
     }
 
-    /**
-     * Get the normal vector to the plane.
-     *
-     * @param point a point on the plane (the plane's normal is independent of the point)
-     * @return the normal vector to the plane
-     */
+
     @Override
     public Vector getNormal(Point point) {
         return normal;
     }
 
+
+    @Override
+    public List<Point> findIntersections(Ray ray) {
+        Point p0 = ray.getHead();
+        Vector v = ray.getDirection();
+
+        if (p0.equals(point)) {
+            return null;
+        }
+
+        double numerator = alignZero(normal.dotProduct(point.subtract(p0)));
+        double denominator = normal.dotProduct(v);
+
+        // if denominator is 0 → the ray is parallel to the plane
+        if (isZero(denominator)) {
+            return null;
+        }
+
+        double t = alignZero(numerator / denominator);
+
+        return t <= 0 ? null : List.of(ray.getPoint(t));
+    }
 }
