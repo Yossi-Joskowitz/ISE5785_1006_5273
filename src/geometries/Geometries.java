@@ -3,7 +3,6 @@ package geometries;
 import primitives.Point;
 import primitives.Ray;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -50,10 +49,10 @@ public class Geometries implements Intersectable {
         for (Intersectable geometry : geometries) {
             List<Point> tempIntersections = geometry.findIntersections(ray);
             if (tempIntersections != null) {
-                if (intersections == null) {
-                    intersections = new LinkedList<>();
-                }
-                intersections.addAll(tempIntersections);
+                if (intersections == null)
+                    intersections = new LinkedList<>(tempIntersections);
+                else
+                    intersections.addAll(tempIntersections);
             }
         }
 
