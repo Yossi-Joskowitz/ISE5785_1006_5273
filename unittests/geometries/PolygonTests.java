@@ -106,6 +106,10 @@ class PolygonTests {
         );
 
         final Vector v1 = new Vector(0, 0, -1);
+        final Vector v001 = new Vector(0, 0, 1);
+        final Vector v100 = new Vector(1, 0, 0);
+        final Point p100 = new Point(1, 0, 0);
+
 
         // ============ Equivalence Partitions Tests ==============
 
@@ -132,6 +136,37 @@ class PolygonTests {
         // TC06: Ray intersects on edge continuation (extends beyond polygon)
         assertNull(polygon.findIntersections(new Ray(new Point(2.5, 0, 1), v1)), "Ray on edge continuation should not intersect");
 
+
+        // =============== Plane Related Tests ==================
+
+        // Group 1: Ray is parallel to the plane of the polygon
+
+        // TC11: Ray parallel and outside the plane
+        assertNull(polygon.findIntersections(new Ray(new Point(0, 0, 1), v100)), "Ray parallel and outside the plane should not intersect");
+
+        // TC12: Ray parallel and in the plane
+        assertNull(polygon.findIntersections(new Ray(p100, v100)), "Ray parallel and in the plane should not intersect");
+
+        // Group 2: Ray is orthogonal to the plane
+
+        // TC21: Ray orthogonal to the plane, starting before the plane
+        var result2 = polygon.findIntersections(new Ray(new Point(1, 1, -1), v001));
+        assertNotNull(result2, "Orthogonal ray from below should intersect polygon");
+        assertEquals(1, result2.size(), "Wrong number of points");
+        assertEquals(List.of(new Point(1, 1, 0)), result2, "Wrong intersection point for orthogonal ray");
+
+        // TC22: Ray orthogonal to the plane, starting in the plane
+        assertNull(polygon.findIntersections(new Ray(new Point(1, 1, 0), v001)), "Orthogonal ray starting inside plane should not intersect");
+
+        // TC23: Ray orthogonal to the plane, starting after the plane
+        assertNull(polygon.findIntersections(new Ray(new Point(1, 1, 1), v001)), "Orthogonal ray starting after the plane should not intersect");
+
+        // Group 3: Ray is neither parallel nor orthogonal but starts in the plane
+
+        // TC31: Ray starts in the plane and goes upwards (non-orthogonal)
+        assertNull(polygon.findIntersections(new Ray(p100, new Vector(1, 1, 1))), "Ray starting in plane going upwards should not intersect");
+
     }
+
 
 }
