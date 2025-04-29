@@ -1,7 +1,9 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.*;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
@@ -63,7 +65,7 @@ class TubeTest {
 
     @Test
     void testFindIntersections() {
-        final Tube tube = new Tube(1,new Ray(new Point(1, 0, 1), new Vector(0, 0, 1)));
+        final Tube tube = new Tube(1, new Ray(new Point(1, 0, 1), new Vector(0, 0, 1)));
         final Point gp1 = new Point(0.0651530771650466, 0.355051025721682, 0);
         final Point gp2 = new Point(1.53484692283495, 0.844948974278318, 0);
         final var exp = List.of(gp1, gp2);
@@ -99,7 +101,7 @@ class TubeTest {
         // Group 1: Ray is tangent to the tube
 
         // TC11: Ray is tangent to the tube, starts before point of tangency (no intersection)
-        assertNull(tube.findIntersections(new Ray(new Point(2,-1, 0), v010)), "Ray is tangent to tube");
+        assertNull(tube.findIntersections(new Ray(new Point(2, -1, 0), v010)), "Ray is tangent to tube");
 
         // TC12: Ray is tangent to the tube, starts at point of tangency (no intersection)
         assertNull(tube.findIntersections(new Ray(new Point(2, 0, 0), v010)), "Ray is tangent at point");
@@ -113,7 +115,7 @@ class TubeTest {
         final var result3 = tube.findIntersections(new Ray(new Point(0, 0.5, 1), v100));
         assertNotNull(result3, "Shouldn't be null");
         assertEquals(2, result3.size(), "Expected 2 intersection points");
-        assertEquals(List.of(new Point(0.1339745962155614, 0.5, 1), new Point(1.8660254037844386,0.5, 1)), result3, "Ray orthogonal to tube");
+        assertEquals(List.of(new Point(0.1339745962155614, 0.5, 1), new Point(1.8660254037844386, 0.5, 1)), result3, "Ray orthogonal to tube");
 
         // TC22: Ray is orthogonal to axis, starts inside (1 point)
         List<Point> result4 = tube.findIntersections(new Ray(new Point(1.5, 0.5, 1), v100));
@@ -139,7 +141,7 @@ class TubeTest {
         assertNull(tube.findIntersections(new Ray(new Point(3, 0, 0), new Vector(0, 0, 1))), "Ray is parallel and outside");
 
         // TC32: Ray parallel to axis, inside (0 points)
-        assertNull(tube.findIntersections( new Ray(new Point(1.5, 0, -1), new Vector(0, 0, 1))), "Ray is parallel and inside tube — no intersection");
+        assertNull(tube.findIntersections(new Ray(new Point(1.5, 0, -1), new Vector(0, 0, 1))), "Ray is parallel and inside tube — no intersection");
 
         // TC33: Ray parallel to axis, starts at center (0 points)
         assertNull(tube.findIntersections(new Ray(new Point(1, 0, 0), new Vector(0, 0, 1))), "Ray is parallel and at center");
@@ -213,9 +215,6 @@ class TubeTest {
 
         // TC55: Ray starts at tube and goes outside (0 points)
         assertNull(tube.findIntersections(new Ray(new Point(2, 0, 1), v100)), "Ray's line out of tube");
-
-
-
 
 
 //        // TC01: Ray starts from the origin and is orthogonal to the tube axis (0°)
