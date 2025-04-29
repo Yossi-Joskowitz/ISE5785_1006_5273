@@ -67,6 +67,7 @@ public class Camera implements Cloneable {
         return null;
     }
 
+
     /**
      * The Builder class for the Camera class.
      */
@@ -126,6 +127,7 @@ public class Camera implements Cloneable {
             return this;
         }
 
+
         /**
          * Sets the direction vector of the camera which gets one point.
          *
@@ -174,7 +176,7 @@ public class Camera implements Cloneable {
             return this;
         }
 
-        public Camera build() {
+        public Camera build() throws CloneNotSupportedException {
 
             final String errorDesc = "Missing rendering data";
 
@@ -184,8 +186,8 @@ public class Camera implements Cloneable {
                 throw new MissingResourceException(errorDesc, "Camera", "The camera direction is not set");
             if (camera.vUp == null)
                 throw new MissingResourceException(errorDesc, "Camera", "The camera up vector is not set");
-            //if (camera.vRight == null)
-            //    throw new MissingResourceException(errorDesc, "Camera", "The camera right vector is not set");
+            if (camera.vRight == null)
+                throw new MissingResourceException(errorDesc, "Camera", "The camera right vector is not set");
             if (camera.distance == 0)
                 throw new MissingResourceException(errorDesc, "Camera", "The camera distance is not set");
             if (camera.width == 0 || camera.height == 0)
@@ -198,33 +200,11 @@ public class Camera implements Cloneable {
                 throw new IllegalArgumentException("The data is incorrect The distance and size must be positive.");
 
             // Normalize direction and up vectors
-            camera.vTo = camera.vTo.normalize();
-            camera.vUp = camera.vUp.normalize();
+//            camera.vTo = camera.vTo.normalize();
+//            camera.vUp = camera.vUp.normalize();
+//            camera.vRight = camera.vRight.normalize();
 
-            // Compute right vector if not already set
-            if (camera.vRight == null)
-                camera.vRight = camera.vTo.crossProduct(camera.vUp).normalize();
-            else
-                camera.vRight = camera.vRight.normalize();
-
-            // Recalculate exact vUp using vRight × vTo to ensure orthogonality
-            camera.vUp = camera.vRight.crossProduct(camera.vTo).normalize();
-
-            // Check orthogonality
-            if (!isZero(camera.vTo.dotProduct(camera.vUp)) ||
-                    !isZero(camera.vTo.dotProduct(camera.vRight)) ||
-                    !isZero(camera.vUp.dotProduct(camera.vRight))) {
-                throw new IllegalArgumentException("Camera vectors are not orthogonal.");
-            }
-
-
-            //if (isZero(camera.vTo.length()) || isZero(camera.vUp.length()) || isZero(camera.vRight.length()))
-            //    throw new IllegalArgumentException("One of the vectors is zero");
-
-            //if (!isZero(camera.vTo.length() - 1) || !isZero(camera.vUp.length() - 1) || !isZero(camera.vRight.length() - 1))
-            //   throw new IllegalArgumentException("One of the vectors is not normalized");
-            return camera;
-            //return (Camera) camera.clone();
+            return (Camera) camera.clone();
         }
 
     }

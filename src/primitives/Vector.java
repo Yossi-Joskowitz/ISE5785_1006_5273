@@ -7,6 +7,19 @@ package primitives;
 public class Vector extends Point {
 
     /**
+     * A constant representing the (1, 0, 0) vector.
+     */
+    public static final Vector AXIS_X = new Vector(1, 0, 0);
+    /**
+     * A constant representing the (0, 1, 0) vector.
+     */
+    public static final Vector AXIS_Y = new Vector(0, 1, 0);
+    /**
+     * A constant representing the (0, 0, 1) vector.
+     */
+    public static final Vector AXIS_Z = new Vector(0, 0, 1);
+
+    /**
      * Constructor that initializes a Vector with three values.
      *
      * @param d1 The x coordinate.
