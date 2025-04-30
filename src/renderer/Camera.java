@@ -64,23 +64,27 @@ public class Camera implements Cloneable {
      * @return A ray from the camera through the center of the specified pixel in the view plane.
      */
     public Ray constructRay(int nX, int nY, int j, int i) {
-        // חישוב הרוחב והגובה של כל פיקסל במישור התצוגה
-        double pixelWidth = width / nX;
-        double pixelHeight = height / nY;
 
-        // חישוב מרכז הפיקסל במישור התצוגה
-        double xJ = (j - (nX / 2.0)) * pixelWidth + pixelWidth / 2.0;
-        double yI = (i - (nY / 2.0)) * pixelHeight + pixelHeight / 2.0;
+        if (j < 0 || j >= nX || i < 0 || i >= nY)
+            throw new IllegalArgumentException("Pixel index out of bounds");
 
-        // חישוב המיקום של הפיקסל במרחב התלת-ממדי
-        Point pixelCenter = p0.add(vTo.scale(distance))
-                .add(vRight.scale(xJ))
-                .subtract(vUp.scale(yI));
+        if (nX <= 0 || nY <= 0)
+            throw new IllegalArgumentException("Number of pixels must be positive");
 
-        // יצירת קרן מהמיקום של המצלמה אל מרכז הפיקסל במישור התצוגה
-        Vector direction = pixelCenter.subtract(p0).normalize();
+        double rX = width / nX;
+        double rY = height / nY;
 
-        return new Ray(p0, direction);
+
+        double xJ = (j - (nX - 1) / 2.0) * rX;
+        double yI = -(i - (nY - 1) / 2.0) * rY;
+
+        Point pij = p0.add(vTo.scale(distance));
+        if (!isZero(xJ))
+            pij = pij.add(vRight.scale(xJ));
+        if (!isZero(yI))
+            pij = pij.add(vUp.scale(yI));
+
+        return new Ray(p0, pij.subtract(p0));
     }
 
 
@@ -136,8 +140,6 @@ public class Camera implements Cloneable {
          */
         public Builder setDirection(Point p, Vector vUp) {
             camera.vTo = p.subtract(camera.p0).normalize();
-            if (!isZero(camera.vTo.dotProduct(vUp)))
-                throw new IllegalArgumentException("The two vectors are not orthogonal");
             camera.vRight = camera.vTo.crossProduct(vUp).normalize();
             camera.vUp = camera.vRight.crossProduct(camera.vTo).normalize();
             return this;
@@ -192,6 +194,11 @@ public class Camera implements Cloneable {
             return this;
         }
 
+        /**
+         * Builds the Camera object.
+         *
+         * @return The camera object.
+         */
         public Camera build() throws CloneNotSupportedException {
 
             final String errorDesc = "Missing rendering data";
@@ -215,10 +222,6 @@ public class Camera implements Cloneable {
             if (camera.distance < 0 || camera.width < 0 || camera.height < 0)
                 throw new IllegalArgumentException("The data is incorrect The distance and size must be positive.");
 
-            // Normalize direction and up vectors
-//            camera.vTo = camera.vTo.normalize();
-//            camera.vUp = camera.vUp.normalize();
-//            camera.vRight = camera.vRight.normalize();
 
             return (Camera) camera.clone();
         }

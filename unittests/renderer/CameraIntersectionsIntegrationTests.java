@@ -59,7 +59,7 @@ public class CameraIntersectionsIntegrationTests {
      * Integration test: camera and sphere
      */
     @Test
-    public void testSphereIntersections() throws CloneNotSupportedException {
+    public void testSphereIntersections() {
         Camera camera1 = cameraBuilder.setLocation(Point.ZERO).build();
         Camera camera2 = cameraBuilder.setLocation(new Point(0, 0, 0.5)).build();
 
@@ -83,7 +83,7 @@ public class CameraIntersectionsIntegrationTests {
      * Integration test: camera and plane
      */
     @Test
-    public void testPlaneIntersections() throws CloneNotSupportedException {
+    public void testPlaneIntersections() {
         Camera camera = cameraBuilder.setLocation(Point.ZERO).build();
         // TC01: Plane is orthogonal to vTo and in front of the camera – all 9 rays intersect
         countIntersections(camera, new Plane(new Point(0, 0, -5), new Vector(0, 0, 1)), 9);
@@ -102,12 +102,12 @@ public class CameraIntersectionsIntegrationTests {
      * Integration test: camera and triangle
      */
     @Test
-    public void testTriangleIntersections() throws CloneNotSupportedException {
+    public void testTriangleIntersections() {
         Camera camera = cameraBuilder.setLocation(Point.ZERO).build();
         // TC01: Triangle is in front of the camera and one rays intersect
         countIntersections(camera, new Triangle(new Point(0, 1, -2), new Point(1, -1, -2), new Point(-1, -1, -2)), 1);
         // TC02: Triangle is in front of the camera and two rays intersect
-        countIntersections(camera, new Triangle(new Point(0, 20, -2), new Point(1, -1, -2), new Point(-1, -1, -2)), 1);
+        countIntersections(camera, new Triangle(new Point(0, 20, -2), new Point(1, -1, -2), new Point(-1, -1, -2)), 2);
         // TC03: Triangle is behind the camera – no ray intersects
         countIntersections(camera, new Triangle(new Point(0, 20, 2), new Point(1, -1, 2), new Point(-1, -1, 2)), 0);
 

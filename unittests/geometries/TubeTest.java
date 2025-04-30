@@ -63,6 +63,9 @@ class TubeTest {
         assertEquals(new Vector(0, 1, 0), normal, "The normal vector is incorrect");
     }
 
+    /**
+     * Test method for {@link Tube#findIntersections(Ray)}.
+     */
     @Test
     void testFindIntersections() {
         final Tube tube = new Tube(1, new Ray(new Point(1, 0, 1), new Vector(0, 0, 1)));

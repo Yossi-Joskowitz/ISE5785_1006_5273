@@ -30,7 +30,7 @@ class CameraTest {
      * {@link renderer.Camera#constructRay(int, int, int, int)}.
      */
     @Test
-    void testConstructRay() throws CloneNotSupportedException {
+    void testConstructRay() {
         cameraBuilder.setDirection(new Vector(0, 0, -1), new Vector(0, -1, 0));
         Camera camera1 = cameraBuilder.setVpSize(8, 8).build();
         Camera camera2 = cameraBuilder.setVpSize(6, 6).build();
@@ -67,8 +67,12 @@ class CameraTest {
 
     }
 
+    /**
+     * Test method for
+     * {@link renderer.Camera#constructRay(int, int, int, int)}.
+     */
     @Test
-    void testBuilder() throws CloneNotSupportedException {
+    void testBuilder() {
         cameraBuilder.setVpSize(4, 4).setResolution(2, 2);
 
         // ============ Equivalence Partitions Tests ==============
