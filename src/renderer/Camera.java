@@ -55,16 +55,32 @@ public class Camera implements Cloneable {
     }
 
     /**
-     * The function that creates a ray from the camera to a specific pixel on the view plane.
+     * Constructs a ray from the camera through the center of a given pixel in the view plane.
      *
-     * @param nX
-     * @param nY
-     * @param j
-     * @param i
-     * @return
+     * @param nX The number of pixels in the x direction (width of the view plane).
+     * @param nY The number of pixels in the y direction (height of the view plane).
+     * @param j  The pixel index in the x direction (horizontal index).
+     * @param i  The pixel index in the y direction (vertical index).
+     * @return A ray from the camera through the center of the specified pixel in the view plane.
      */
     public Ray constructRay(int nX, int nY, int j, int i) {
-        return null;
+        // חישוב הרוחב והגובה של כל פיקסל במישור התצוגה
+        double pixelWidth = width / nX;
+        double pixelHeight = height / nY;
+
+        // חישוב מרכז הפיקסל במישור התצוגה
+        double xJ = (j - (nX / 2.0)) * pixelWidth + pixelWidth / 2.0;
+        double yI = (i - (nY / 2.0)) * pixelHeight + pixelHeight / 2.0;
+
+        // חישוב המיקום של הפיקסל במרחב התלת-ממדי
+        Point pixelCenter = p0.add(vTo.scale(distance))
+                .add(vRight.scale(xJ))
+                .subtract(vUp.scale(yI));
+
+        // יצירת קרן מהמיקום של המצלמה אל מרכז הפיקסל במישור התצוגה
+        Vector direction = pixelCenter.subtract(p0).normalize();
+
+        return new Ray(p0, direction);
     }
 
 
