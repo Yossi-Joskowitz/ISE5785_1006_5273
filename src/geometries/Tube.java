@@ -80,6 +80,5 @@ public class Tube extends RadialGeometry {
         if (t2 > 0d)
             return List.of(ray.getPoint(t2));
         return null;
-        
     }
 }
