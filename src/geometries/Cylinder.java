@@ -1,6 +1,12 @@
 package geometries;
 
-import primitives.*;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
+
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 
 import static primitives.Util.alignZero;
 
@@ -63,5 +69,64 @@ public class Cylinder extends Tube {
 
         // Point is on the curved surface
         return point.subtract(axis.getPoint(t)).normalize(); // Normal is perpendicular to the curved surface
+    }
+
+    @Override
+    public List<Point> findIntersections(Ray ray) {
+        List<Point> intersections = new LinkedList<>();
+
+        Tube tube = new Tube(radius, axis);
+        List<Point> infiniteCylinderIntersections = tube.findIntersections(ray);
+        if (infiniteCylinderIntersections != null) {
+            intersections.addAll(infiniteCylinderIntersections);
+        }
+
+        // Remove intersections outside the cylinder height
+        Iterator<Point> iterator = intersections.iterator();
+        while (iterator.hasNext()) {
+            Point intersection = iterator.next();
+            double t = alignZero(axis.getDirection().dotProduct(intersection.subtract(axis.getHead())));
+            if (t <= 0d || alignZero(t - height) >= 0d) {
+                iterator.remove();
+            }
+        }
+
+        // Define planes for the bottom and top bases
+        Plane bottomBase = new Plane(axis.getHead(), axis.getDirection());
+        Plane topBase = new Plane(axis.getPoint(height), axis.getDirection());
+
+        // Return intersections if there are exactly 2 (so they are on the sides of the cylinder)
+        if (intersections.size() == 2) {
+            return List.of(intersections.get(0), intersections.get(1));
+        }
+
+
+        // Find intersections with the bottom base
+        List<Point> bottomBaseIntersections = bottomBase.findIntersections(ray);
+        if (bottomBaseIntersections != null && axis.getHead().distanceSquared(bottomBaseIntersections.getFirst()) <= radius * radius)
+            intersections.add(bottomBaseIntersections.getFirst());
+
+
+        // Find intersections with the top base
+        List<Point> topBaseIntersections = topBase.findIntersections(ray);
+        if (topBaseIntersections != null && axis.getPoint(height).distanceSquared(topBaseIntersections.getFirst()) <= radius * radius)
+            intersections.add(topBaseIntersections.getFirst());
+
+        // if the ray is tangent to the cylinder
+        if (intersections.size() == 2 && axis.getHead().distanceSquared(intersections.get(0)) == radius * radius &&
+                axis.getPoint(height).distanceSquared(intersections.get(1)) == radius * radius) {
+            Vector v = intersections.get(1).subtract(intersections.get(0));
+            if (v.normalize().equals(axis.getDirection()) || v.normalize().equals(axis.getDirection().scale(-1d)))
+                return null;
+        }
+
+        if (intersections.size() == 1) {
+            return List.of(intersections.getFirst());
+        }
+        if (intersections.size() == 2) {
+            return List.of(intersections.get(0), intersections.get(1));
+        }
+        return null;
+
     }
 }

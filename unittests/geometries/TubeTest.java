@@ -67,222 +67,264 @@ class TubeTest {
      * Test method for {@link Tube#findIntersections(Ray)}.
      */
     @Test
-    void testFindIntersections() {
-        final Tube tube = new Tube(1, new Ray(new Point(1, 0, 1), new Vector(0, 0, 1)));
-        final Point gp1 = new Point(0.0651530771650466, 0.355051025721682, 0);
-        final Point gp2 = new Point(1.53484692283495, 0.844948974278318, 0);
-        final var exp = List.of(gp1, gp2);
-        final Vector v310 = new Vector(3, 1, 0);
-        final Vector v110 = new Vector(1, 1, 0);
-        final Vector v100 = new Vector(1, 0, 0);
-        final Vector v010 = new Vector(0, 1, 0);
-        final Point pm100 = new Point(-1, 0, 0);
-        final Point p100 = new Point(1, 0, 0);
-        final Point p200 = new Point(2, 0, 0);
+    public void testFindIntersectionsRay() {
+        Tube tube1 = new Tube(1d, new Ray(new Point(1, 0, 0), new Vector(0, 1, 0)));
+        Vector vAxis = new Vector(0, 0, 1);
+        Tube tube2 = new Tube(1d, new Ray(new Point(1, 1, 1), vAxis));
+        Ray ray;
 
         // ============ Equivalence Partitions Tests ==============
-        // TC01: Ray is outside and doesn't intersect the tube (0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(3, 0, 0), v110)), "Ray is outside the tube");
+        // TC01: Ray's line is outside the tube (0 points)
+        ray = new Ray(new Point(1, 1, 2), new Vector(1, 1, 0));
+        assertNull(tube1.findIntersections(ray), "Must not be intersections");
 
-        // TC02: Ray crosses the tube (2 points)
-        final var result1 = tube.findIntersections(new Ray(pm100, v310));
-        assertNotNull(result1, "Can't be empty list");
-        assertEquals(2, result1.size(), "Wrong number of points");
-        assertEquals(exp, result1, "Ray crosses tube");
+        // TC02: Ray's crosses the tube (2 points)
+        ray = new Ray(new Point(0, 0, 0), new Vector(2, 1, 1));
+        List<Point> result = tube2.findIntersections(ray);
+        assertEquals(2, result.size(), "must be 2 intersections");
 
-        // TC03: Ray starts inside the tube (1 point)
-        final var result2 = tube.findIntersections(new Ray(new Point(1.5, 0, 0), v100));
-        assertNotNull(result2, "Can't be empty list");
-        assertEquals(1, result2.size(), "Wrong number of points");
-        assertEquals(List.of(new Point(2, 0, 0)), result2, "Ray starts inside tube");
-
-        // TC04: Ray starts after the tube (0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(3, 0, 0), v100)), "Ray's line out of tube");
+        // TC03: Ray's starts within tube and crosses the tube (1 point)
+        ray = new Ray(new Point(1, 0.5, 0.5), new Vector(2, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
         // =============== Boundary Values Tests ==================
 
-        // Group 1: Ray is tangent to the tube
+        // Ray's line is parallel to the axis (0 points)
+        // TC11: Ray is inside the tube (0 points)
+        ray = new Ray(new Point(0.5, 0.5, 0.5), vAxis);
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC11: Ray is tangent to the tube, starts before point of tangency (no intersection)
-        assertNull(tube.findIntersections(new Ray(new Point(2, -1, 0), v010)), "Ray is tangent to tube");
+        // TC12: Ray is outside the tube
+        ray = new Ray(new Point(0.5, -0.5, 0.5), vAxis);
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC12: Ray is tangent to the tube, starts at point of tangency (no intersection)
-        assertNull(tube.findIntersections(new Ray(new Point(2, 0, 0), v010)), "Ray is tangent at point");
+        // TC13: Ray is at the tube surface
+        ray = new Ray(new Point(2, 1, 0.5), vAxis);
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC13: Ray is tangent to the tube, starts after point of tangency (no intersection)
-        assertNull(tube.findIntersections(new Ray(new Point(2, 1, 0), v010)), "Ray is tangent after point");
+        // TC14: Ray is inside the tube and starts against axis head
+        ray = new Ray(new Point(0.5, 0.5, 1), vAxis);
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // Group 2: Ray is orthogonal to the tube axis
+        // TC15: Ray is outside the tube and starts against axis head
+        ray = new Ray(new Point(0.5, -0.5, 1), vAxis);
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC21: Ray is orthogonal to the tube axis and intersects (2 points)
-        final var result3 = tube.findIntersections(new Ray(new Point(0, 0.5, 1), v100));
-        assertNotNull(result3, "Shouldn't be null");
-        assertEquals(2, result3.size(), "Expected 2 intersection points");
-        assertEquals(List.of(new Point(0.1339745962155614, 0.5, 1), new Point(1.8660254037844386, 0.5, 1)), result3, "Ray orthogonal to tube");
+        // TC16: Ray is at the tube surface and starts against axis head
+        ray = new Ray(new Point(2, 1, 1), vAxis);
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC22: Ray is orthogonal to axis, starts inside (1 point)
-        List<Point> result4 = tube.findIntersections(new Ray(new Point(1.5, 0.5, 1), v100));
-        assertNotNull(result4, "Shouldn't be null");
-        assertEquals(1, result4.size(), "Expected 1 intersection point");
-        assertEquals(List.of(new Point(1.8660254037844386, 0.5, 1)), result4, "Ray orthogonal to tube");
+        // TC17: Ray is inside the tube and starts at axis head
+        ray = new Ray(new Point(1, 1, 1), vAxis);
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC23: Ray is orthogonal, starts at center under the ray(1 point)
-        final var result5 = tube.findIntersections(new Ray(p100, v100));
-        assertNotNull(result5, "Shouldn't be null");
-        assertEquals(1, result5.size(), "Expected 2 intersection points");
-        assertEquals(List.of(new Point(2, 0, 0)), result5, "Ray orthogonal to tube");
+        // Ray is orthogonal but does not begin against the axis head
+        // TC21: Ray starts outside and the line is outside (0 points)
+        ray = new Ray(new Point(0, 2, 2), new Vector(1, 1, 0));
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC24: Ray is orthogonal, starts at center an the ray(1 point)
-        final var result6 = tube.findIntersections(new Ray(new Point(1, 0, 2), v100));
-        assertNotNull(result6, "Shouldn't be null");
-        assertEquals(1, result6.size(), "Expected 2 intersection points");
-        assertEquals(List.of(new Point(2, 0, 2)), result6, "Ray orthogonal to tube");
+        // TC22: The line is tangent and the ray starts before the tube (0 points)
+        ray = new Ray(new Point(0, 2, 2), new Vector(1, 0, 0));
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // Group 3: Ray is parallel to the tube axis
+        // TC23: Ray starts before (2 points)
+        ray = new Ray(new Point(0, 0, 2), new Vector(2, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(2, result.size(), "must be 2 intersections");
 
-        // TC31: Ray parallel to tube axis and outside (0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(3, 0, 0), new Vector(0, 0, 1))), "Ray is parallel and outside");
+        // TC24: Ray starts at the surface and goes inside (1 point)
+        ray = new Ray(new Point(0.4, 0.2, 2), new Vector(2, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
-        // TC32: Ray parallel to axis, inside (0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(1.5, 0, -1), new Vector(0, 0, 1))), "Ray is parallel and inside tube — no intersection");
+        // TC25: Ray starts inside (1 point)
+        ray = new Ray(new Point(1, 0.5, 2), new Vector(2, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
-        // TC33: Ray parallel to axis, starts at center (0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(1, 0, 0), new Vector(0, 0, 1))), "Ray is parallel and at center");
+        // TC26: Ray starts before and crosses the axis (2 points)
+        ray = new Ray(new Point(1, -1, 2), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(2, result.size(), "must be 2 intersections");
 
-        // TC34: Ray parallel to axis, starts at center of the axis and moves away (0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(1, 0, 2), new Vector(0, 0, 1))), "Ray is parallel and at center");
+        // TC27: Ray starts inside and the line crosses the axis (1 point)
+        ray = new Ray(new Point(1, 0.5, 2), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
-        // TC35: Ray parallel to axis, starts at center of the axis and goes to the other side of the axis(0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(1, 0, 2), new Vector(0, 0, -1))), "Ray is parallel and at center");
+        // TC28: Ray starts at the surface and goes outside and the line crosses the axis (0 points)
+        ray = new Ray(new Point(1, 2, 2), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
 
-        // TC36: Ray parallel to axis and on the tube (0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(2, 0, 0), new Vector(0, 0, 1))), "Ray is parallel and on the tube");
+        // TC29: Ray starts after and crosses the axis (0 points)
+        ray = new Ray(new Point(1, 3, 2), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
 
-        //TC37: Ray parallel to axis and on the tube goes to the other side of the axis(0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(2, 0, 2), new Vector(0, 0, -1))), "Ray is parallel and on the tube");
+        // Ray is orthogonal to axis and begins against the axis head
+        // TC40: Ray starts outside and the line is outside (0 Points)
+        ray = new Ray(new Point(0, 2, 1), new Vector(1, 1, 0));
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // **** Group 4: Ray's line goes through the center of the tube
+        // TC41: The line is tangent and the ray starts at the tube
+        ray = new Ray(new Point(1, 2, 1), new Vector(1, 0, 0));
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC41: Ray starts before the tube (2 points)
-        final var result7 = tube.findIntersections(new Ray(pm100, v100));
-        assertNotNull(result7, "Can't be empty list");
-        assertEquals(2, result7.size(), "Wrong number of points");
-        assertEquals(List.of(Point.ZERO, p200), result7, "Ray starts before the tube");
+        // TC42: The line is tangent and the ray starts after the tube
+        ray = new Ray(new Point(2, 2, 2), new Vector(1, 0, 0));
+        assertNull(tube2.findIntersections(ray), "Must not be intersections");
 
-        // TC42: Ray starts at tube and goes inside (1 points)
-        final var result8 = tube.findIntersections(new Ray(p200, new Vector(-1, 0, 0)));
-        assertNotNull(result8, "Can't be empty list");
-        assertEquals(1, result8.size(), "Wrong number of points");
-        assertEquals(List.of(Point.ZERO), result8, "Ray starts before the tube");
+        // TC43: Ray starts before
+        ray = new Ray(new Point(0, 0, 1), new Vector(2, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(2, result.size(), "must be 2 intersections");
 
-        // TC43: Ray starts inside (1 points)
-        final var result9 = tube.findIntersections(new Ray(new Point(0.5, 0, 0), v100));
-        assertNotNull(result9, "Can't be empty list");
-        assertEquals(1, result9.size(), "Wrong number of points");
-        assertEquals(List.of(p200), result9, "Ray starts inside tube");
+        // TC44: Ray starts at the surface and goes inside
+        ray = new Ray(new Point(0.4, 0.2, 1), new Vector(2, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
-        // TC44: Ray starts at the center (1 points)
-        final var result10 = tube.findIntersections(new Ray(new Point(1, 0, 0), v100));
-        assertNotNull(result10, "Can't be empty list");
-        assertEquals(1, result10.size(), "Wrong number of points");
-        assertEquals(List.of(p200), result10, "Ray starts at the center");
+        // TC45: Ray starts inside
+        ray = new Ray(new Point(1, 0.5, 1), new Vector(2, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
-        // TC45: Ray starts at tube and goes outside (0 points)
-        assertNull(tube.findIntersections(new Ray(p200, v100)), "Ray's line out of tube");
+        // TC46: Ray starts after
+        ray = new Ray(new Point(4, 2, 1), new Vector(2, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
 
-        // **** Group 5: Ray's line goes through the head of the axis
+        // TC47: Ray starts before and goes through the axis head
+        ray = new Ray(new Point(1, -1, 1), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(2, result.size(), "must be 2 intersections");
 
-        // TC51: Ray starts before the tube (2 points)
-        final var result11 = tube.findIntersections(new Ray(new Point(-1, 0, 1), v100));
-        assertNotNull(result11, "Can't be empty list");
-        assertEquals(2, result11.size(), "Wrong number of points");
-        assertEquals(List.of(new Point(0, 0, 1), new Point(2, 0, 1)), result11, "Ray starts before the tube");
+        // TC548: Ray starts at the surface and goes inside and goes through the axis head
+        ray = new Ray(new Point(1, 0, 1), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
-        // TC52: Ray starts at tube and goes inside (1 points)
-        final var result12 = tube.findIntersections(new Ray(new Point(2, 0, 1), new Vector(-1, 0, 0)));
-        assertNotNull(result12, "Can't be empty list");
-        assertEquals(1, result12.size(), "Wrong number of points");
-        assertEquals(List.of(new Point(0, 0, 1)), result12, "Ray starts before the tube");
+        // TC549: Ray starts inside and the line goes through the axis head
+        ray = new Ray(new Point(1, 0.5, 1), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
-        // TC53: Ray starts inside (1 points)
-        final var result13 = tube.findIntersections(new Ray(new Point(0.5, 0, 1), v100));
-        assertNotNull(result13, "Can't be empty list");
-        assertEquals(1, result13.size(), "Wrong number of points");
-        assertEquals(List.of(new Point(2, 0, 1)), result13, "Ray starts inside tube");
+        // TC50: Ray starts at the surface and the line goes outside and goes through
+        // the axis head
+        ray = new Ray(new Point(1, 2, 1), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
 
-        // TC54: Ray starts at the center (1 points)
-        final var result14 = tube.findIntersections(new Ray(new Point(1, 0, 1), v100));
-        assertNotNull(result14, "Can't be empty list");
-        assertEquals(1, result14.size(), "Wrong number of points");
-        assertEquals(List.of(new Point(2, 0, 1)), result14, "Ray starts at the center");
+        // TC51: Ray starts after and the line goes through the axis head
+        ray = new Ray(new Point(1, 3, 1), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
 
-        // TC55: Ray starts at tube and goes outside (0 points)
-        assertNull(tube.findIntersections(new Ray(new Point(2, 0, 1), v100)), "Ray's line out of tube");
+        // TC52: Ray start at the axis head
+        ray = new Ray(new Point(1, 1, 1), new Vector(0, 1, 0));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
 
+        // Ray's line is neither parallel nor orthogonal to the axis and begins against axis head
+        Point p0 = new Point(0, 2, 1);
+        // TC60: Ray's line is outside the tube
+        ray = new Ray(p0, new Vector(1, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
 
-//        // TC01: Ray starts from the origin and is orthogonal to the tube axis (0°)
-//        final var result15 = tube.findIntersections(new Ray(new Point(0, 0, 1), v010));
-//        assertNotNull(result15, "Shouldn't be null");
-//        assertEquals(2, result15.size(), "Expected 2 intersection points");
-//
-//        // TC02: Ray starts from the origin and is at a 45° angle with the tube axis
-//        Ray r11 = new Ray(new Point(0, 0, 1), v110);  // Ray moves diagonally in XY plane
-//        List<Point> result9 = tube.findIntersections(r11);
-//        assertNotNull(result9, "Shouldn't be null");
-//        assertEquals(2, result9.size(), "Expected 2 intersection points");
-//
-//        // TC03: Ray starts inside the tube and moves directly away from the axis (0°)
-//        Ray r12 = new Ray(new Point(1.5, 0, 1), v010);  // Ray is inside and moves along Y axis
-//        List<Point> result10 = tube.findIntersections(r12);
-//        assertNotNull(result10, "Shouldn't be null");
-//        assertEquals(1, result10.size(), "Expected 1 intersection point");
-//
-//        // TC04: Ray starts outside the tube an°d is at a 90 angle (perpendicular) to the tube axis
-//        Ray r13 = new Ray(new Point(2, 0, 0), v010);  // Ray moves perpendicular to tube's axis
-//        List<Point> result11 = tube.findIntersections(r13);
-//        assertNotNull(result11, "Shouldn't be null");
-//        assertEquals(1, result11.size(), "Expected 1 intersection point");
-//
-//        // TC05: Ray starts from the origin and is collinear (same direction) with the tube axis (0°)
-//        Ray r14 = new Ray(new Point(0, 0, 0), new Vector(0, 0, 1));  // Ray along tube axis
-//        List<Point> result12 = tube.findIntersections(r14);
-//        assertNull(result12, "Should be null, no intersection when aligned with tube's axis");
-//
-//        // ============ Tests based on angles between vectors =====================
-//
-//        // TC11: Ray makes a 0° angle (parallel) with the tube axis (same direction)
-//        Ray r15 = new Ray(new Point(0, 0, 0), new Vector(0, 0, 1));  // Parallel to tube's axis
-//        List<Point> result13 = tube.findIntersections(r15);
-//        assertNull(result13, "Should be null, no intersection for parallel rays");
-//
-//        // TC12: Ray makes a 90° angle with the tube axis (orthogonal to tube axis)
-//        Ray r16 = new Ray(new Point(1.5, 1, 1), v010);  // Orthogonal ray starting inside the tube
-//        List<Point> result14 = tube.findIntersections(r16);
-//        assertNotNull(result14, "Shouldn't be null");
-//        assertEquals(2, result14.size(), "Expected 2 intersection points");
-//
-//        // TC13: Ray makes an acute angle with the tube axis (less than 90°)
-//        Ray r17 = new Ray(new Point(0.5, 0, 1), new Vector(0.5, 0.5, 1));  // Ray at acute angle
-//        List<Point> result15 = tube.findIntersections(r17);
-//        assertNotNull(result15, "Shouldn't be null");
-//        assertEquals(2, result15.size(), "Expected 2 intersection points");
-//
-//        // TC14: Ray makes an obtuse angle with the tube axis (greater than 90°)
-//        Ray r18 = new Ray(new Point(1.5, 0, 0), new Vector(0, -0.5, 0.5));  // Ray at obtuse angle
-//        List<Point> result16 = tube.findIntersections(r18);
-//        assertNotNull(result16, "Shouldn't be null");
-//        assertEquals(2, result16.size(), "Expected 2 intersection points");
-//
-//        // TC15: Ray starts inside and makes a 90° angle to the tube axis (perpendicular)
-//        Ray r19 = new Ray(new Point(1.5, 0, 1), new Vector(0, 1, 0));  // Perpendicular ray inside
-//        List<Point> result17 = tube.findIntersections(r19);
-//        assertNotNull(result17, "Shouldn't be null");
-//        assertEquals(1, result17.size(), "Expected 1 intersection point");
-//
-//        // TC16: Ray makes a 180° angle (opposite direction) to the tube axis
-//        Ray r20 = new Ray(new Point(1.5, 0, 1), new Vector(0, 0, -1));  // Opposite direction to tube axis
-//        List<Point> result18 = tube.findIntersections(r20);
-//        assertNull(result18, "Should be null, no intersection for opposite direction");
+        // TC61: Ray's line crosses the tube and begins before
+        ray = new Ray(p0, new Vector(2, -1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(2, result.size(), "must be 2 intersections");
+
+        // TC62: Ray's line crosses the tube and begins at surface and goes inside
+        ray = new Ray(new Point(0.4, 1.8, 1), new Vector(2, -1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC63: Ray's line crosses the tube and begins inside
+        ray = new Ray(new Point(1, 1.5, 1), new Vector(2, -1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC64: Ray's line crosses the tube and begins at the axis head
+        ray = new Ray(new Point(1, 1, 1), new Vector(0, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC65: Ray's line crosses the tube and begins at surface and goes outside
+        ray = new Ray(new Point(2, 1, 1), new Vector(2, -1, 1));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
+
+        // TC66: Ray's line is tangent and begins before
+        ray = new Ray(p0, new Vector(0, 2, 1));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
+
+        // TC67: Ray's line is tangent and begins at the tube surface
+        ray = new Ray(new Point(1, 2, 1), new Vector(1, 0, 1));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
+
+        // TC68: Ray's line is tangent and begins after
+        ray = new Ray(new Point(2, 2, 1), new Vector(1, 0, 1));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
+
+        // Group: Ray's line is neither parallel nor orthogonal to the axis and
+        // does not begin against axis head
+        double sqrt2 = Math.sqrt(2);
+        double denomSqrt2 = 1 / sqrt2;
+        double value1 = 1 - denomSqrt2;
+        double value2 = 1 + denomSqrt2;
+
+        // TC70: Ray's crosses the tube and the axis
+        ray = new Ray(new Point(0, 0, 2), new Vector(1, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(2, result.size(), "must be 2 intersections");
+
+        // TC71: Ray's crosses the tube and the axis head
+        ray = new Ray(new Point(0, 0, 0), new Vector(1, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(2, result.size(), "must be 2 intersections");
+
+        // TC72: Ray's begins at the surface and goes inside
+        ray = new Ray(new Point(value1, value1, 2 + value1), new Vector(1, 0, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC73: Ray's begins at the surface and goes inside crossing the axis
+        ray = new Ray(new Point(value1, value1, 2 + value1), new Vector(1, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC74: Ray's begins at the surface and goes inside crossing the axis head
+        ray = new Ray(new Point(value1, value1, value1), new Vector(1, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC75: Ray's begins inside and the line crosses the axis
+        ray = new Ray(new Point(0.5, 0.5, 2.5), new Vector(1, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC76: Ray's begins inside and the line crosses the axis head
+        ray = new Ray(new Point(0.5, 0.5, 0.5), new Vector(1, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC77: Ray's begins at the axis
+        ray = new Ray(new Point(1, 1, 3), new Vector(1, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertEquals(1, result.size(), "must be 1 intersection");
+
+        // TC78: Ray's begins at the surface and goes outside
+        ray = new Ray(new Point(2, 1, 2), new Vector(2, 1, 1));
+        result = tube2.findIntersections(ray);
+        assertNull(result, "Bad intersections");
     }
 
 

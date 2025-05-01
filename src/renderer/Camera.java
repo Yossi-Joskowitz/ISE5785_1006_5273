@@ -8,7 +8,9 @@ import java.util.MissingResourceException;
 
 import static primitives.Util.isZero;
 
-
+/**
+ * The Camera class represents a camera in 3D space.
+ */
 public class Camera implements Cloneable {
     /**
      * The point in 3D space where the camera is located.
@@ -75,8 +77,8 @@ public class Camera implements Cloneable {
         double rY = height / nY;
 
 
-        double xJ = (j - (nX - 1) / 2.0) * rX;
-        double yI = -(i - (nY - 1) / 2.0) * rY;
+        double xJ = (j - (nX - 1) / 2d) * rX;
+        double yI = -(i - (nY - 1) / 2d) * rY;
 
         Point pij = p0.add(vTo.scale(distance));
         if (!isZero(xJ))
@@ -199,7 +201,7 @@ public class Camera implements Cloneable {
          *
          * @return The camera object.
          */
-        public Camera build() throws CloneNotSupportedException {
+        public Camera build() {
 
             final String errorDesc = "Missing rendering data";
 
@@ -219,11 +221,18 @@ public class Camera implements Cloneable {
             if (!isZero(camera.vTo.dotProduct(camera.vUp)) || !isZero(camera.vTo.dotProduct(camera.vRight)) || !isZero(camera.vUp.dotProduct(camera.vRight)))
                 throw new IllegalArgumentException("The camera vectors are not orthogonal");
 
+            if (camera.vTo.length() != 1 || camera.vUp.length() != 1 || camera.vRight.length() != 1)
+                throw new IllegalArgumentException("vTo, vUp and vRight must be normalized");
+
             if (camera.distance < 0 || camera.width < 0 || camera.height < 0)
                 throw new IllegalArgumentException("The data is incorrect The distance and size must be positive.");
 
 
-            return (Camera) camera.clone();
+            try {
+                return (Camera) camera.clone();
+            } catch (CloneNotSupportedException e) {
+                throw new RuntimeException(e);
+            }
         }
 
     }
