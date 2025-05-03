@@ -221,7 +221,7 @@ public class Camera implements Cloneable {
             if (!isZero(camera.vTo.dotProduct(camera.vUp)) || !isZero(camera.vTo.dotProduct(camera.vRight)) || !isZero(camera.vUp.dotProduct(camera.vRight)))
                 throw new IllegalArgumentException("The camera vectors are not orthogonal");
 
-            if (camera.vTo.length() != 1 || camera.vUp.length() != 1 || camera.vRight.length() != 1)
+            if (!isZero(camera.vTo.length() - 1) || !isZero(camera.vUp.length() - 1) || !isZero(camera.vRight.length() - 1))
                 throw new IllegalArgumentException("vTo, vUp and vRight must be normalized");
 
             if (camera.distance < 0 || camera.width < 0 || camera.height < 0)
