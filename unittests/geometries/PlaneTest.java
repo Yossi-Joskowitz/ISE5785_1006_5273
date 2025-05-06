@@ -1,12 +1,13 @@
 package geometries;
 
-import primitives.*;
 import org.junit.jupiter.api.Test;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Unit tests for {@link Plane} class.
@@ -44,11 +45,11 @@ class PlaneTest {
         Vector n = p123.getNormal(p1);
 
         // TC02: Check if the normal vector has a unit length (should be 1)
-        assertEquals(1, n.length(), DELTA, "The nurmal is not whit the correct length");
+        assertEquals(1, n.length(), DELTA, "The normal is not whit the correct length");
 
         // TC03: Check if the normal vector is perpendicular to the plane's direction vectors
-        assertEquals(0, n.dotProduct(p2.subtract(p1)), DELTA, "The nurmal is not whit the correct direction");
-        assertEquals(0, n.dotProduct(Point.ZERO.subtract(p1)), DELTA, "The nurmal is not whit the correct direction");
+        assertEquals(0, n.dotProduct(p2.subtract(p1)), DELTA, "The normal is not whit the correct direction");
+        assertEquals(0, n.dotProduct(Point.ZERO.subtract(p1)), DELTA, "The normal is not whit the correct direction");
 
         // =============== Boundary Values Tests ==================
 
@@ -81,13 +82,11 @@ class PlaneTest {
         Vector n = p123.getNormal(p1);
 
         // Check if the normal vector has a unit length (should be 1)
-        assertEquals(1, n.length(), DELTA, "The nurmal is not whit the correct length");
+        assertEquals(1, n.length(), DELTA, "The normal is not whit the correct length");
 
         // Check if the normal vector is perpendicular to the plane's direction vectors
-        assertEquals(0, n.dotProduct(p2.subtract(p1)), DELTA, "The nurmal is not whit the correct direction");
-        assertEquals(0, n.dotProduct(Point.ZERO.subtract(p1)), DELTA, "The nurmal is not whit the correct direction");
-
-
+        assertEquals(0, n.dotProduct(p2.subtract(p1)), DELTA, "The normal is not whit the correct direction");
+        assertEquals(0, n.dotProduct(Point.ZERO.subtract(p1)), DELTA, "The normal is not whit the correct direction");
     }
 
     /**
@@ -135,7 +134,7 @@ class PlaneTest {
         // TC23: Ray starts after the plane
         assertNull(plane.findIntersections(new Ray(p001, v001)), "Orthogonal ray starts after plane");
 
-        // Group 3: Ray is neither parallel non orthogonal but starts in the plane
+        // Group 3: Ray is neither parallel non-orthogonal but starts in the plane
         assertNull(plane.findIntersections(new Ray(p100, v001)), "Ray starts in plane and goes out");
 
         // Group 4: Ray starts at the plane's reference point

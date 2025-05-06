@@ -51,34 +51,26 @@ public class Tube extends RadialGeometry {
 
         double a, b, c;
 
-        a = v.lengthSquared() - Math.pow(v.dotProduct(vAxis), 2);
+        double vDotVAxis = v.dotProduct(vAxis);
+        a = 1 - vDotVAxis * vDotVAxis; // always positive
 
         if (deltaP == null) {
             b = 0;
-            c = -radius * radius;
+            c = -radiusSquared;
         } else {
-            b = 2 * (v.dotProduct(deltaP) - (v.dotProduct(vAxis) * deltaP.dotProduct(vAxis)));
-            c = deltaP.lengthSquared() - Math.pow(deltaP.dotProduct(vAxis), 2) - radius * radius;
+            double deltaPDotVAxis = deltaP.dotProduct(vAxis);
+            b = 2 * (v.dotProduct(deltaP) - (vDotVAxis * deltaPDotVAxis));
+            c = deltaP.lengthSquared() - deltaPDotVAxis * deltaPDotVAxis - radiusSquared;
         }
 
         double discriminant = alignZero(b * b - 4 * a * c);
+        if (discriminant <= 0) return null;
+        double sqrtDiscriminant = Math.sqrt(discriminant); // always positive
 
-        if (discriminant <= 0) {
-            return null;
-        }
-
-        double sqrtDiscriminant = Math.sqrt(discriminant);
+        double t2 = alignZero((-b + sqrtDiscriminant) / (2d * a)); // t2 >= t1
+        if (t2 <= 0) return null;
 
         double t1 = alignZero((-b - sqrtDiscriminant) / (2d * a));
-        double t2 = alignZero((-b + sqrtDiscriminant) / (2d * a));
-
-
-        if (t1 > 0d && t2 > 0d)
-            return List.of(ray.getPoint(t1), ray.getPoint(t2));
-        if (t1 > 0d)
-            return List.of(ray.getPoint(t1));
-        if (t2 > 0d)
-            return List.of(ray.getPoint(t2));
-        return null;
+        return t1 <= 0 ? List.of(ray.getPoint(t2)) : List.of(ray.getPoint(t1), ray.getPoint(t2));
     }
 }

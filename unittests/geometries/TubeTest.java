@@ -277,9 +277,9 @@ class TubeTest {
         // Group: Ray's line is neither parallel nor orthogonal to the axis and
         // does not begin against axis head
         double sqrt2 = Math.sqrt(2);
-        double denomSqrt2 = 1 / sqrt2;
-        double value1 = 1 - denomSqrt2;
-        double value2 = 1 + denomSqrt2;
+        double denominatorSqrt2 = 1 / sqrt2;
+        double value1 = 1 - denominatorSqrt2;
+        double value2 = 1 + denominatorSqrt2;
 
         // TC70: Ray's crosses the tube and the axis
         ray = new Ray(new Point(0, 0, 2), new Vector(1, 1, 1));

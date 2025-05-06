@@ -6,6 +6,7 @@ import primitives.Vector;
 
 import java.util.MissingResourceException;
 
+import static primitives.Util.alignZero;
 import static primitives.Util.isZero;
 
 /**
@@ -28,6 +29,10 @@ public class Camera implements Cloneable {
      * The right vector of the camera.
      */
     private Vector vRight;
+    /**
+     * The center of the view plane.
+     */
+    private Point pc;
     /**
      * The distance from the camera to the view plane.
      */
@@ -65,22 +70,14 @@ public class Camera implements Cloneable {
      * @param i  The pixel index in the y direction (vertical index).
      * @return A ray from the camera through the center of the specified pixel in the view plane.
      */
-    public Ray constructRay(int nX, int nY, int j, int i) {
-
-        if (j < 0 || j >= nX || i < 0 || i >= nY)
-            throw new IllegalArgumentException("Pixel index out of bounds");
-
-        if (nX <= 0 || nY <= 0)
-            throw new IllegalArgumentException("Number of pixels must be positive");
-
+    Ray constructRay(int nX, int nY, int j, int i) {
         double rX = width / nX;
         double rY = height / nY;
-
 
         double xJ = (j - (nX - 1) / 2d) * rX;
         double yI = -(i - (nY - 1) / 2d) * rY;
 
-        Point pij = p0.add(vTo.scale(distance));
+        Point pij = pc;
         if (!isZero(xJ))
             pij = pij.add(vRight.scale(xJ));
         if (!isZero(yI))
@@ -213,10 +210,6 @@ public class Camera implements Cloneable {
                 throw new MissingResourceException(errorDesc, "Camera", "The camera up vector is not set");
             if (camera.vRight == null)
                 throw new MissingResourceException(errorDesc, "Camera", "The camera right vector is not set");
-            if (camera.distance == 0)
-                throw new MissingResourceException(errorDesc, "Camera", "The camera distance is not set");
-            if (camera.width == 0 || camera.height == 0)
-                throw new MissingResourceException(errorDesc, "Camera", "The camera size is not set");
 
             if (!isZero(camera.vTo.dotProduct(camera.vUp)) || !isZero(camera.vTo.dotProduct(camera.vRight)) || !isZero(camera.vUp.dotProduct(camera.vRight)))
                 throw new IllegalArgumentException("The camera vectors are not orthogonal");
@@ -224,9 +217,10 @@ public class Camera implements Cloneable {
             if (!isZero(camera.vTo.length() - 1) || !isZero(camera.vUp.length() - 1) || !isZero(camera.vRight.length() - 1))
                 throw new IllegalArgumentException("vTo, vUp and vRight must be normalized");
 
-            if (camera.distance < 0 || camera.width < 0 || camera.height < 0)
+            if (alignZero(camera.distance) <= 0 || alignZero(camera.width) <= 0 || alignZero(camera.height) <= 0)
                 throw new IllegalArgumentException("The data is incorrect The distance and size must be positive.");
 
+            camera.pc = camera.p0.add(camera.vTo.scale(camera.distance));
 
             try {
                 return (Camera) camera.clone();
