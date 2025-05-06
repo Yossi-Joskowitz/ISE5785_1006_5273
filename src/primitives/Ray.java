@@ -1,5 +1,7 @@
 package primitives;
 
+import java.util.List;
+
 /**
  * This class represents a ray, which is a half-line in geometry, defined by a starting point and a direction vector.
  * The vector defining the ray is normalized upon initialization.
@@ -60,6 +62,28 @@ public class Ray {
         }
     }
 
+    /**
+     * Finds the closest point to the ray from a list of points.
+     *
+     * @param lis The list of points to check.
+     * @return The closest point to the ray from the list.
+     */
+    public Point findClosestPoint(List<Point> lis) {
+
+        if (lis == null || lis.isEmpty()) return null;
+
+        Point closestPoint = null;
+        double minDistance = Double.MAX_VALUE;
+
+        for (Point p : lis) {
+            double distance = head.distanceSquared(p);
+            if (distance < minDistance) {
+                minDistance = distance;
+                closestPoint = p;
+            }
+        }
+        return closestPoint;
+    }
 
     @Override
     public boolean equals(Object obj) {
@@ -73,5 +97,6 @@ public class Ray {
     public String toString() {
         return "Ray(" + head + ", " + direction + ")";
     }
+
 
 }
