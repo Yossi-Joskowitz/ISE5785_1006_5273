@@ -3,8 +3,14 @@ package renderer;
 import org.junit.jupiter.api.Test;
 import primitives.Color;
 
+/**
+ * Unit tests for the {@link ImageWriter} class.
+ */
 class ImageWriterTest {
 
+    /**
+     * Test method for {@link renderer.ImageWriter#ImageWriter(int, int)}.
+     */
     @Test
     void testWriteToImage() {
 
@@ -16,22 +22,22 @@ class ImageWriterTest {
     @Test
     void testWritePixel() {
 
-        //pixels
-        int width = 800;
-        int height = 500;
+
+        int pixWidth = 800;
+        int pixHeight = 500;
 
         int cellsX = 16;
         int cellsY = 10;
 
         Color backgroundColor = new Color(0, 100, 255);
 
-        ImageWriter imageWriter = new ImageWriter(width, height);
+        ImageWriter imageWriter = new ImageWriter(pixWidth, pixHeight);
 
-        int cellWidth = width / cellsX;
-        int cellHeight = height / cellsY;
+        int cellWidth = pixWidth / cellsX;
+        int cellHeight = pixHeight / cellsY;
 
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
+        for (int y = 0; y < pixHeight; y++) {
+            for (int x = 0; x < pixWidth; x++) {
                 if (x % cellWidth == 0 || y % cellHeight == 0) {
                     imageWriter.writePixel(x, y, Color.BLACK);
                 } else {

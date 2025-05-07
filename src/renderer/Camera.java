@@ -1,8 +1,10 @@
 package renderer;
 
+import primitives.Color;
 import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
+import scene.Scene;
 
 import java.util.MissingResourceException;
 
@@ -47,6 +49,26 @@ public class Camera implements Cloneable {
     private double height = 0;
 
     /**
+     * The number of pixels in the x direction (width of the view plane).
+     */
+    private int nX = 1;
+
+    /**
+     * The number of pixels in the y direction (height of the view plane).
+     */
+    private int nY = 1;
+
+    /**
+     * The image writer for rendering the scene.
+     */
+    private ImageWriter imageWriter = null;
+
+    /**
+     * The ray tracer for rendering the scene.
+     */
+    private RayTracerBase rayTracer = null;
+
+    /**
      * Default constructor for Camera class.
      */
     private Camera() {
@@ -70,7 +92,7 @@ public class Camera implements Cloneable {
      * @param i  The pixel index in the y direction (vertical index).
      * @return A ray from the camera through the center of the specified pixel in the view plane.
      */
-    Ray constructRay(int nX, int nY, int j, int i) {
+    public Ray constructRay(int nX, int nY, int j, int i) {
         double rX = width / nX;
         double rY = height / nY;
 
@@ -84,6 +106,66 @@ public class Camera implements Cloneable {
             pij = pij.add(vUp.scale(yI));
 
         return new Ray(p0, pij.subtract(p0));
+    }
+
+    /**
+     * Renders the image by casting rays from the camera through each pixel in the view plane.
+     *
+     * @return The Camera object for method chaining.
+     */
+    public Camera renderImage() {
+        for (int i = 0; i < nY; ++i) {
+            for (int j = 0; j < nX; ++j) {
+                castRay(nX, nY, j, i);
+            }
+        }
+        return this;
+    }
+
+
+    /**
+     * Prints a grid on the image with the specified interval and color.
+     *
+     * @param interval The interval between grid lines.
+     * @param color    The color of the grid lines.
+     * @return The Camera object for method chaining.
+     */
+    public Camera printGrid(int interval, Color color) {
+        if (interval <= 0)
+            throw new IllegalArgumentException("Interval must be positive");
+
+        for (int i = 0; i < nY; ++i) {
+            for (int j = 0; j < nX; ++j) {
+                if (i % interval == 0 || j % interval == 0)
+                    imageWriter.writePixel(j, i, color);
+            }
+        }
+        return this;
+    }
+
+    /**
+     * Writes the image to a file with the specified name.
+     *
+     * @param name The name of the file to write the image to.
+     * @return The Camera object for method chaining.
+     */
+    public Camera writeToImage(String name) {
+        imageWriter.writeToImage(name);
+        return this;
+    }
+
+    /**
+     * Casts a ray from the camera through a pixel in the view plane and writes the color to the image.
+     *
+     * @param nX The number of pixels in the x direction (width of the view plane).
+     * @param nY The number of pixels in the y direction (height of the view plane).
+     * @param j  The pixel index in the x direction (horizontal index).
+     * @param i  The pixel index in the y direction (vertical index).
+     */
+    private void castRay(int nX, int nY, int j, int i) {
+        Ray ray = constructRay(nX, nY, j, i);
+        Color color = rayTracer.traceRay(ray);
+        imageWriter.writePixel(j, i, color);
     }
 
 
@@ -190,8 +272,28 @@ public class Camera implements Cloneable {
          * @return The Builder object for method chaining.
          */
         public Builder setResolution(int nX, int nY) {
+            camera.nX = nX;
+            camera.nY = nY;
             return this;
         }
+
+
+        /**
+         * Sets the ray tracer for the camera.
+         *
+         * @param scene The scene to be rendered.
+         * @param type  The type of ray tracer to be used.
+         * @return The Builder object for method chaining.
+         */
+        public Builder setRayTracer(Scene scene, RayTracerType type) {
+            if (type == RayTracerType.SIMPLE) {
+                camera.rayTracer = new SimpleRayTracer(scene);
+            } else {
+                camera.rayTracer = null;
+            }
+            return this;
+        }
+
 
         /**
          * Builds the Camera object.
@@ -220,8 +322,14 @@ public class Camera implements Cloneable {
             if (alignZero(camera.distance) <= 0 || alignZero(camera.width) <= 0 || alignZero(camera.height) <= 0)
                 throw new IllegalArgumentException("The data is incorrect The distance and size must be positive.");
 
+            if (camera.nX <= 0 || camera.nY <= 0)
+                throw new IllegalArgumentException("The data is incorrect The resolution must be positive.");
+
             camera.pc = camera.p0.add(camera.vTo.scale(camera.distance));
 
+            camera.imageWriter = new ImageWriter(camera.nX, camera.nY);
+
+            camera.rayTracer = camera.rayTracer == null ? new SimpleRayTracer(null) : camera.rayTracer;
             try {
                 return (Camera) camera.clone();
             } catch (CloneNotSupportedException e) {

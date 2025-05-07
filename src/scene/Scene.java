@@ -4,6 +4,9 @@ import geometries.Geometries;
 import lighting.AmbientLight;
 import primitives.Color;
 
+/**
+ * The Scene class represents a 3D scene with a name, background color, ambient light, and geometries.
+ */
 public class Scene {
     /**
      * The name of the scene.
