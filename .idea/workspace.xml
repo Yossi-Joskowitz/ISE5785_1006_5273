@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e0629ade-765e-4da8-a373-7984de320b11" name="Changes" comment="middle of stage 5">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unittests/renderer/RenderTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/unittests/renderer/RenderTests.java" afterDir="false" />
+    <list default="true" id="e0629ade-765e-4da8-a373-7984de320b11" name="Changes" comment="end of stage 5">
+      <change beforePath="$PROJECT_DIR$/src/renderer/RayTracerType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/renderer/RayTracerType.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -245,7 +244,7 @@
       <workItem from="1746515660421" duration="590000" />
       <workItem from="1746601345956" duration="4414000" />
       <workItem from="1746606092481" duration="2110000" />
-      <workItem from="1746789442386" duration="769000" />
+      <workItem from="1746789442386" duration="1234000" />
     </task>
     <task id="LOCAL‎-00001" summary="Init java project">
       <option name="closed" value="true" />
@@ -399,7 +398,15 @@
       <option name="project" value="LOCAL‎" />
       <updated>1746526765372</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL‎-00020" summary="end of stage 5">
+      <option name="closed" value="true" />
+      <created>1746790566621</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL‎-00020" />
+      <option name="project" value="LOCAL‎" />
+      <updated>1746790566621</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -430,7 +437,8 @@
     <MESSAGE value="end of part 4" />
     <MESSAGE value="some fixes" />
     <MESSAGE value="middle of stage 5" />
-    <option name="LAST_COMMIT_MESSAGE" value="middle of stage 5" />
+    <MESSAGE value="end of stage 5" />
+    <option name="LAST_COMMIT_MESSAGE" value="end of stage 5" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
