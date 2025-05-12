@@ -69,11 +69,10 @@ public class Ray {
      * @return The closest point to the ray from the list.
      */
     public Point findClosestPoint(List<Point> lis) {
-
-        if (lis == null || lis.isEmpty()) return null;
+        if (lis == null) return null;
 
         Point closestPoint = null;
-        double minDistance = Double.MAX_VALUE;
+        double minDistance = Double.POSITIVE_INFINITY;
 
         for (Point p : lis) {
             double distance = head.distanceSquared(p);

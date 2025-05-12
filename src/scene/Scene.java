@@ -11,22 +11,22 @@ public class Scene {
     /**
      * The name of the scene.
      */
-    public String name;
+    public final String name;
 
     /**
      * The background color of the scene.
      */
-    public Color background;
+    public Color background = Color.BLACK;
 
     /**
      * The ambient light of the scene.
      */
-    public AmbientLight ambientLight;
+    public AmbientLight ambientLight = AmbientLight.NONE;
 
     /**
      * The geometries in the scene.
      */
-    public Geometries geometries;
+    public Geometries geometries = new Geometries();
 
 
     /**
@@ -36,10 +36,6 @@ public class Scene {
      */
     public Scene(String name) {
         this.name = name;
-        this.background = Color.BLACK;
-        this.ambientLight = AmbientLight.NONE;
-        this.geometries = new Geometries();
-
     }
 
     /**

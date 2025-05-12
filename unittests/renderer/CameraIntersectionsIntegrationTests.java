@@ -14,8 +14,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * Integration tests between Camera and geometries (Sphere, Plane, Triangle).
  */
-public class CameraIntersectionsIntegrationTests {
-
+class CameraIntersectionsIntegrationTests {
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    CameraIntersectionsIntegrationTests() {
+    }
 
     /**
      * Number of pixels in the x direction

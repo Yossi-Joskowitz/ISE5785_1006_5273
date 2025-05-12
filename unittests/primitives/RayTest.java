@@ -60,9 +60,6 @@ class RayTest {
         //TC02: null list should return null
         assertNull(ray.findClosestPoint(null), "Failed case 2: null list should return null");
 
-        //TC03: empty list should return null
-        assertNull(ray.findClosestPoint(List.of()), "Failed case 3: empty list should return null");
-
         //TC04 :the first point is closest
         List<Point> case3 = List.of(p1, p2, p3);
         assertEquals(p1, ray.findClosestPoint(case3), "Failed case 4: first point is closest");

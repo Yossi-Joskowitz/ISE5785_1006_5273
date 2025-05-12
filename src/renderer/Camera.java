@@ -34,7 +34,7 @@ public class Camera implements Cloneable {
     /**
      * The center of the view plane.
      */
-    private Point pc;
+    private Point viewPlaneCenter;
     /**
      * The distance from the camera to the view plane.
      */
@@ -99,7 +99,7 @@ public class Camera implements Cloneable {
         double xJ = (j - (nX - 1) / 2d) * rX;
         double yI = -(i - (nY - 1) / 2d) * rY;
 
-        Point pij = pc;
+        Point pij = viewPlaneCenter;
         if (!isZero(xJ))
             pij = pij.add(vRight.scale(xJ));
         if (!isZero(yI))
@@ -116,7 +116,7 @@ public class Camera implements Cloneable {
     public Camera renderImage() {
         for (int i = 0; i < nY; ++i) {
             for (int j = 0; j < nX; ++j) {
-                castRay(nX, nY, j, i);
+                castRay(j, i);
             }
         }
         return this;
@@ -157,12 +157,10 @@ public class Camera implements Cloneable {
     /**
      * Casts a ray from the camera through a pixel in the view plane and writes the color to the image.
      *
-     * @param nX The number of pixels in the x direction (width of the view plane).
-     * @param nY The number of pixels in the y direction (height of the view plane).
-     * @param j  The pixel index in the x direction (horizontal index).
-     * @param i  The pixel index in the y direction (vertical index).
+     * @param j The pixel index in the x direction (horizontal index).
+     * @param i The pixel index in the y direction (vertical index).
      */
-    private void castRay(int nX, int nY, int j, int i) {
+    private void castRay(int j, int i) {
         Ray ray = constructRay(nX, nY, j, i);
         Color color = rayTracer.traceRay(ray);
         imageWriter.writePixel(j, i, color);
@@ -325,7 +323,7 @@ public class Camera implements Cloneable {
             if (camera.nX <= 0 || camera.nY <= 0)
                 throw new IllegalArgumentException("The data is incorrect The resolution must be positive.");
 
-            camera.pc = camera.p0.add(camera.vTo.scale(camera.distance));
+            camera.viewPlaneCenter = camera.p0.add(camera.vTo.scale(camera.distance));
 
             camera.imageWriter = new ImageWriter(camera.nX, camera.nY);
 

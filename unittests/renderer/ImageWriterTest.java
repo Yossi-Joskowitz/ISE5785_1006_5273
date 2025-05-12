@@ -22,7 +22,6 @@ class ImageWriterTest {
     @Test
     void testWritePixel() {
 
-
         int pixWidth = 801;
         int pixHeight = 501;
 
@@ -38,11 +37,8 @@ class ImageWriterTest {
 
         for (int y = 0; y < pixHeight; y++) {
             for (int x = 0; x < pixWidth; x++) {
-                if (x % cellWidth == 0 || y % cellHeight == 0) {
-                    imageWriter.writePixel(x, y, gridColor);
-                } else {
-                    imageWriter.writePixel(x, y, backgroundColor);
-                }
+                imageWriter.writePixel(x, y,
+                        x % cellWidth == 0 || y % cellHeight == 0 ? gridColor : backgroundColor);
             }
         }
 
