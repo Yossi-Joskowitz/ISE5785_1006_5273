@@ -23,14 +23,14 @@ class ImageWriterTest {
     void testWritePixel() {
 
 
-        int pixWidth = 800;
-        int pixHeight = 500;
+        int pixWidth = 801;
+        int pixHeight = 501;
 
         int cellsX = 16;
         int cellsY = 10;
 
         Color backgroundColor = new Color(0, 100, 255);
-
+        Color gridColor = new Color(255, 165, 0);
         ImageWriter imageWriter = new ImageWriter(pixWidth, pixHeight);
 
         int cellWidth = pixWidth / cellsX;
@@ -39,7 +39,7 @@ class ImageWriterTest {
         for (int y = 0; y < pixHeight; y++) {
             for (int x = 0; x < pixWidth; x++) {
                 if (x % cellWidth == 0 || y % cellHeight == 0) {
-                    imageWriter.writePixel(x, y, Color.BLACK);
+                    imageWriter.writePixel(x, y, gridColor);
                 } else {
                     imageWriter.writePixel(x, y, backgroundColor);
                 }
