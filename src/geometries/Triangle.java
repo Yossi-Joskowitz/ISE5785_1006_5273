@@ -27,8 +27,9 @@ public class Triangle extends Polygon {
 
 
     @Override
-    public List<Point> findIntersections(Ray ray) {
+    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
         List<Point> planeIntersections = plane.findIntersections(ray);
+
         if (planeIntersections == null) return null;
 
         Point p0 = ray.getHead();
@@ -49,6 +50,8 @@ public class Triangle extends Polygon {
         double sign3 = alignZero(v.dotProduct(n3));
         if (sign1 * sign3 <= 0) return null;
 
-        return List.of(planeIntersections.getFirst());
+        return List.of(new Intersection(this, planeIntersections.getFirst()));
     }
+
+
 }

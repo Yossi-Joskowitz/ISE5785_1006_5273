@@ -1,13 +1,100 @@
 package geometries;
 
-import primitives.*;
+import lighting.LightSource;
+import primitives.Material;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
 /**
  * This class responsible for the intersection points
  */
-public interface Intersectable {
+public abstract class Intersectable {
+
+    /**
+     * A static inner class that represents an intersection on a geometry.
+     */
+    public static class Intersection {
+        /**
+         * The geometry that was intersected.
+         */
+        public final Geometry geometry;
+
+        /**
+         * The point of intersection.
+         */
+        public final Point point;
+
+        /**
+         * The material of the geometry.
+         */
+        public final Material material;
+
+        /**
+         * The normal vector at the intersection point.
+         */
+        public Vector normal;
+
+        /**
+         * The direction vector of the ray that intersects the geometry.
+         */
+        public Vector v;
+
+        /**
+         * The dot product of the ray direction and the surface normal.
+         */
+        public double vNormal;
+
+        /**
+         * The light source.
+         */
+        public LightSource light;
+
+        /**
+         * The vector from the intersection point to the light source.
+         */
+        public Vector l;
+
+        /**
+         * The dot product of the light direction and the surface normal.
+         */
+        public double lNormal;
+
+        /**
+         * Constructor that initializes the intersection with a geometry and a point.
+         *
+         * @param geometry The geometry that was intersected.
+         * @param point    The point of intersection.
+         */
+        public Intersection(Geometry geometry, Point point) {
+            this.geometry = geometry;
+            this.point = point;
+            this.material = geometry != null ? geometry.getMaterial() : null;
+        }
+
+        @Override
+        public String toString() {
+            return "Intersection{" + "geometry=" + geometry + ", point=" + point + '}';
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            Intersection intersection = (Intersection) obj;
+            return geometry == (intersection.geometry) && point.equals(intersection.point);
+        }
+    }
+
+    /**
+     * This method calculates the intersections
+     *
+     * @param ray The ray to check for intersections.
+     * @return A list of intersection, or null if there are no intersections.
+     */
+    protected abstract List<Intersection> calculateIntersectionsHelper(Ray ray);
 
     /**
      * This method returns a list of intersection points between a ray and the geometry.
@@ -15,5 +102,19 @@ public interface Intersectable {
      * @param ray The ray to check for intersections.
      * @return A list of intersection points, or null if there are no intersections.
      */
-    public List<Point> findIntersections(Ray ray);
+    final public List<Intersection> calculateIntersections(Ray ray) {
+        return calculateIntersectionsHelper(ray);
+    }
+
+    /**
+     * This method returns a list of intersection points between a ray and the geometry.
+     *
+     * @param ray The ray to check for intersections.
+     * @return A list of intersection points, or null if there are no intersections.
+     */
+    public final List<Point> findIntersections(Ray ray) {
+        var list = calculateIntersections(ray);
+        return list == null ? null : list.stream().map(intersection -> intersection.point).toList();
+    }
+
 }

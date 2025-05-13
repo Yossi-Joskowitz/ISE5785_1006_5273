@@ -1,5 +1,7 @@
 package primitives;
 
+import geometries.Intersectable.Intersection;
+
 import java.util.List;
 
 /**
@@ -63,25 +65,36 @@ public class Ray {
     }
 
     /**
-     * Finds the closest point to the ray from a list of points.
+     * Finds the closest intersection to the ray from a list of points.
      *
-     * @param lis The list of points to check.
-     * @return The closest point to the ray from the list.
+     * @param lis The list of intersections to check.
+     * @return The closest intersection to the ray from the list.
      */
-    public Point findClosestPoint(List<Point> lis) {
+    public Intersection findClosestIntersection(List<Intersection> lis) {
         if (lis == null) return null;
 
-        Point closestPoint = null;
+        Intersection closestIntersection = null;
         double minDistance = Double.POSITIVE_INFINITY;
 
-        for (Point p : lis) {
-            double distance = head.distanceSquared(p);
+        for (Intersection intersection : lis) {
+            double distance = head.distanceSquared(intersection.point);
             if (distance < minDistance) {
                 minDistance = distance;
-                closestPoint = p;
+                closestIntersection = intersection;
             }
         }
-        return closestPoint;
+        return closestIntersection;
+    }
+
+    /**
+     * Finds the closest point from a list of points to the ray.
+     *
+     * @param points The list of points to check.
+     * @return The closest point to the ray from the list.
+     */
+    public Point findClosestPoint(List<Point> points) {
+        return points == null ? null
+                : findClosestIntersection(points.stream().map(p -> new Intersection(null, p)).toList()).point;
     }
 
     @Override

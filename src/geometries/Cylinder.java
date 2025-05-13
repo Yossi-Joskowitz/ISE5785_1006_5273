@@ -84,19 +84,18 @@ public class Cylinder extends Tube {
     }
 
     @Override
-    public List<Point> findIntersections(Ray ray) {
-        List<Point> intersections = new LinkedList<>();
+    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
+        List<Intersection> intersections = new LinkedList<>();
         Vector dir = axis.getDirection();
         Point base = axis.getHead();
 
         try {
-            var temp = dir.crossProduct(ray.getDirection());
-            List<Point> infiniteCylinderIntersections = super.findIntersections(ray);
+            List<Intersection> infiniteCylinderIntersections = super.calculateIntersectionsHelper(ray);
             if (infiniteCylinderIntersections != null) {
-                for (Point intersection : infiniteCylinderIntersections) {
-                    double t = alignZero(dir.dotProduct(intersection.subtract(base)));
+                for (Intersection intersection : infiniteCylinderIntersections) {
+                    double t = alignZero(dir.dotProduct(intersection.point.subtract(base)));
                     if (t > 0d && alignZero(t - height) < 0d)
-                        intersections.add(intersection);
+                        intersections.add(new Intersection(this, intersection.point));
                 }
             }
             // Return intersections if there are exactly 2 (so they are on the sides of the cylinder)
@@ -108,15 +107,15 @@ public class Cylinder extends Tube {
                 if (!base.equals(point) && base.subtract(point).lengthSquared() >= radiusSquared)
                     return null;
                 else
-                    intersections.add(point);
+                    intersections.add(new Intersection(this, point));
             }
             List<Point> topBaseIntersections = topBase.findIntersections(ray);
             if (topBaseIntersections != null) {
                 Point point = topBaseIntersections.getFirst();
-                intersections.add(point);
+                intersections.add(new Intersection(this, point));
             }
             if (intersections.isEmpty()) return null;
-            intersections.sort(Comparator.comparingDouble(point -> point.distanceSquared(ray.getHead())));
+            intersections.sort(Comparator.comparingDouble(intersection -> intersection.point.distanceSquared(ray.getHead())));
             return intersections;
         }
 
@@ -125,18 +124,18 @@ public class Cylinder extends Tube {
         if (bottomBaseIntersections != null) {
             Point point = bottomBaseIntersections.getFirst();
             if (base.distanceSquared(point) <= radiusSquared)
-                intersections.add(point);
+                intersections.add(new Intersection(this, point));
         }
         // Find intersections with the top base
         List<Point> topBaseIntersections = topBase.findIntersections(ray);
         if (topBaseIntersections != null) {
             Point point = topBaseIntersections.getFirst();
             if (axis.getPoint(height).distanceSquared(point) <= radiusSquared)
-                intersections.add(point);
+                intersections.add(new Intersection(this, point));
         }
 
         if (intersections.isEmpty()) return null;
-        intersections.sort(Comparator.comparingDouble(point -> point.distanceSquared(ray.getHead())));
+        intersections.sort(Comparator.comparingDouble(intersection -> intersection.point.distanceSquared(ray.getHead())));
         return intersections;
     }
 }

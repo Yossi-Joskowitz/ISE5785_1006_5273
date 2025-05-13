@@ -2,7 +2,11 @@ package scene;
 
 import geometries.Geometries;
 import lighting.AmbientLight;
+import lighting.LightSource;
 import primitives.Color;
+
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * The Scene class represents a 3D scene with a name, background color, ambient light, and geometries.
@@ -28,6 +32,10 @@ public class Scene {
      */
     public Geometries geometries = new Geometries();
 
+    /**
+     * The list of light sources in the scene.
+     */
+    public List<LightSource> lights = new LinkedList<>();
 
     /**
      * Constructor that creates a scene with a specified name.
@@ -68,6 +76,14 @@ public class Scene {
      */
     public Scene setGeometries(Geometries geometries) {
         this.geometries = geometries;
+        return this;
+    }
+
+    /**
+     * Sets the list of light sources in the scene.
+     */
+    public Scene setLights(List<LightSource> lights) {
+        this.lights = lights;
         return this;
     }
 }

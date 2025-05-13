@@ -4,12 +4,11 @@ import geometries.Sphere;
 import geometries.Triangle;
 import lighting.AmbientLight;
 import org.junit.jupiter.api.Test;
-import primitives.Color;
-import primitives.Point;
-import primitives.Vector;
+import primitives.*;
 import scene.Scene;
 
-import static java.awt.Color.YELLOW;
+import static java.awt.Color.*;
+
 
 /**
  * Test rendering a basic image
@@ -57,33 +56,58 @@ public class RenderTests {
                 .writeToImage("Two color render test");
     }
 
-    // For stage 6 - please disregard in stage 5
+
     /**
      * Produce a scene with basic 3D model - including individual lights of the
      * bodies and render it into a png image with a grid
      */
-   /*@Test
-   public void renderMultiColorTest() {
-      Scene scene = new Scene("Multi color").setAmbientLight(new AmbientLight(new Color(51, 51, 51)));
-      scene.geometries //
-         .add(// center
-              new Sphere(new Point(0, 0, -100), 50),
-              // up left
-              new Triangle(new Point(-100, 0, -100), new Point(0, 100, -100), new Point(-100, 100, -100)) //
-                 .setEmission(new Color(GREEN)),
-              // down left
-              new Triangle(new Point(-100, 0, -100), new Point(0, -100, -100), new Point(-100, -100, -100)) //
-                 .setEmission(new Color(RED)),
-              // down right
-              new Triangle(new Point(100, 0, -100), new Point(0, -100, -100), new Point(100, -100, -100)) //
-                 .setEmission(new Color(BLUE)));
+    @Test
+    public void renderMultiColorTest() {
+        Scene scene = new Scene("Multi color").setAmbientLight(new AmbientLight(new Color(51, 51, 51)));
+        scene.geometries //
+                .add(// center
+                        new Sphere(new Point(0, 0, -100), 50),
+                        // up left
+                        new Triangle(new Point(-100, 0, -100), new Point(0, 100, -100), new Point(-100, 100, -100)) //
+                                .setEmission(new Color(GREEN)),
+                        // down left
+                        new Triangle(new Point(-100, 0, -100), new Point(0, -100, -100), new Point(-100, -100, -100)) //
+                                .setEmission(new Color(RED)),
+                        // down right
+                        new Triangle(new Point(100, 0, -100), new Point(0, -100, -100), new Point(100, -100, -100)) //
+                                .setEmission(new Color(BLUE)));
 
-      camera //
-         .setRayTracer(scene, RayTracerType.SIMPLE) //
-         .setResolution(1000, 1000) //
-         .build() //
-         .renderImage() //
-         .printGrid(100, new Color(WHITE)) //
-         .writeToImage("color render test");
-   }*/
+        camera //
+                .setRayTracer(scene, RayTracerType.SIMPLE) //
+                .setResolution(1000, 1000) //
+                .build() //
+                .renderImage() //
+                .printGrid(100, new Color(WHITE)) //
+                .writeToImage("color render test");
+    }
+
+    @Test
+    public void renderMultiColorTest2() {
+        Scene scene = new Scene("Multi color 2").setAmbientLight(new AmbientLight(new Color(WHITE)));
+        scene.geometries //
+                .add(// center
+                        new Sphere(new Point(0, 0, -100), 50).setMaterial(new Material().setKA(new Double3(0.4))),
+                        // up left
+                        new Triangle(new Point(-100, 0, -100), new Point(0, 100, -100), new Point(-100, 100, -100))
+                                .setMaterial(new Material().setKA(new Double3(0, 0.8, 0))),
+                        // down left
+                        new Triangle(new Point(-100, 0, -100), new Point(0, -100, -100), new Point(-100, -100, -100))
+                                .setMaterial(new Material().setKA(new Double3(0.8, 0, 0))),
+                        // down right
+                        new Triangle(new Point(100, 0, -100), new Point(0, -100, -100), new Point(100, -100, -100))
+                                .setMaterial(new Material().setKA(new Double3(0, 0, 0.8))));
+
+        camera //
+                .setRayTracer(scene, RayTracerType.SIMPLE) //
+                .setResolution(1000, 1000) //
+                .build() //
+                .renderImage() //
+                .printGrid(100, new Color(WHITE)) //
+                .writeToImage("color render test 2");
+    }
 }

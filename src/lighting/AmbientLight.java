@@ -5,11 +5,7 @@ import primitives.Color;
 /**
  * The AmbientLight class represents the ambient light in a scene.
  */
-public class AmbientLight {
-    /**
-     * The intensity of the ambient light.
-     */
-    final private Color intensity;
+public class AmbientLight extends Light {
 
     /**
      * A constant representing no ambient light.
@@ -22,15 +18,8 @@ public class AmbientLight {
      * @param ia The intensity of the ambient light.
      */
     public AmbientLight(Color ia) {
-        this.intensity = ia;
+        super(ia);
     }
 
-    /**
-     * Returns the intensity of the ambient light.
-     *
-     * @return The intensity of the ambient light.
-     */
-    public Color getIntensity() {
-        return intensity;
-    }
+    
 }

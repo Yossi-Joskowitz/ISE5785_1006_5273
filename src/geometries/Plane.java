@@ -59,7 +59,7 @@ public class Plane extends Geometry {
     }
 
     @Override
-    public List<Point> findIntersections(Ray ray) {
+    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
         double denominator = normal.dotProduct(ray.getDirection());
         // if denominator is 0 → the ray is parallel to the plane
         if (isZero(denominator)) return null;
@@ -73,6 +73,6 @@ public class Plane extends Geometry {
 
         double numerator = normal.dotProduct(u);
         double t = alignZero(numerator / denominator);
-        return t <= 0 ? null : List.of(ray.getPoint(t));
+        return t <= 0 ? null : List.of(new Intersection(this, ray.getPoint(t)));
     }
 }

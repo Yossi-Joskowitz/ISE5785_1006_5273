@@ -36,8 +36,9 @@ public class Tube extends RadialGeometry {
         return point.subtract(axis.getPoint(t)).normalize();
     }
 
+
     @Override
-    public List<Point> findIntersections(Ray ray) {
+    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
 
         Vector vAxis = axis.getDirection();
         Vector v = ray.getDirection();
@@ -71,6 +72,8 @@ public class Tube extends RadialGeometry {
         if (t2 <= 0) return null;
 
         double t1 = alignZero((-b - sqrtDiscriminant) / (2d * a));
-        return t1 <= 0 ? List.of(ray.getPoint(t2)) : List.of(ray.getPoint(t1), ray.getPoint(t2));
+        return t1 <= 0 ? List.of(new Intersection(this, ray.getPoint(t2))) : List.of(new Intersection(this, ray.getPoint(t1)), new Intersection(this, ray.getPoint(t2)));
     }
+
+
 }

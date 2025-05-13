@@ -1,9 +1,14 @@
 package renderer;
 
+import geometries.Intersectable.Intersection;
+import lighting.LightSource;
 import primitives.Color;
-import primitives.Point;
+import primitives.Double3;
 import primitives.Ray;
+import primitives.Vector;
 import scene.Scene;
+
+import static primitives.Util.alignZero;
 
 /**
  * The SimpleRayTracer class is a concrete implementation of the RayTracerBase class.
@@ -20,18 +25,69 @@ public class SimpleRayTracer extends RayTracerBase {
     }
 
     /**
-     * Calculates the color at a given point in the scene.
+     * Preprocesses the intersection by calculating the normal vector and the dot product with the ray vector.
      *
-     * @param point The point at which to calculate the color.
-     * @return The color at the given point.
+     * @param intersection The intersection to preprocess.
+     * @param rayDirection The ray vector.
+     * @return True if the dot product is not zero, false otherwise.
      */
-    private Color calcColor(Point point) {
-        return scene.ambientLight.getIntensity();
+    public boolean preprocessIntersection(Intersection intersection, Vector rayDirection) {
+        intersection.v = rayDirection;
+        intersection.normal = intersection.geometry.getNormal(intersection.point);
+        intersection.vNormal = alignZero(intersection.v.dotProduct(intersection.normal));
+        return intersection.vNormal != 0;
     }
+
+    public boolean setLightSource(Intersection intersection, LightSource lightSource) {
+        intersection.light = lightSource;
+        intersection.l = lightSource.getL(intersection.point);
+        intersection.lNormal = alignZero(intersection.l.dotProduct(intersection.normal));
+        return alignZero(intersection.vNormal * intersection.lNormal) > 0;
+    }
+
+
+    private Double3 calcDiffusive(Intersection intersection) {
+        return intersection.geometry.getMaterial().kD
+                .scale(Math.abs(intersection.lNormal));
+    }
+
+    private Double3 calcSpecular(Intersection intersection) {
+
+        double d = alignZero(intersection.v.scale(-1d).
+                dotProduct(intersection.l.subtract(intersection.normal.scale(-2 * intersection.lNormal))));
+        return d > 0 ? intersection.geometry.getMaterial().kS
+                .scale(Math.pow(d, intersection.geometry.getMaterial().nSh))
+                : Double3.ZERO;
+    }
+
+    private Color calcColorLocalEffects(Intersection intersection) {
+        Color color = intersection.geometry.getEmission();
+        for (LightSource lightSource : scene.lights) {
+            if (!setLightSource(intersection, lightSource))
+                continue;
+            color = color.add(lightSource.getIntensity(intersection.point).scale(calcDiffusive(intersection)
+                    .add(calcSpecular(intersection))));
+        }
+        return color;
+    }
+
+    /**
+     * Calculates the color at a given intersection in the scene.
+     *
+     * @param intersection The point at which to calculate the color.
+     * @return The color at the given intersection.
+     */
+    private Color calcColor(Intersection intersection, Ray ray) {
+        return preprocessIntersection(intersection, ray.getDirection()) ?
+                scene.ambientLight.getIntensity().scale(intersection.geometry.getMaterial().kA)
+                        .add(calcColorLocalEffects(intersection))
+                : Color.BLACK;
+    }
+
 
     @Override
     public Color traceRay(Ray ray) {
-        var intersections = scene.geometries.findIntersections(ray);
-        return intersections == null ? scene.background : calcColor(ray.findClosestPoint(intersections));
+        var intersections = scene.geometries.calculateIntersections(ray);
+        return intersections == null ? scene.background : calcColor(ray.findClosestIntersection(intersections), ray);
     }
 }
