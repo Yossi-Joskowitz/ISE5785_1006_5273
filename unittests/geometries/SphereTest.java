@@ -1,7 +1,9 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.*;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
@@ -11,6 +13,11 @@ import static org.junit.jupiter.api.Assertions.*;
  * Test class for {@link Sphere}.
  */
 class SphereTest {
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    SphereTest() {
+    }
 
     /**
      * Delta value for accuracy when comparing the numbers of type 'double' in

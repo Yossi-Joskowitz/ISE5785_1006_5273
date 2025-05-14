@@ -81,6 +81,9 @@ public class Scene {
 
     /**
      * Sets the list of light sources in the scene.
+     *
+     * @param lights the list of light sources to set.
+     * @return The current Scene object.
      */
     public Scene setLights(List<LightSource> lights) {
         this.lights = lights;

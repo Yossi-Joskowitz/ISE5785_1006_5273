@@ -15,6 +15,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 class CameraTest {
     /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    CameraTest() {
+    }
+
+    /**
      * Camera builder for the tests
      */
     private final Camera.Builder cameraBuilder = Camera.getBuilder()

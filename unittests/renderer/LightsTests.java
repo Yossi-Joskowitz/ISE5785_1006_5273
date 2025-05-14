@@ -11,9 +11,13 @@ import org.junit.jupiter.api.Test;
 import primitives.*;
 import scene.Scene;
 
+import java.util.List;
+
 import static java.awt.Color.BLUE;
 
-
+/**
+ * Testing the lights in the scene
+ */
 class LightsTests {
     /**
      * Default constructor to satisfy JavaDoc generator
@@ -234,35 +238,75 @@ class LightsTests {
                 .writeToImage("lightTrianglesSpot");
     }
 
+
+    /**
+     * Produce a picture of a sphere lighted by all types of lights
+     */
+    @Test
+    void spheraAllLights() {
+        scene1.geometries.add(sphere);
+        scene1.lights.addAll(List.of(
+                new DirectionalLight(new Color(500, 500, 500), new Vector(1, -1, 1.5)),
+                new PointLight(new Color(0, 500, 0), new Point(70, 30, 50))
+                        .setKl(0.001).setKq(0.0001),
+                new SpotLight(new Color(500, 0, 0), new Point(-50, -35, 0), new Vector(50, 0, 0))
+                        .setKl(0.0001).setKq(0.00001)));
+
+        camera1 //
+                .setResolution(500, 500) //
+                .build() //
+                .renderImage() //
+                .writeToImage("lightSphereAll");
+    }
+
+    /**
+     * Produce a picture of two triangles lighted by all types of lights
+     */
+    @Test
+    void trianglesAllLights() {
+        scene2.geometries.add(triangle1, triangle2);
+        scene2.lights.addAll(List.of(
+                new DirectionalLight(new Color(500, 500, 500), new Vector(-2, -1, 0)),
+                new PointLight(new Color(0, 0, 500), new Point(70, 30, -130))
+                        .setKl(0.001).setKq(0.0001),
+                new SpotLight(new Color(500, 0, 0), new Point(-30, -70, -100), new Vector(-3, -3, -10))
+                        .setKl(0.001).setKq(0.0001)));
+
+        camera2.setResolution(500, 500) //
+                .build() //
+                .renderImage() //
+                .writeToImage("lightTrianglesAll");
+    }
+
     /**
      * Produce a picture of a sphere lighted by a narrow spotlight
      */
-//    @Test
-//    void sphereSpotSharp() {
-//        scene1.geometries.add(sphere);
-//        scene1.lights
-//                .add(new SpotLight(sphereLightColor, sphereLightPosition, new Vector(1, 1, -0.5)) //
-//                        .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
-//
-//        camera1.setResolution(500, 500) //
-//                .build() //
-//                .renderImage() //
-//                .writeToImage("lightSphereSpotSharp");
-//    }
-//
-//    /**
-//     * Produce a picture of two triangles lighted by a narrow spotlight
-//     */
-//    @Test
-//    void trianglesSpotSharp() {
-//        scene2.geometries.add(triangle1, triangle2);
-//        scene2.lights.add(new SpotLight(trianglesLightColor, trianglesLightPosition, trianglesLightDirection) //
-//                .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
-//
-//        camera2.setResolution(500, 500) //
-//                .build() //
-//                .renderImage() //
-//                .writeToImage("lightTrianglesSpotSharp");
-//    }
+    @Test
+    void sphereSpotSharp() {
+        scene1.geometries.add(sphere);
+        scene1.lights
+                .add(new SpotLight(sphereLightColor, sphereLightPosition, new Vector(1, 1, -0.5)) //
+                        .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
+
+        camera1.setResolution(500, 500) //
+                .build() //
+                .renderImage() //
+                .writeToImage("lightSphereSpotSharp");
+    }
+
+    /**
+     * Produce a picture of two triangles lighted by a narrow spotlight
+     */
+    @Test
+    void trianglesSpotSharp() {
+        scene2.geometries.add(triangle1, triangle2);
+        scene2.lights.add(new SpotLight(trianglesLightColor, trianglesLightPosition, trianglesLightDirection) //
+                .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
+
+        camera2.setResolution(500, 500) //
+                .build() //
+                .renderImage() //
+                .writeToImage("lightTrianglesSpotSharp");
+    }
 
 }

@@ -38,6 +38,13 @@ public class SimpleRayTracer extends RayTracerBase {
         return intersection.vNormal != 0;
     }
 
+    /**
+     * Sets the light source for the intersection.
+     *
+     * @param intersection The intersection to set the light source for.
+     * @param lightSource  The light source to set.
+     * @return True if both of the dot product have the same sign.
+     */
     public boolean setLightSource(Intersection intersection, LightSource lightSource) {
         intersection.light = lightSource;
         intersection.l = lightSource.getL(intersection.point);
@@ -46,11 +53,23 @@ public class SimpleRayTracer extends RayTracerBase {
     }
 
 
+    /**
+     * Calculates the diffuse reflection at a given intersection.
+     *
+     * @param intersection The intersection at which to calculate the diffuse reflection.
+     * @return The diffuse reflection at the given intersection.
+     */
     private Double3 calcDiffusive(Intersection intersection) {
         return intersection.geometry.getMaterial().kD
                 .scale(Math.abs(intersection.lNormal));
     }
 
+    /**
+     * Calculates the specular reflection at a given intersection.
+     *
+     * @param intersection The intersection at which to calculate the specular reflection.
+     * @return The specular reflection at the given intersection.
+     */
     private Double3 calcSpecular(Intersection intersection) {
 
         double d = alignZero(intersection.v.scale(-1d).
@@ -60,6 +79,12 @@ public class SimpleRayTracer extends RayTracerBase {
                 : Double3.ZERO;
     }
 
+    /**
+     * Calculates the color of the local effects at a given intersection.
+     *
+     * @param intersection The intersection at which to calculate the color.
+     * @return The color of the local effects at the given intersection.
+     */
     private Color calcColorLocalEffects(Intersection intersection) {
         Color color = intersection.geometry.getEmission();
         for (LightSource lightSource : scene.lights) {
@@ -74,6 +99,7 @@ public class SimpleRayTracer extends RayTracerBase {
     /**
      * Calculates the color at a given intersection in the scene.
      *
+     * @param ray          The ray that intersects the geometry.
      * @param intersection The point at which to calculate the color.
      * @return The color at the given intersection.
      */

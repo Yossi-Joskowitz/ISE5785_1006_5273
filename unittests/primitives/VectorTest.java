@@ -11,6 +11,11 @@ import static org.junit.jupiter.api.Assertions.*;
  * </p>
  */
 class VectorTest {
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    VectorTest() {
+    }
 
     /**
      * Delta value for accuracy when comparing the numbers of type 'double' in

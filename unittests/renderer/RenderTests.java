@@ -86,6 +86,10 @@ public class RenderTests {
                 .writeToImage("color render test");
     }
 
+    /**
+     * Produce a scene with basic 3D model - including individual lights of the
+     * bodies and render it into a png image with a grid
+     */
     @Test
     public void renderMultiColorTest2() {
         Scene scene = new Scene("Multi color 2").setAmbientLight(new AmbientLight(new Color(WHITE)));

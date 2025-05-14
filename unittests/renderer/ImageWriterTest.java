@@ -9,6 +9,12 @@ import primitives.Color;
 class ImageWriterTest {
 
     /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    ImageWriterTest() {
+    }
+
+    /**
      * Test method for {@link renderer.ImageWriter#ImageWriter(int, int)}.
      */
     @Test

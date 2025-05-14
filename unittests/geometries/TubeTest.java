@@ -13,6 +13,11 @@ import static org.junit.jupiter.api.Assertions.*;
  * Test class for {@link Tube}.
  */
 class TubeTest {
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    TubeTest() {
+    }
 
 
     /**

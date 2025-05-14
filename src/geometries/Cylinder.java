@@ -135,6 +135,15 @@ public class Cylinder extends Tube {
         }
 
         if (intersections.isEmpty()) return null;
+
+        // if the ray is tangent to the cylinder
+        if (intersections.size() == 2 && axis.getHead().distanceSquared(intersections.get(0).point) == radius * radius &&
+                axis.getPoint(height).distanceSquared(intersections.get(1).point) == radius * radius) {
+            Vector v = intersections.get(1).point.subtract(intersections.get(0).point);
+            if (v.normalize().equals(axis.getDirection()) || v.normalize().equals(axis.getDirection().scale(-1d)))
+                return null;
+        }
+        
         intersections.sort(Comparator.comparingDouble(intersection -> intersection.point.distanceSquared(ray.getHead())));
         return intersections;
     }

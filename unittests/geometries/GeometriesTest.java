@@ -1,7 +1,9 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.*;
+import primitives.Point;
+import primitives.Ray;
+import primitives.Vector;
 
 import java.util.List;
 
@@ -15,6 +17,11 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class GeometriesTest {
 
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    GeometriesTest() {
+    }
 
     /**
      * Test method for {@link Geometries#findIntersections(Ray)}.

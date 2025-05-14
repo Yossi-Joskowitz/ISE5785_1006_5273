@@ -2,19 +2,25 @@
 //israel hendlsman 318715273
 package test;
 
+import primitives.Double3;
+import primitives.Point;
+import primitives.Vector;
+
 import static java.lang.System.out;
-
 import static primitives.Util.isZero;
-
-import primitives.*;
 
 /**
  * Test program for the 1st stage
  *
  * @author Dan Zilberstein
  */
-public final class
-Main {
+public final class Main {
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    Main() {
+    }
+
     /**
      * A point for tests at (1,2,3)
      */

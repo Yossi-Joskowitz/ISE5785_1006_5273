@@ -13,6 +13,11 @@ import static org.junit.jupiter.api.Assertions.*;
  * Unit tests for {@link Plane} class.
  */
 class PlaneTest {
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    PlaneTest() {
+    }
 
     /**
      * Delta value for accuracy when comparing the numbers of type 'double' in

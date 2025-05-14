@@ -6,6 +6,9 @@ import primitives.Vector;
 
 import static primitives.Util.isZero;
 
+/**
+ * This class represents a point light source in a 3D scene.
+ */
 public class PointLight extends Light implements LightSource {
 
     /**

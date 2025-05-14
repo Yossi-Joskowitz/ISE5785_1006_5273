@@ -13,6 +13,11 @@ import static org.junit.jupiter.api.Assertions.*;
  * Test class for {@link Triangle}.
  */
 class TriangleTest {
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    TriangleTest() {
+    }
 
     /**
      * Delta value for accuracy when comparing the numbers of type 'double' in

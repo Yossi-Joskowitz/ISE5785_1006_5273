@@ -14,6 +14,12 @@ import java.util.List;
 public abstract class Intersectable {
 
     /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    Intersectable() {
+    }
+
+    /**
      * A static inner class that represents an intersection on a geometry.
      */
     public static class Intersection {

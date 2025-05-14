@@ -16,6 +16,12 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class PolygonTests {
     /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    PolygonTests() {
+    }
+
+    /**
      * Delta value for accuracy when comparing the numbers of type 'double' in
      * assertEquals
      */

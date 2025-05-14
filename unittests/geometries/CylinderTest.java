@@ -5,12 +5,20 @@ import primitives.Point;
 import primitives.Ray;
 import primitives.Vector;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit tests for {@link Cylinder} class.
  */
 class CylinderTest {
+
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    CylinderTest() {
+    }
 
     /**
      * Test point for the test cases

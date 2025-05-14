@@ -14,6 +14,11 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * </p>
  */
 class RayTest {
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    RayTest() {
+    }
 
     /**
      * Test method for {@link Ray#getPoint(double)}.
