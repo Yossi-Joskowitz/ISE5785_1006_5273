@@ -143,7 +143,7 @@ public class Cylinder extends Tube {
             if (v.normalize().equals(axis.getDirection()) || v.normalize().equals(axis.getDirection().scale(-1d)))
                 return null;
         }
-        
+
         intersections.sort(Comparator.comparingDouble(intersection -> intersection.point.distanceSquared(ray.getHead())));
         return intersections;
     }

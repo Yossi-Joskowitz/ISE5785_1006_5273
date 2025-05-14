@@ -64,7 +64,7 @@ public abstract class Geometry extends Intersectable {
         this.material = material;
         return this;
     }
-    
+
     /**
      * Returns the normal vector of the geometry at a given point.
      *

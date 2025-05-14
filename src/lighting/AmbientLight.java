@@ -21,5 +21,5 @@ public class AmbientLight extends Light {
         super(ia);
     }
 
-    
+
 }
