@@ -4,6 +4,8 @@ import geometries.Intersectable.Intersection;
 
 import java.util.List;
 
+import static primitives.Util.alignZero;
+
 /**
  * This class represents a ray, which is a half-line in geometry, defined by a starting point and a direction vector.
  * The vector defining the ray is normalized upon initialization.
@@ -14,6 +16,8 @@ public class Ray {
      * The starting point of the ray
      */
     private final Point head;
+
+    private static final double DELTA = 0.1;
 
     /**
      * The direction vector of the ray
@@ -31,6 +35,22 @@ public class Ray {
         this.direction = direction.normalize();
     }
 
+    /**
+     * Constructor to initialize a ray with a given point, direction vector, and normal vector.
+     *
+     * @param p         The starting point of the ray.
+     * @param direction The direction vector of the ray.
+     * @param normal    The normal vector to adjust the starting point.
+     */
+    public Ray(Point p, Vector direction, Vector normal) {
+        if (alignZero(direction.dotProduct(normal)) == 0) {
+            this.head = p;
+        } else {
+            Vector espVector = normal.scale(direction.dotProduct(normal) < 0 ? DELTA : -DELTA);
+            this.head = p.add(espVector);
+        }
+        this.direction = direction.normalize();
+    }
 
     /**
      * Returns the starting point of the ray.
@@ -109,6 +129,5 @@ public class Ray {
     public String toString() {
         return "Ray(" + head + ", " + direction + ")";
     }
-
 
 }

@@ -23,7 +23,9 @@ public class SimpleRayTracer extends RayTracerBase {
         super(scene);
     }
 
-    private static final double DELTA = 0.1;
+    private static final int MAX_CALC_COLOR_LEVEL = 10;
+    private static final double MIN_CALC_COLOR_K = 0.001;
+    private static final Double3 INITIAL_K = Double3.ONE;
 
     /**
      * Preprocesses the intersection by calculating the normal vector and the dot product with the ray vector.
@@ -76,8 +78,7 @@ public class SimpleRayTracer extends RayTracerBase {
     }
 
     private boolean unshaded(Intersection intersection) {
-        Vector espVector = intersection.normal.scale(intersection.lNormal < 0 ? DELTA : -DELTA);
-        Ray ray = new Ray(intersection.point.add(espVector), intersection.l.scale(-1));
+        Ray ray = new Ray(intersection.point, intersection.l.scale(-1), intersection.normal);
         List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
         if (intersections == null)
             return true;
@@ -116,8 +117,22 @@ public class SimpleRayTracer extends RayTracerBase {
     private Color calcColor(Intersection intersection, Ray ray) {
         return preprocessIntersection(intersection, ray.getDirection()) ?
                 scene.ambientLight.getIntensity().scale(intersection.material.kA)
-                        .add(calcColorLocalEffects(intersection))
+                        .add(calcColor(intersection, MAX_CALC_COLOR_LEVEL, INITIAL_K))
                 : Color.BLACK;
+    }
+
+    private Color calcColor(Intersection intersection, int level, Double3 k) {
+        return calcColorLocalEffects(intersection);
+
+    }
+
+    private Ray constructRefractedRay(Intersection intersection) {
+        return new Ray(intersection.point, intersection.l.subtract(intersection.normal.scale(2 * intersection.lNormal))
+                , intersection.normal);
+    }
+
+    private Ray constructReflectedRay(Intersection intersection) {
+        return new Ray(intersection.point, intersection.l, intersection.normal);
     }
 
     @Override
