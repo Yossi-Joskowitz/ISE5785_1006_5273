@@ -34,7 +34,7 @@ public class Sphere extends RadialGeometry {
     }
 
     @Override
-    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
         Vector u;
         try {
             u = center.subtract(ray.getHead());

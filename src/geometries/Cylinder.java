@@ -1,12 +1,9 @@
 package geometries;
 
-import primitives.Point;
-import primitives.Ray;
+import primitives.*;
 import primitives.Vector;
 
-import java.util.Comparator;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 import static primitives.Util.alignZero;
 
@@ -14,7 +11,6 @@ import static primitives.Util.alignZero;
  * This class represents a cylinder in 3D space, defined by a height and a central axis (ray).
  */
 public class Cylinder extends Tube {
-
 
     /**
      * The height of the cylinder
@@ -28,7 +24,6 @@ public class Cylinder extends Tube {
      * The top base of the cylinder
      */
     private final Plane topBase;
-
 
     /**
      * Constructor that creates a cylinder from a height and an axis (ray) and a radius.
@@ -84,7 +79,7 @@ public class Cylinder extends Tube {
     }
 
     @Override
-    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
         List<Intersection> intersections = new LinkedList<>();
         Vector dir = axis.getDirection();
         Point base = axis.getHead();

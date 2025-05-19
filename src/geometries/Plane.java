@@ -1,13 +1,10 @@
 package geometries;
 
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
-import static primitives.Util.alignZero;
-import static primitives.Util.isZero;
+import static primitives.Util.*;
 
 /**
  * Plane class represents a two-dimensional plane in 3D space.
@@ -52,14 +49,13 @@ public class Plane extends Geometry {
         this.point = point;
     }
 
-
     @Override
     public Vector getNormal(Point point) {
         return normal;
     }
 
     @Override
-    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
         double denominator = normal.dotProduct(ray.getDirection());
         // if denominator is 0 → the ray is parallel to the plane
         if (isZero(denominator)) return null;

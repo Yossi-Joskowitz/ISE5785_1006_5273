@@ -1,8 +1,6 @@
 package lighting;
 
-import primitives.Color;
-import primitives.Point;
-import primitives.Vector;
+import primitives.*;
 
 /**
  * This interface represents a light source in a 3D scene.
@@ -23,4 +21,7 @@ public interface LightSource {
      * @return The direction vector from the light source to the given point.
      */
     Vector getL(Point p);
+
+    double getDistance(Point point);
+
 }

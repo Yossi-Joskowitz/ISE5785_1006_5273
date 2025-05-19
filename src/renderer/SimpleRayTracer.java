@@ -5,6 +5,8 @@ import lighting.LightSource;
 import primitives.*;
 import scene.Scene;
 
+import java.util.List;
+
 import static primitives.Util.alignZero;
 
 /**
@@ -20,6 +22,8 @@ public class SimpleRayTracer extends RayTracerBase {
     public SimpleRayTracer(Scene scene) {
         super(scene);
     }
+
+    private static final double DELTA = 0.1;
 
     /**
      * Preprocesses the intersection by calculating the normal vector and the dot product with the ray vector.
@@ -71,6 +75,20 @@ public class SimpleRayTracer extends RayTracerBase {
         return minusVR > 0 ? intersection.material.kS.scale(Math.pow(minusVR, intersection.material.nSh)) : Double3.ZERO;
     }
 
+    private boolean unshaded(Intersection intersection) {
+        Vector espVector = intersection.normal.scale(intersection.lNormal < 0 ? DELTA : -DELTA);
+        Ray ray = new Ray(intersection.point.add(espVector), intersection.l.scale(-1));
+        List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
+        if (intersections == null)
+            return true;
+        double distance = intersection.light.getDistance(intersection.point);
+        for (Intersection i : intersections) {
+            if (i.point.distance(intersection.point) < distance)
+                return false;
+        }
+        return true;
+    }
+
     /**
      * Calculates the color of the local effects at a given intersection.
      *
@@ -80,7 +98,7 @@ public class SimpleRayTracer extends RayTracerBase {
     private Color calcColorLocalEffects(Intersection intersection) {
         Color color = intersection.geometry.getEmission();
         for (LightSource lightSource : scene.lights) {
-            if (!setLightSource(intersection, lightSource))
+            if (!setLightSource(intersection, lightSource) || !unshaded(intersection))
                 continue;
             color = color.add(lightSource.getIntensity(intersection.point).scale(calcDiffusive(intersection)
                     .add(calcSpecular(intersection))));

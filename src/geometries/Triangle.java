@@ -1,8 +1,6 @@
 package geometries;
 
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -25,9 +23,8 @@ public class Triangle extends Polygon {
         super(p1, p2, p3);
     }
 
-
     @Override
-    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
         List<Point> planeIntersections = plane.findIntersections(ray);
 
         if (planeIntersections == null) return null;
@@ -52,6 +49,5 @@ public class Triangle extends Polygon {
 
         return List.of(new Intersection(this, planeIntersections.getFirst()));
     }
-
 
 }

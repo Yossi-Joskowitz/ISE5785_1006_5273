@@ -35,7 +35,7 @@ public class Tube extends RadialGeometry {
     }
 
     @Override
-    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
 
         Vector vAxis = axis.getDirection();
         Vector v = ray.getDirection();

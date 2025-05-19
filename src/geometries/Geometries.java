@@ -2,9 +2,7 @@ package geometries;
 
 import primitives.Ray;
 
-import java.util.Arrays;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 /**
  * This class represents a collection of geometries.
@@ -42,7 +40,7 @@ public class Geometries extends Intersectable {
     }
 
     @Override
-    public List<Intersection> calculateIntersectionsHelper(Ray ray) {
+    protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
         List<Intersection> intersections = null;
 
         for (Intersectable geometry : geometries) {
