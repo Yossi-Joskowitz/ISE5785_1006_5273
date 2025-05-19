@@ -1,8 +1,6 @@
 package geometries;
 
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -36,7 +34,6 @@ public class Tube extends RadialGeometry {
         return point.subtract(axis.getPoint(t)).normalize();
     }
 
-
     @Override
     public List<Intersection> calculateIntersectionsHelper(Ray ray) {
 
@@ -54,6 +51,7 @@ public class Tube extends RadialGeometry {
 
         double vDotVAxis = v.dotProduct(vAxis);
         a = 1 - vDotVAxis * vDotVAxis; // always positive
+        double a2 = 2 * a;
 
         if (deltaP == null) {
             b = 0;
@@ -68,12 +66,10 @@ public class Tube extends RadialGeometry {
         if (discriminant <= 0) return null;
         double sqrtDiscriminant = Math.sqrt(discriminant); // always positive
 
-        double t2 = alignZero((-b + sqrtDiscriminant) / (2d * a)); // t2 >= t1
-        if (t2 <= 0) return null;
-
-        double t1 = alignZero((-b - sqrtDiscriminant) / (2d * a));
-        return t1 <= 0 ? List.of(new Intersection(this, ray.getPoint(t2))) : List.of(new Intersection(this, ray.getPoint(t1)), new Intersection(this, ray.getPoint(t2)));
+        double th = alignZero(sqrtDiscriminant / a2);
+        if (th == 0) return null;
+        double tm = -b / a2;
+        return getRadialIntersections(ray, tm, th);
     }
-
 
 }

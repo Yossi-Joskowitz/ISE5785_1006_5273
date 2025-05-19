@@ -67,16 +67,16 @@ public class Ray {
     /**
      * Finds the closest intersection to the ray from a list of points.
      *
-     * @param lis The list of intersections to check.
+     * @param list The list of intersections to check.
      * @return The closest intersection to the ray from the list.
      */
-    public Intersection findClosestIntersection(List<Intersection> lis) {
-        if (lis == null) return null;
+    public Intersection findClosestIntersection(List<Intersection> list) {
+        if (list == null) return null;
 
         Intersection closestIntersection = null;
         double minDistance = Double.POSITIVE_INFINITY;
 
-        for (Intersection intersection : lis) {
+        for (Intersection intersection : list) {
             double distance = head.distanceSquared(intersection.point);
             if (distance < minDistance) {
                 minDistance = distance;

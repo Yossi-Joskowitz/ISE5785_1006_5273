@@ -1,10 +1,8 @@
 package lighting;
 
-import primitives.Color;
-import primitives.Point;
-import primitives.Vector;
+import primitives.*;
 
-import static primitives.Util.isZero;
+import static primitives.Util.alignZero;
 
 /**
  * This class represents a point light source in a 3D scene.
@@ -42,14 +40,15 @@ public class PointLight extends Light implements LightSource {
         this.position = position;
     }
 
-
     /**
      * Sets the constant attenuation coefficient.
      *
      * @param kC The constant attenuation coefficient.
      * @return The current PointLight object.
      */
-    public PointLight setKc(Double kC) {
+    public PointLight setKc(double kC) {
+        if (alignZero(kC) <= 0)
+            throw new IllegalArgumentException("kC must be greater than zero");
         this.kC = kC;
         return this;
     }
@@ -60,7 +59,9 @@ public class PointLight extends Light implements LightSource {
      * @param kL The linear attenuation coefficient.
      * @return The current PointLight object.
      */
-    public PointLight setKl(Double kL) {
+    public PointLight setKl(double kL) {
+        if (kL < 0)
+            throw new IllegalArgumentException("kL must be greater than or equal to zero");
         this.kL = kL;
         return this;
     }
@@ -71,21 +72,17 @@ public class PointLight extends Light implements LightSource {
      * @param kQ The quadratic attenuation coefficient.
      * @return The current PointLight object.
      */
-    public PointLight setKq(Double kQ) {
+    public PointLight setKq(double kQ) {
+        if (kQ < 0)
+            throw new IllegalArgumentException("kL must be greater than or equal to zero");
         this.kQ = kQ;
         return this;
     }
-
 
     @Override
     public Color getIntensity(Point p) {
         double d = position.distance(p);
         double attenuation = kC + kL * d + kQ * d * d;
-
-        if (isZero(attenuation)) {
-            return Color.BLACK;
-        }
-
         return intensity.scale(1d / attenuation);
     }
 

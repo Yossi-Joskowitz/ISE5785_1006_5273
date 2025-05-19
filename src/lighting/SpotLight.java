@@ -1,8 +1,9 @@
 package lighting;
 
-import primitives.Color;
-import primitives.Point;
-import primitives.Vector;
+import primitives.*;
+
+import static java.lang.Math.pow;
+import static primitives.Util.alignZero;
 
 /**
  * This class represents a spotlight in a 3D scene.
@@ -38,8 +39,7 @@ public class SpotLight extends PointLight {
      * @return The current SpotLight object.
      */
     public SpotLight setKc(double kC) {
-        super.setKc(kC);
-        return this;
+        return (SpotLight) super.setKc(kC);
     }
 
     /**
@@ -49,8 +49,7 @@ public class SpotLight extends PointLight {
      * @return The current SpotLight object.
      */
     public SpotLight setKl(double kL) {
-        super.setKl(kL);
-        return this;
+        return (SpotLight) super.setKl(kL);
     }
 
     /**
@@ -60,10 +59,8 @@ public class SpotLight extends PointLight {
      * @return The current SpotLight object.
      */
     public SpotLight setKq(double kQ) {
-        super.setKq(kQ);
-        return this;
+        return (SpotLight) super.setKq(kQ);
     }
-
 
     /**
      * Sets the narrow beam of the spotlight.
@@ -78,8 +75,8 @@ public class SpotLight extends PointLight {
 
     @Override
     public Color getIntensity(Point p) {
-        return super.getIntensity(p).scale(Math.max(0, Math.pow(direction.dotProduct(getL(p)), narrowBeam)));
+        double cosAngle = direction.dotProduct(getL(p));
+        return alignZero(cosAngle) <= 0 ? Color.BLACK : super.getIntensity(p).scale(pow(cosAngle, narrowBeam));
     }
-
 
 }

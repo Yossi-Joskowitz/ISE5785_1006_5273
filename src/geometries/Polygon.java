@@ -1,13 +1,10 @@
 package geometries;
 
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
-import static primitives.Util.alignZero;
-import static primitives.Util.isZero;
+import static primitives.Util.*;
 
 /**
  * Polygon class represents two-dimensional polygon in 3D Cartesian coordinate
@@ -97,7 +94,6 @@ public class Polygon extends Geometry {
         return plane.getNormal(point);
     }
 
-
     @Override
     public List<Intersection> calculateIntersectionsHelper(Ray ray) {
         List<Point> planeIntersections = plane.findIntersections(ray);
@@ -106,10 +102,6 @@ public class Polygon extends Geometry {
         Point p0 = ray.getHead();
         Vector dir = ray.getDirection();
         Point p = planeIntersections.getFirst();
-
-
-        int size = vertices.size();
-
         boolean positive = false, negative = false;
 
         for (int i = 0; i < size; i++) {
@@ -118,21 +110,16 @@ public class Polygon extends Geometry {
 
             Vector edge1 = p1.subtract(p0);
             Vector edge2 = p2.subtract(p0);
-
             Vector n = edge1.crossProduct(edge2);
-
             double sign = alignZero(n.dotProduct(dir));
 
             if (sign == 0) return null;
-
             if (sign > 0) positive = true;
             else if (sign < 0) negative = true;
-
             if (positive && negative) return null;
         }
 
         return List.of(new Intersection(this, p));
     }
-
 
 }

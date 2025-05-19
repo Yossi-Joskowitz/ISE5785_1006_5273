@@ -9,7 +9,7 @@ abstract class Light {
     /**
      * The intensity of the light source.
      */
-    final protected Color intensity;
+    protected final Color intensity;
 
     /**
      * Constructor that creates a light source with a specified intensity.

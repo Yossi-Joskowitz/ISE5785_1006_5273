@@ -1,8 +1,6 @@
 package geometries;
 
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -47,14 +45,9 @@ public class Sphere extends RadialGeometry {
         double tm = alignZero(u.dotProduct(ray.getDirection()));
         double dSquared = u.lengthSquared() - (tm * tm);
         double thSquared = alignZero(radiusSquared - dSquared);
-        if (thSquared <= 0)
-            return null;
+        if (thSquared <= 0) return null;
         double th = Math.sqrt(thSquared);
 
-        double t2 = alignZero(tm + th); // t2 > t1
-        if (t2 <= 0) return null;
-
-        double t1 = alignZero(tm - th);
-        return t1 <= 0 ? List.of(new Intersection(this, ray.getPoint(t2))) : List.of(new Intersection(this, ray.getPoint(t1)), new Intersection(this, ray.getPoint(t2)));
+        return getRadialIntersections(ray, tm, th);
     }
 }

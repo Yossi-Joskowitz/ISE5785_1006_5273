@@ -2,10 +2,7 @@ package renderer;
 
 import geometries.Intersectable.Intersection;
 import lighting.LightSource;
-import primitives.Color;
-import primitives.Double3;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 import scene.Scene;
 
 import static primitives.Util.alignZero;
@@ -49,9 +46,8 @@ public class SimpleRayTracer extends RayTracerBase {
         intersection.light = lightSource;
         intersection.l = lightSource.getL(intersection.point);
         intersection.lNormal = alignZero(intersection.l.dotProduct(intersection.normal));
-        return alignZero(intersection.vNormal * intersection.lNormal) > 0;
+        return intersection.vNormal * intersection.lNormal > 0;
     }
-
 
     /**
      * Calculates the diffuse reflection at a given intersection.
@@ -60,8 +56,7 @@ public class SimpleRayTracer extends RayTracerBase {
      * @return The diffuse reflection at the given intersection.
      */
     private Double3 calcDiffusive(Intersection intersection) {
-        return intersection.geometry.getMaterial().kD
-                .scale(Math.abs(intersection.lNormal));
+        return intersection.material.kD.scale(Math.abs(intersection.lNormal));
     }
 
     /**
@@ -71,12 +66,9 @@ public class SimpleRayTracer extends RayTracerBase {
      * @return The specular reflection at the given intersection.
      */
     private Double3 calcSpecular(Intersection intersection) {
-
-        double d = alignZero(intersection.v.scale(-1d).
-                dotProduct(intersection.l.subtract(intersection.normal.scale(-2 * intersection.lNormal))));
-        return d > 0 ? intersection.geometry.getMaterial().kS
-                .scale(Math.pow(d, intersection.geometry.getMaterial().nSh))
-                : Double3.ZERO;
+        double d = -alignZero(intersection.v
+                .dotProduct(intersection.l.subtract(intersection.normal.scale(2 * intersection.lNormal))));
+        return d > 0 ? intersection.material.kS.scale(Math.pow(d, intersection.material.nSh)) : Double3.ZERO;
     }
 
     /**
@@ -105,11 +97,10 @@ public class SimpleRayTracer extends RayTracerBase {
      */
     private Color calcColor(Intersection intersection, Ray ray) {
         return preprocessIntersection(intersection, ray.getDirection()) ?
-                scene.ambientLight.getIntensity().scale(intersection.geometry.getMaterial().kA)
+                scene.ambientLight.getIntensity().scale(intersection.material.kA)
                         .add(calcColorLocalEffects(intersection))
                 : Color.BLACK;
     }
-
 
     @Override
     public Color traceRay(Ray ray) {

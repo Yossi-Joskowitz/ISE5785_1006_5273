@@ -1,10 +1,7 @@
 package geometries;
 
 import lighting.LightSource;
-import primitives.Material;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -82,15 +79,14 @@ public abstract class Intersectable {
 
         @Override
         public String toString() {
-            return "Intersection{" + "geometry=" + geometry + ", point=" + point + '}';
+            return "Intersection{" + geometry + ',' + point + '}';
         }
 
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            Intersection intersection = (Intersection) obj;
-            return geometry == (intersection.geometry) && point.equals(intersection.point);
+            return (obj instanceof Intersection intersection)
+                    && (geometry == intersection.geometry) && point.equals(intersection.point);
         }
     }
 
