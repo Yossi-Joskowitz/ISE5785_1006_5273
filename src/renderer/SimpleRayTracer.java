@@ -66,9 +66,9 @@ public class SimpleRayTracer extends RayTracerBase {
      * @return The specular reflection at the given intersection.
      */
     private Double3 calcSpecular(Intersection intersection) {
-        double d = -alignZero(intersection.v
+        double minusVR = -alignZero(intersection.v
                 .dotProduct(intersection.l.subtract(intersection.normal.scale(2 * intersection.lNormal))));
-        return d > 0 ? intersection.material.kS.scale(Math.pow(d, intersection.material.nSh)) : Double3.ZERO;
+        return minusVR > 0 ? intersection.material.kS.scale(Math.pow(minusVR, intersection.material.nSh)) : Double3.ZERO;
     }
 
     /**
