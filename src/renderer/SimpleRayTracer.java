@@ -8,6 +8,7 @@ import scene.Scene;
 import java.util.List;
 
 import static primitives.Util.alignZero;
+import static primitives.Util.isZero;
 
 /**
  * The SimpleRayTracer class is a concrete implementation of the RayTracerBase class.
@@ -84,7 +85,7 @@ public class SimpleRayTracer extends RayTracerBase {
             return true;
         double distance = intersection.light.getDistance(intersection.point);
         for (Intersection i : intersections) {
-            if (i.point.distance(intersection.point) < distance)
+            if (i.point.distance(intersection.point) < distance && i.material.kT.lowerThan(MIN_CALC_COLOR_K))
                 return false;
         }
         return true;
@@ -116,28 +117,63 @@ public class SimpleRayTracer extends RayTracerBase {
      */
     private Color calcColor(Intersection intersection, Ray ray) {
         return preprocessIntersection(intersection, ray.getDirection()) ?
-                scene.ambientLight.getIntensity().scale(intersection.material.kA)
-                        .add(calcColor(intersection, MAX_CALC_COLOR_LEVEL, INITIAL_K))
+                calcColor(intersection, MAX_CALC_COLOR_LEVEL, INITIAL_K)
+                        .add(scene.ambientLight.getIntensity().scale(intersection.material.kA))
                 : Color.BLACK;
     }
 
+    /**
+     * Calculates the color at a given intersection in the scene.
+     *
+     * @param intersection The intersection at which to calculate the color.
+     * @param level The recursion level.
+     * @param k The reflection coefficient.
+     * @return The color at the given intersection.
+     */
     private Color calcColor(Intersection intersection, int level, Double3 k) {
-        return calcColorLocalEffects(intersection);
+        Color color = calcColorLocalEffects(intersection);
+        return 1 == level ? color : color.add(calcGlobalEffects(intersection, level, k));
+    }
 
+
+    private Color calcGlobalEffects(Intersection intersection, int level, Double3 k) {
+        return calcGlobalEffect(constructRefractedRay(intersection), level, k, intersection.material.kT)
+            .add(calcGlobalEffect(constructReflectedRay(intersection), level, k, intersection.material.kR));
+    }
+
+
+    private Intersection findClosestIntersection(Ray ray){
+        var intersections = scene.geometries.calculateIntersections(ray);
+        return intersections == null ? null : ray.findClosestIntersection(intersections);
+    }
+
+    private Color calcGlobalEffect(Ray ray, int level, Double3 k, Double3 kx){
+        Double3 kkx = k.product(kx);
+        if (kkx.lowerThan(MIN_CALC_COLOR_K)) return Color.BLACK;
+        Intersection intersection = findClosestIntersection(ray);
+        if (intersection == null) return scene.background.scale(kx);
+        return preprocessIntersection(intersection, ray.getDirection())
+                ? calcColor(intersection, level - 1, kkx).scale(kx) : Color.BLACK;
     }
 
     private Ray constructRefractedRay(Intersection intersection) {
-        return new Ray(intersection.point, intersection.l.subtract(intersection.normal.scale(2 * intersection.lNormal))
-                , intersection.normal);
+        return new Ray(intersection.point, intersection.v, intersection.normal);
     }
 
+    /**
+     * Constructs a reflected ray from the given intersection.
+     *
+     * @param intersection The intersection at which to construct the reflected ray.
+     * @return The reflected ray.
+     */
     private Ray constructReflectedRay(Intersection intersection) {
-        return new Ray(intersection.point, intersection.l, intersection.normal);
+        return new Ray(intersection.point, intersection.v.subtract(intersection.normal.scale(2 * intersection.vNormal)),
+                intersection.normal);
     }
 
     @Override
     public Color traceRay(Ray ray) {
-        var intersections = scene.geometries.calculateIntersections(ray);
-        return intersections == null ? scene.background : calcColor(ray.findClosestIntersection(intersections), ray);
+        var intersection = findClosestIntersection(ray);
+        return intersection == null ? scene.background : calcColor(intersection, ray);
     }
 }
