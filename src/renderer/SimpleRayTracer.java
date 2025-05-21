@@ -8,7 +8,6 @@ import scene.Scene;
 import java.util.List;
 
 import static primitives.Util.alignZero;
-import static primitives.Util.isZero;
 
 /**
  * The SimpleRayTracer class is a concrete implementation of the RayTracerBase class.
@@ -91,19 +90,40 @@ public class SimpleRayTracer extends RayTracerBase {
         return true;
     }
 
+    private Double3 transparency(Intersection intersection) {
+        Ray ray = new Ray(intersection.point, intersection.l.scale(-1), intersection.normal);
+        List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
+        Double3 ktr = INITIAL_K;
+        if (intersections == null)
+            return ktr;
+        double distance = intersection.light.getDistance(intersection.point);
+
+        for (Intersection i : intersections) {
+            if (i.point.distance(intersection.point) < distance) {
+                if (ktr.lowerThan(MIN_CALC_COLOR_K))
+                    return ktr;
+                ktr = ktr.product(i.material.kT);
+            }
+        }
+        return ktr;
+    }
+
     /**
      * Calculates the color of the local effects at a given intersection.
      *
      * @param intersection The intersection at which to calculate the color.
      * @return The color of the local effects at the given intersection.
      */
-    private Color calcColorLocalEffects(Intersection intersection) {
+    private Color calcColorLocalEffects(Intersection intersection, Double3 k) {
         Color color = intersection.geometry.getEmission();
         for (LightSource lightSource : scene.lights) {
-            if (!setLightSource(intersection, lightSource) || !unshaded(intersection))
-                continue;
-            color = color.add(lightSource.getIntensity(intersection.point).scale(calcDiffusive(intersection)
-                    .add(calcSpecular(intersection))));
+            if (setLightSource(intersection, lightSource)) {
+                Double3 ktr = transparency(intersection);
+                if (ktr.product(k).greaterThan(MIN_CALC_COLOR_K))
+                    color = color.add(lightSource.getIntensity(intersection.point).scale(ktr).scale(calcDiffusive(intersection)
+                            .add(calcSpecular(intersection))));
+            }
+
         }
         return color;
     }
@@ -126,28 +146,26 @@ public class SimpleRayTracer extends RayTracerBase {
      * Calculates the color at a given intersection in the scene.
      *
      * @param intersection The intersection at which to calculate the color.
-     * @param level The recursion level.
-     * @param k The reflection coefficient.
+     * @param level        The recursion level.
+     * @param k            The reflection coefficient.
      * @return The color at the given intersection.
      */
     private Color calcColor(Intersection intersection, int level, Double3 k) {
-        Color color = calcColorLocalEffects(intersection);
+        Color color = calcColorLocalEffects(intersection, k);
         return 1 == level ? color : color.add(calcGlobalEffects(intersection, level, k));
     }
 
-
     private Color calcGlobalEffects(Intersection intersection, int level, Double3 k) {
         return calcGlobalEffect(constructRefractedRay(intersection), level, k, intersection.material.kT)
-            .add(calcGlobalEffect(constructReflectedRay(intersection), level, k, intersection.material.kR));
+                .add(calcGlobalEffect(constructReflectedRay(intersection), level, k, intersection.material.kR));
     }
 
-
-    private Intersection findClosestIntersection(Ray ray){
+    private Intersection findClosestIntersection(Ray ray) {
         var intersections = scene.geometries.calculateIntersections(ray);
         return intersections == null ? null : ray.findClosestIntersection(intersections);
     }
 
-    private Color calcGlobalEffect(Ray ray, int level, Double3 k, Double3 kx){
+    private Color calcGlobalEffect(Ray ray, int level, Double3 k, Double3 kx) {
         Double3 kkx = k.product(kx);
         if (kkx.lowerThan(MIN_CALC_COLOR_K)) return Color.BLACK;
         Intersection intersection = findClosestIntersection(ray);
