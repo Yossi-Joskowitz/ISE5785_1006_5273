@@ -8,6 +8,7 @@ import scene.Scene;
 
 import java.util.MissingResourceException;
 
+import static java.lang.Math.*;
 import static primitives.Util.alignZero;
 import static primitives.Util.isZero;
 
@@ -81,6 +82,16 @@ public class Camera implements Cloneable {
      */
     public static Builder getBuilder() {
         return new Builder();
+    }
+
+    /**
+     * Returns a new instance of the Builder class with the given camera.
+     *
+     * @param oldCamera The camera to be used as a template for the new Builder.
+     * @return A new instance of the Builder class.
+     */
+    public static Builder getBuilder(Camera oldCamera) {
+        return new Builder(oldCamera);
     }
 
     /**
@@ -181,6 +192,19 @@ public class Camera implements Cloneable {
          */
         public Builder() {
             camera = new Camera();
+        }
+
+        /**
+         * Constructor for the Builder class with an existing camera.
+         *
+         * @param oldCamera The existing camera to be used as a template.
+         */
+        public Builder(Camera oldCamera)  {
+            try {
+                camera = (Camera)oldCamera.clone();
+            } catch (CloneNotSupportedException e) {
+                throw new RuntimeException(e);
+            }
         }
 
         /**
@@ -292,6 +316,50 @@ public class Camera implements Cloneable {
             return this;
         }
 
+
+        /**
+         * moves the camera by a given vector.
+         * @param moveVector The vector to move the camera.
+         * @return The Builder object for method chaining.
+         */
+        public Builder moveCamera(Vector moveVector) {
+            camera.p0 = camera.p0.add(moveVector);
+            return setDirection(camera.viewPlaneCenter);
+        }
+
+        /**
+         * Rotates the camera around the vTo vector by a given angle in degrees.
+         *
+         * @param angleDegrees The angle in degrees to rotate the camera.
+         * @return The Builder object for method chaining.
+         */
+        public Builder rotateCamera(double angleDegrees) {
+            double angleMod360 = ((angleDegrees % 360) + 360) % 360;
+            Vector tempVector;
+            switch ((int) angleMod360) {
+                case 0:
+                    break;
+                case 90:
+                    tempVector = camera.vUp;
+                    camera.vUp = camera.vRight;
+                    camera.vRight = tempVector.scale(-1);
+                    break;
+                case 180:
+                    camera.vUp = camera.vUp.scale(-1);
+                    camera.vRight = camera.vRight.scale(-1);
+                    break;
+                case 270:
+                    tempVector = camera.vRight;
+                    camera.vRight = camera.vUp;
+                    camera.vUp = tempVector.scale(-1);
+                    break;
+                default:
+                    double angle = toRadians(angleMod360);
+                    camera.vUp = camera.vUp.scale(cos(angle)).add(camera.vRight.scale(sin(angle))).normalize();
+                    camera.vRight = camera.vTo.crossProduct(camera.vUp).normalize();
+            }
+            return this;
+        }
 
         /**
          * Builds the Camera object.

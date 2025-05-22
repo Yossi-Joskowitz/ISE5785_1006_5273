@@ -23,8 +23,19 @@ public class SimpleRayTracer extends RayTracerBase {
         super(scene);
     }
 
+    /**
+     * The maximum recursion level for color calculation.
+     */
     private static final int MAX_CALC_COLOR_LEVEL = 10;
+
+    /**
+     * The minimum value for color calculation.
+     */
     private static final double MIN_CALC_COLOR_K = 0.001;
+
+    /**
+     * The minimum value for color calculation.
+     */
     private static final Double3 INITIAL_K = Double3.ONE;
 
     /**
@@ -77,6 +88,12 @@ public class SimpleRayTracer extends RayTracerBase {
         return minusVR > 0 ? intersection.material.kS.scale(Math.pow(minusVR, intersection.material.nSh)) : Double3.ZERO;
     }
 
+    /**
+     * Checks if the intersection is unshaded.
+     *
+     * @param intersection The intersection to check.
+     * @return True if the intersection is unshaded, false otherwise.
+     */
     private boolean unshaded(Intersection intersection) {
         Ray ray = new Ray(intersection.point, intersection.l.scale(-1), intersection.normal);
         List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
@@ -90,6 +107,12 @@ public class SimpleRayTracer extends RayTracerBase {
         return true;
     }
 
+    /**
+     * Calculates the transparency at a given intersection.
+     *
+     * @param intersection The intersection at which to calculate the transparency.
+     * @return The transparency at the given intersection.
+     */
     private Double3 transparency(Intersection intersection) {
         Ray ray = new Ray(intersection.point, intersection.l.scale(-1), intersection.normal);
         List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
@@ -112,6 +135,7 @@ public class SimpleRayTracer extends RayTracerBase {
      * Calculates the color of the local effects at a given intersection.
      *
      * @param intersection The intersection at which to calculate the color.
+     * @param k The reflection coefficient.
      * @return The color of the local effects at the given intersection.
      */
     private Color calcColorLocalEffects(Intersection intersection, Double3 k) {
@@ -146,8 +170,8 @@ public class SimpleRayTracer extends RayTracerBase {
      * Calculates the color at a given intersection in the scene.
      *
      * @param intersection The intersection at which to calculate the color.
-     * @param level        The recursion level.
-     * @param k            The reflection coefficient.
+     * @param level The recursion level.
+     * @param k The reflection coefficient.
      * @return The color at the given intersection.
      */
     private Color calcColor(Intersection intersection, int level, Double3 k) {
@@ -155,16 +179,39 @@ public class SimpleRayTracer extends RayTracerBase {
         return 1 == level ? color : color.add(calcGlobalEffects(intersection, level, k));
     }
 
+    /**
+     * Calculates the global effects at a given intersection.
+     *
+     * @param intersection The intersection at which to calculate the global effects.
+     * @param level The recursion level.
+     * @param k The reflection coefficient.
+     * @return The color of the global effects at the given intersection.
+     */
     private Color calcGlobalEffects(Intersection intersection, int level, Double3 k) {
         return calcGlobalEffect(constructRefractedRay(intersection), level, k, intersection.material.kT)
                 .add(calcGlobalEffect(constructReflectedRay(intersection), level, k, intersection.material.kR));
     }
 
+    /**
+     * Finds the closest intersection of a ray with the geometries in the scene.
+     *
+     * @param ray The ray to check for intersections.
+     * @return The closest intersection, or null if there are no intersections.
+     */
     private Intersection findClosestIntersection(Ray ray) {
         var intersections = scene.geometries.calculateIntersections(ray);
         return intersections == null ? null : ray.findClosestIntersection(intersections);
     }
 
+    /**
+     * Calculates the global effect of a ray at a given intersection.
+     *
+     * @param ray The ray to check for intersections.
+     * @param level The recursion level.
+     * @param k The reflection coefficient.
+     * @param kx The transparency coefficient.
+     * @return The color of the global effect at the given intersection.
+     */
     private Color calcGlobalEffect(Ray ray, int level, Double3 k, Double3 kx) {
         Double3 kkx = k.product(kx);
         if (kkx.lowerThan(MIN_CALC_COLOR_K)) return Color.BLACK;
@@ -174,6 +221,12 @@ public class SimpleRayTracer extends RayTracerBase {
                 ? calcColor(intersection, level - 1, kkx).scale(kx) : Color.BLACK;
     }
 
+    /**
+     * Constructs a refracted ray from the given intersection.
+     *
+     * @param intersection The intersection at which to construct the refracted ray.
+     * @return The refracted ray.
+     */
     private Ray constructRefractedRay(Intersection intersection) {
         return new Ray(intersection.point, intersection.v, intersection.normal);
     }

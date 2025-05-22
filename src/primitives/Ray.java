@@ -18,6 +18,9 @@ public class Ray {
      */
     private final Point head;
 
+    /**
+     * A small value used to adjust the starting point of the ray to avoid numerical issues
+     */
     private static final double DELTA = 0.1;
 
     /**

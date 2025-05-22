@@ -1,12 +1,15 @@
 package renderer;
 
-import geometries.Sphere;
-import geometries.Triangle;
+import geometries.*;
 import lighting.AmbientLight;
+import lighting.DirectionalLight;
+import lighting.PointLight;
 import lighting.SpotLight;
 import org.junit.jupiter.api.Test;
 import primitives.*;
 import scene.Scene;
+
+import java.util.List;
 
 import static java.awt.Color.*;
 
@@ -118,6 +121,189 @@ class ReflectionRefractionTests {
                 .build() //
                 .renderImage() //
                 .writeToImage("refractionShadow");
+    }
+
+
+    /**
+     * A complex scene with a variety of geometries and lights
+     */
+    private final Camera origenCamera = Camera.getBuilder()
+            .setRayTracer(new Scene("Enhanced Complex Scene")
+                            .setBackground(new Color(20, 20, 40))
+
+                            .setGeometries(new Geometries(
+                                    new Sphere(new Point(-150, -120, -170), 50)
+                                            .setEmission(Color.BLACK)
+                                            .setMaterial(new Material().setKD(0.05).setKS(0.9).setShininess(300).setKR(1.0)),
+
+                                    new Sphere(new Point(50, -40, -100), 50)
+                                            .setEmission(new Color(20, 20, 180))
+                                            .setMaterial(new Material().setKD(0.4).setKS(0.8).setShininess(300)
+                                                    .setKR(0.2).setKT(0.1)),
+
+                                    new Sphere(new Point(-70, 50, -80), 20)
+                                            .setEmission(new Color(220, 220, 20))
+                                            .setMaterial(new Material()
+                                                    .setKD(0.1).setKS(0.9).setShininess(300)
+                                                    .setKT(0.85).setKR(0.15)),
+
+                                    new Triangle(new Point(100, 0, -150), new Point(150, 50, -150), new Point(100, 100, -150))
+                                            .setEmission(new Color(200, 30, 30)) // Vibrant red
+                                            .setMaterial(new Material().setKD(0.3).setKS(0.9).setShininess(200).setKR(0.4)),
+
+                                    new Triangle(new Point(-150, -50, -130), new Point(-100, 0, -130), new Point(-150, 50, -130))
+                                            .setEmission(new Color(10, 180, 180))
+                                            .setMaterial(new Material()
+                                                    .setKD(0.2).setKS(0.6).setShininess(100)
+                                                    .setKR(0.7)),
+
+                                    new Plane(new Point(0, 0, -200), new Vector(0, 0, 1))
+                                            .setEmission(new Color(60, 60, 60))
+                                            .setMaterial(new Material().setKD(0.2).setKS(0.1).setShininess(5).setKR(0.4)),
+
+                                    new Plane(new Point(0, -150, -100), new Vector(0, 1, 0))
+                                            .setEmission(new Color(30, 30, 30))
+                                            .setMaterial(new Material()
+                                                    .setKD(0.1).setKS(0.2).setShininess(5)
+                                                    .setKR(0.6).setKT(0.1)),
+
+                                    new Polygon(new Point(-100, -100, -150), new Point(-50, -100, -150),
+                                            new Point(-50, -50, -150), new Point(-100, -50, -150))
+                                            .setEmission(new Color(30, 160, 30)) // More vibrant green
+                                            .setMaterial(new Material().setKD(0.4).setKS(0.6).setShininess(100).setKR(0.2)),
+
+                                    new Polygon(new Point(50, 50, -140), new Point(100, 50, -140),
+                                            new Point(100, 100, -140), new Point(50, 100, -140))
+                                            .setEmission(new Color(180, 20, 180))
+                                            .setMaterial(new Material()
+                                                    .setKD(0.1).setKS(0.8).setShininess(200)
+                                                    .setKT(0.7).setKR(0.3)),
+
+                                    new Polygon(new Point(-180, -140, -100), new Point(-160, -140, -100),
+                                            new Point(-160, -120, -100), new Point(-180, -120, -100))
+                                            .setEmission(new Color(139, 69, 19)) // חום כהה
+                                            .setMaterial(new Material()
+                                                    .setKD(0.6).setKS(0.2).setShininess(10)),
+
+                                    new Cylinder(120, 20, new Ray(new Point(-150, 50, -150), new Vector(0, 1, 1)))
+                                            .setEmission(new Color(220, 120, 20))
+                                            .setMaterial(new Material().setKD(0.05).setKS(0.1).setShininess(300).setKR(1.0)),
+
+                                    //Red tube
+                                    new Tube(20, new Ray(new Point(200, 0, -80), new Vector(1, 1, 0)))
+                                            .setEmission(new Color(255, 0, 0))
+                                            .setMaterial(new Material().setKD(0.2).setKS(0.8).setShininess(200)
+                                                    .setKR(0.5).setKT(0.0)),
+                                    //blue tube
+                                    new Tube(15, new Ray(new Point(0, 200, -100), new Vector(1, 0, 0)))
+                                            .setEmission(new Color(0, 0, 120))
+                                            .setMaterial(new Material()
+                                                    .setKD(0.1).setKS(0.9).setShininess(250)
+                                                    .setKR(0.8).setKT(0.0))))
+
+                            .setAmbientLight(new AmbientLight(new Color(30, 30, 30)))
+
+                            .setLights(List.of(
+                                    new PointLight(new Color(300, 180, 180), new Point(60, 50, 0))
+                                            .setKl(0.00025).setKq(0.000025),
+
+                                    new SpotLight(new Color(400, 400, 400), new Point(0, 0, 500), new Vector(0, 0, -1))
+                                            .setKl(0.0001).setKq(0.000005),
+
+
+                                    new SpotLight(new Color(120, 120, 400), new Point(-200, 200, 300), new Vector(1, -1, -1))
+                                            .setKl(0.0001).setKq(0.000005)
+                                            .setNarrowBeam(20),
+
+                                    new DirectionalLight(new Color(150, 130, 100), new Vector(-0.5, -0.7, -0.5))
+                            ))
+
+                    , RayTracerType.SIMPLE)
+            .setLocation(new Point(0, 150, 1000))
+            .setDirection(new Point(0, 0, -100), new Vector(0, 1, 0))
+            .setVpDistance(1000)
+            .setVpSize(400, 400)
+            .setResolution(1200, 1200)
+            .build();
+
+
+    /**
+     * Produce a picture of a complex scene with all geometries and lights
+     */
+    @Test
+    void testComplexSceneOrigen() {
+        Camera camera = origenCamera;
+        camera.renderImage();
+        camera.writeToImage("complexSceneOrigen");
+    }
+
+    /**
+     * Produce a picture of the original complex scene with a moved camera
+     */
+    @Test
+    void testComplexSceneMoved() {
+        Camera movedCamera = Camera.getBuilder(origenCamera)
+                .moveCamera(new Vector(-300, 300, 100))
+                .build();
+
+        movedCamera.renderImage();
+        movedCamera.writeToImage("complexSceneMoved");
+
+    }
+
+
+    /**
+     * Produce a picture of the original complex scene with a rotated camera 270 degrees
+     */
+    @Test
+    void testComplexSceneRotated45() {
+        Camera rotatedCamera = Camera.getBuilder(origenCamera)
+                .rotateCamera(45)
+                .build();
+
+        rotatedCamera.renderImage();
+        rotatedCamera.writeToImage("complexSceneRotated45");
+    }
+
+
+    /**
+     * Produce a picture of the original complex scene with a rotated camera 90 degrees
+     */
+    @Test
+    void testComplexSceneRotated90() {
+        Camera rotatedCamera = Camera.getBuilder(origenCamera)
+                .rotateCamera(90)
+                .build();
+
+        rotatedCamera.renderImage();
+        rotatedCamera.writeToImage("complexSceneRotated90");
+    }
+
+
+    /**
+     * Produce a picture of the original complex scene with a rotated camera 180 degrees
+     */
+    @Test
+    void testComplexSceneRotated180() {
+        Camera rotatedCamera = Camera.getBuilder(origenCamera)
+                .rotateCamera(180)
+                .build();
+
+        rotatedCamera.renderImage();
+        rotatedCamera.writeToImage("complexSceneRotated180");
+    }
+
+    /**
+     * Produce a picture of the original complex scene with a rotated camera 270 degrees
+     */
+    @Test
+    void testComplexSceneRotated270() {
+        Camera rotatedCamera = Camera.getBuilder(origenCamera)
+                .rotateCamera(270)
+                .build();
+
+        rotatedCamera.renderImage();
+        rotatedCamera.writeToImage("complexSceneRotated270");
     }
 
 }
