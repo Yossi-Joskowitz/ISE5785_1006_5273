@@ -199,9 +199,9 @@ public class Camera implements Cloneable {
          *
          * @param oldCamera The existing camera to be used as a template.
          */
-        public Builder(Camera oldCamera)  {
+        public Builder(Camera oldCamera) {
             try {
-                camera = (Camera)oldCamera.clone();
+                camera = (Camera) oldCamera.clone();
             } catch (CloneNotSupportedException e) {
                 throw new RuntimeException(e);
             }
@@ -319,6 +319,7 @@ public class Camera implements Cloneable {
 
         /**
          * moves the camera by a given vector.
+         *
          * @param moveVector The vector to move the camera.
          * @return The Builder object for method chaining.
          */

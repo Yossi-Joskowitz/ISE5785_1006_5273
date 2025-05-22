@@ -135,7 +135,7 @@ public class SimpleRayTracer extends RayTracerBase {
      * Calculates the color of the local effects at a given intersection.
      *
      * @param intersection The intersection at which to calculate the color.
-     * @param k The reflection coefficient.
+     * @param k            The reflection coefficient.
      * @return The color of the local effects at the given intersection.
      */
     private Color calcColorLocalEffects(Intersection intersection, Double3 k) {
@@ -170,8 +170,8 @@ public class SimpleRayTracer extends RayTracerBase {
      * Calculates the color at a given intersection in the scene.
      *
      * @param intersection The intersection at which to calculate the color.
-     * @param level The recursion level.
-     * @param k The reflection coefficient.
+     * @param level        The recursion level.
+     * @param k            The reflection coefficient.
      * @return The color at the given intersection.
      */
     private Color calcColor(Intersection intersection, int level, Double3 k) {
@@ -183,8 +183,8 @@ public class SimpleRayTracer extends RayTracerBase {
      * Calculates the global effects at a given intersection.
      *
      * @param intersection The intersection at which to calculate the global effects.
-     * @param level The recursion level.
-     * @param k The reflection coefficient.
+     * @param level        The recursion level.
+     * @param k            The reflection coefficient.
      * @return The color of the global effects at the given intersection.
      */
     private Color calcGlobalEffects(Intersection intersection, int level, Double3 k) {
@@ -206,10 +206,10 @@ public class SimpleRayTracer extends RayTracerBase {
     /**
      * Calculates the global effect of a ray at a given intersection.
      *
-     * @param ray The ray to check for intersections.
+     * @param ray   The ray to check for intersections.
      * @param level The recursion level.
-     * @param k The reflection coefficient.
-     * @param kx The transparency coefficient.
+     * @param k     The reflection coefficient.
+     * @param kx    The transparency coefficient.
      * @return The color of the global effect at the given intersection.
      */
     private Color calcGlobalEffect(Ray ray, int level, Double3 k, Double3 kx) {
