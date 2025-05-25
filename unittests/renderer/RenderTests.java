@@ -50,6 +50,8 @@ public class RenderTests {
         camera //
                 .setRayTracer(scene, RayTracerType.SIMPLE) //
                 .setResolution(1000, 1000) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .printGrid(100, new Color(YELLOW)) //
@@ -80,6 +82,8 @@ public class RenderTests {
         camera //
                 .setRayTracer(scene, RayTracerType.SIMPLE) //
                 .setResolution(1000, 1000) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .printGrid(100, new Color(WHITE)) //
@@ -109,6 +113,8 @@ public class RenderTests {
         camera //
                 .setRayTracer(scene, RayTracerType.SIMPLE) //
                 .setResolution(1000, 1000) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .printGrid(100, new Color(WHITE)) //

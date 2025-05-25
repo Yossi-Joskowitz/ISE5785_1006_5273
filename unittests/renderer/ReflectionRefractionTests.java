@@ -52,6 +52,8 @@ class ReflectionRefractionTests {
                 .setDirection(Point.ZERO, Vector.AXIS_Y) //
                 .setVpDistance(1000).setVpSize(150, 150) //
                 .setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("refractionTwoSpheres");
@@ -85,6 +87,8 @@ class ReflectionRefractionTests {
                 .setDirection(Point.ZERO, Vector.AXIS_Y) //
                 .setVpDistance(10000).setVpSize(2500, 2500) //
                 .setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("reflectionTwoSpheresMirrored");
@@ -174,6 +178,8 @@ class ReflectionRefractionTests {
                 .setDirection(Point.ZERO)
                 .setVpDistance(400).setVpSize(250, 250)
                 .setResolution(600, 600)
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build()
                 .renderImage()
                 .writeToImage("fewGeometries");

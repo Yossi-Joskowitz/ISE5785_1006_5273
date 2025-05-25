@@ -157,6 +157,8 @@ class LightsTests {
 
         camera1 //
                 .setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightSphereDirectional");
@@ -173,6 +175,8 @@ class LightsTests {
 
         camera1 //
                 .setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightSpherePoint");
@@ -189,6 +193,8 @@ class LightsTests {
 
         camera1 //
                 .setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightSphereSpot");
@@ -203,6 +209,8 @@ class LightsTests {
         scene2.lights.add(new DirectionalLight(trianglesLightColor, trianglesLightDirection));
 
         camera2.setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightTrianglesDirectional");
@@ -218,6 +226,8 @@ class LightsTests {
                 .setKl(0.001).setKq(0.0002));
 
         camera2.setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightTrianglesPoint");
@@ -233,6 +243,8 @@ class LightsTests {
                 .setKl(0.001).setKq(0.0001));
 
         camera2.setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightTrianglesSpot");
@@ -254,6 +266,8 @@ class LightsTests {
 
         camera1 //
                 .setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightSphereAll");
@@ -273,6 +287,8 @@ class LightsTests {
                         .setKl(0.001).setKq(0.0001)));
 
         camera2.setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightTrianglesAll");
@@ -289,6 +305,8 @@ class LightsTests {
                         .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
 
         camera1.setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightSphereSpotSharp");
@@ -304,6 +322,8 @@ class LightsTests {
                 .setKl(0.001).setKq(0.00004).setNarrowBeam(10));
 
         camera2.setResolution(500, 500) //
+                .setMultithreading(-1)
+                .setDebugPrint(0)
                 .build() //
                 .renderImage() //
                 .writeToImage("lightTrianglesSpotSharp");

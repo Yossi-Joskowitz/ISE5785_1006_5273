@@ -32,6 +32,8 @@ class ShadowTests {
             .setDirection(Point.ZERO, Vector.AXIS_Y)
             .setVpDistance(1000)
             .setVpSize(200, 200)
+            .setMultithreading(-1)
+            .setDebugPrint(0)
             .setRayTracer(scene, RayTracerType.SIMPLE);
 
     /**

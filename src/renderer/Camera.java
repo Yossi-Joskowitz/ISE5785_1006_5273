@@ -68,9 +68,24 @@ public class Camera implements Cloneable {
      */
     private RayTracerBase rayTracer = null;
 
+    /**
+     * The number of threads to be used for rendering.
+     */
     private int threadsCount = 0;
+
+    /**
+     * The number of spare threads to keep available for rendering.
+     */
     private static final int SPARE_THREADS = 2;
+
+    /**
+     * The interval for printing debug information.
+     */
     private double printInterval = 0;
+
+    /**
+     * The pixel manager for managing pixel rendering.
+     */
     private PixelManager pixelManager;
 
     /**
@@ -137,6 +152,11 @@ public class Camera implements Cloneable {
         };
     }
 
+    /**
+     * Renders the image using parallel streams.
+     *
+     * @return The Camera object for method chaining.
+     */
     private Camera renderImageStream() {
         IntStream.range(0, nY).parallel()
                 .forEach(i -> IntStream.range(0, nX).parallel()
@@ -144,6 +164,11 @@ public class Camera implements Cloneable {
         return this;
     }
 
+    /**
+     * Renders the image without using threads.
+     *
+     * @return The Camera object for method chaining.
+     */
     private Camera renderImageNoThreads() {
         for (int i = 0; i < nY; ++i) {
             for (int j = 0; j < nX; ++j)
@@ -152,6 +177,11 @@ public class Camera implements Cloneable {
         return this;
     }
 
+    /**
+     * Renders the image using multiple threads.
+     *
+     * @return The Camera object for method chaining.
+     */
     private Camera renderImageRawThreads() {
         var threads = new LinkedList<Thread>();
         while (threadsCount-- > 0)
@@ -393,6 +423,12 @@ public class Camera implements Cloneable {
             return this;
         }
 
+        /**
+         * Sets the number of threads to be used for rendering.
+         *
+         * @param threads The number of threads to be used for rendering.
+         * @return The Builder object for method chaining.
+         */
         public Builder setMultithreading(int threads) {
             if (threads < -3) throw new IllegalArgumentException("Threads must be-2 or higher");
             if (threads == -2) {
@@ -403,6 +439,12 @@ public class Camera implements Cloneable {
             return this;
         }
 
+        /**
+         * Sets the interval for printing debug information.
+         *
+         * @param interval The interval in seconds for printing debug information.
+         * @return The Builder object for method chaining.
+         */
         public Builder setDebugPrint(double interval) {
             if (interval < 0) throw new IllegalArgumentException("Interval must be positive");
             camera.printInterval = interval;
