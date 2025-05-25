@@ -139,7 +139,7 @@ public record Double3(double d1, double d2, double d3) {
      * @return true if all the numbers are greater than k, false otherwise
      */
     public boolean greaterThan(double k) {
-        return d1 > k && d2 > k && d3 > k;
+        return d1 > k || d2 > k || d3 > k;
     }
 
     /**
@@ -152,7 +152,7 @@ public record Double3(double d1, double d2, double d3) {
      * triad, false otherwise
      */
     public boolean greaterThan(Double3 other) {
-        return d1 > other.d1 && d2 > other.d2 && d3 > other.d3;
+        return d1 > other.d1 || d2 > other.d2 || d3 > other.d3;
     }
 
 }

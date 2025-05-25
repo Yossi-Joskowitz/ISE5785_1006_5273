@@ -124,7 +124,7 @@ public class SimpleRayTracer extends RayTracerBase {
         for (Intersection i : intersections) {
             if (i.point.distance(intersection.point) < distance) {
                 if (ktr.lowerThan(MIN_CALC_COLOR_K))
-                    return ktr;
+                    return Double3.ZERO;
                 ktr = ktr.product(i.material.kT);
             }
         }

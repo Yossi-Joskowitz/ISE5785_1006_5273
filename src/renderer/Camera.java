@@ -1,16 +1,15 @@
 package renderer;
 
-import primitives.Color;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 import scene.Scene;
 
+import java.util.LinkedList;
 import java.util.MissingResourceException;
+import java.util.stream.IntStream;
 
 import static java.lang.Math.*;
-import static primitives.Util.alignZero;
-import static primitives.Util.isZero;
+import static primitives.Util.*;
+import static renderer.PixelManager.Pixel;
 
 /**
  * The Camera class represents a camera in 3D space.
@@ -69,6 +68,11 @@ public class Camera implements Cloneable {
      */
     private RayTracerBase rayTracer = null;
 
+    private int threadsCount = 0;
+    private static final int SPARE_THREADS = 2;
+    private double printInterval = 0;
+    private PixelManager pixelManager;
+
     /**
      * Default constructor for Camera class.
      */
@@ -125,14 +129,44 @@ public class Camera implements Cloneable {
      * @return The Camera object for method chaining.
      */
     public Camera renderImage() {
+        pixelManager = new PixelManager(nY, nX, printInterval);
+        return switch (threadsCount) {
+            case 0 -> renderImageNoThreads();
+            case -1 -> renderImageStream();
+            default -> renderImageRawThreads();
+        };
+    }
+
+    private Camera renderImageStream() {
+        IntStream.range(0, nY).parallel()
+                .forEach(i -> IntStream.range(0, nX).parallel()
+                        .forEach(j -> castRay(j, i)));
+        return this;
+    }
+
+    private Camera renderImageNoThreads() {
         for (int i = 0; i < nY; ++i) {
-            for (int j = 0; j < nX; ++j) {
+            for (int j = 0; j < nX; ++j)
                 castRay(j, i);
-            }
         }
         return this;
     }
 
+    private Camera renderImageRawThreads() {
+        var threads = new LinkedList<Thread>();
+        while (threadsCount-- > 0)
+            threads.add(new Thread(() -> {
+                Pixel pixel;
+                while ((pixel = pixelManager.nextPixel()) != null)
+                    castRay(pixel.col(), pixel.row());
+            }));
+        for (var thread : threads) thread.start();
+        try {
+            for (var thread : threads) thread.join();
+        } catch (InterruptedException ignored) {
+        }
+        return this;
+    }
 
     /**
      * Prints a grid on the image with the specified interval and color.
@@ -175,8 +209,8 @@ public class Camera implements Cloneable {
         Ray ray = constructRay(nX, nY, j, i);
         Color color = rayTracer.traceRay(ray);
         imageWriter.writePixel(j, i, color);
+        pixelManager.pixelDone();
     }
-
 
     /**
      * The Builder class for the Camera class.
@@ -248,7 +282,6 @@ public class Camera implements Cloneable {
             return this;
         }
 
-
         /**
          * Sets the direction vector of the camera which gets one point.
          *
@@ -299,7 +332,6 @@ public class Camera implements Cloneable {
             return this;
         }
 
-
         /**
          * Sets the ray tracer for the camera.
          *
@@ -315,7 +347,6 @@ public class Camera implements Cloneable {
             }
             return this;
         }
-
 
         /**
          * moves the camera by a given vector.
@@ -359,6 +390,22 @@ public class Camera implements Cloneable {
                     camera.vUp = camera.vUp.scale(cos(angle)).add(camera.vRight.scale(sin(angle))).normalize();
                     camera.vRight = camera.vTo.crossProduct(camera.vUp).normalize();
             }
+            return this;
+        }
+
+        public Builder setMultithreading(int threads) {
+            if (threads < -3) throw new IllegalArgumentException("Threads must be-2 or higher");
+            if (threads == -2) {
+                int cores = Runtime.getRuntime().availableProcessors() - SPARE_THREADS;
+                camera.threadsCount = cores <= 2 ? 1 : cores;
+            } else
+                camera.threadsCount = threads;
+            return this;
+        }
+
+        public Builder setDebugPrint(double interval) {
+            if (interval < 0) throw new IllegalArgumentException("Interval must be positive");
+            camera.printInterval = interval;
             return this;
         }
 

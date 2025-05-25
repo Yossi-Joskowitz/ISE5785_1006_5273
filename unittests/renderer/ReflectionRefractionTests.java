@@ -1,10 +1,7 @@
 package renderer;
 
 import geometries.*;
-import lighting.AmbientLight;
-import lighting.DirectionalLight;
-import lighting.PointLight;
-import lighting.SpotLight;
+import lighting.*;
 import org.junit.jupiter.api.Test;
 import primitives.*;
 import scene.Scene;
@@ -37,7 +34,7 @@ class ReflectionRefractionTests {
             .setRayTracer(scene, RayTracerType.SIMPLE);
 
     /**
-     * Produce a picture of a sphere lighted by a spot light
+     * Produce a picture of a sphere lighted by a spotlight
      */
     @Test
     void twoSpheres() {
@@ -61,7 +58,7 @@ class ReflectionRefractionTests {
     }
 
     /**
-     * Produce a picture of a sphere lighted by a spot light
+     * Produce a picture of a sphere lighted by a spotlight
      */
     @Test
     void twoSpheresOnMirrors() {
@@ -94,8 +91,7 @@ class ReflectionRefractionTests {
     }
 
     /**
-     * Produce a picture of a two triangles lighted by a spot light with a
-     * partially
+     * Produce a picture of two triangles lighted by a spotlight with a partially
      * transparent Sphere producing partial shadow
      */
     @Test
@@ -141,7 +137,6 @@ class ReflectionRefractionTests {
                         .setEmission(new Color(20, 20, 20))
                         .setMaterial(new Material().setKD(0.3).setKS(0.6).setShininess(150).setKR(0.6)),
 
-
                 new Sphere(new Point(150, 0, -50), 40)
                         .setEmission(new Color(10, 10, 10))
                         .setMaterial(new Material().setKD(0.3).setKS(0.7).setShininess(100).setKR(0.5)),
@@ -172,7 +167,6 @@ class ReflectionRefractionTests {
                         .setKl(0.0004).setKq(0.0000006)
         ));
 
-
         scene.setAmbientLight(new AmbientLight(new Color(0, 0, 50)));
 
         cameraBuilder
@@ -185,11 +179,17 @@ class ReflectionRefractionTests {
                 .writeToImage("fewGeometries");
     }
 
-
     /**
      * A complex scene with a variety of geometries and lights
      */
     private final Camera origenCamera = Camera.getBuilder()
+            .setLocation(new Point(0, 150, 1000))
+            .setDirection(new Point(0, 0, -100), new Vector(0, 1, 0))
+            .setVpDistance(1000)
+            .setVpSize(400, 400)
+            .setResolution(1200, 1200)
+            .setMultithreading(-1)
+            .setDebugPrint(0)
             .setRayTracer(new Scene("Enhanced Complex Scene")
                             .setBackground(new Color(20, 20, 40))
 
@@ -272,7 +272,6 @@ class ReflectionRefractionTests {
                                     new SpotLight(new Color(400, 400, 400), new Point(0, 0, 500), new Vector(0, 0, -1))
                                             .setKl(0.0001).setKq(0.000005),
 
-
                                     new SpotLight(new Color(120, 120, 400), new Point(-200, 200, 300), new Vector(1, -1, -1))
                                             .setKl(0.0001).setKq(0.000005)
                                             .setNarrowBeam(20),
@@ -281,13 +280,7 @@ class ReflectionRefractionTests {
                             ))
 
                     , RayTracerType.SIMPLE)
-            .setLocation(new Point(0, 150, 1000))
-            .setDirection(new Point(0, 0, -100), new Vector(0, 1, 0))
-            .setVpDistance(1000)
-            .setVpSize(400, 400)
-            .setResolution(1200, 1200)
             .build();
-
 
     /**
      * Produce a picture of a complex scene with all geometries and lights
@@ -313,7 +306,6 @@ class ReflectionRefractionTests {
 
     }
 
-
     /**
      * Produce a picture of the original complex scene with a rotated camera 270 degrees
      */
@@ -327,7 +319,6 @@ class ReflectionRefractionTests {
         rotatedCamera.writeToImage("complexSceneRotated45");
     }
 
-
     /**
      * Produce a picture of the original complex scene with a rotated camera 90 degrees
      */
@@ -340,7 +331,6 @@ class ReflectionRefractionTests {
         rotatedCamera.renderImage();
         rotatedCamera.writeToImage("complexSceneRotated90");
     }
-
 
     /**
      * Produce a picture of the original complex scene with a rotated camera 180 degrees
