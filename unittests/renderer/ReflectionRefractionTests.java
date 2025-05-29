@@ -305,6 +305,7 @@ class ReflectionRefractionTests {
     void testComplexSceneMoved() {
         Camera movedCamera = Camera.getBuilder(origenCamera)
                 .moveCamera(new Vector(-300, 300, 100))
+                .setDirection(new Point(-3, 5, -130))
                 .build();
 
         movedCamera.renderImage();

@@ -386,7 +386,7 @@ public class Camera implements Cloneable {
          */
         public Builder moveCamera(Vector moveVector) {
             camera.p0 = camera.p0.add(moveVector);
-            return setDirection(camera.viewPlaneCenter);
+            return this;
         }
 
         /**
