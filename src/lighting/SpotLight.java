@@ -33,6 +33,18 @@ public class SpotLight extends PointLight {
     }
 
     /**
+     * Copy constructor that creates a SpotLight object from another SpotLight object.
+     *
+     * @param other    The SpotLight object to copy.
+     * @param position The position of the new SpotLight object.
+     */
+    public SpotLight(SpotLight other, Point position) {
+        super(other, position);
+        this.direction = other.direction;
+        this.narrowBeam = other.narrowBeam;
+    }
+
+    /**
      * Sets the constant attenuation coefficient.
      *
      * @param kC The constant attenuation coefficient.
@@ -71,6 +83,15 @@ public class SpotLight extends PointLight {
     public SpotLight setNarrowBeam(int narrowBeam) {
         this.narrowBeam = narrowBeam;
         return this;
+    }
+
+    /**
+     * Gets the direction of the spotlight.
+     *
+     * @return The direction of the spotlight.
+     */
+    public Vector getDirection() {
+        return direction;
     }
 
     @Override

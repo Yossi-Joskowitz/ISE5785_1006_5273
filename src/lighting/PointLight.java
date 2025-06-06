@@ -30,6 +30,16 @@ public class PointLight extends Light implements LightSource {
     private Double kQ = 0d;
 
     /**
+     * The size of the light source.
+     */
+    protected double sizeOfLight = 0;
+
+    /**
+     * The number of samples for soft shadows.
+     */
+    protected int numOfSamples = 1;
+
+    /**
      * Constructor that creates a PointLight object with a specified position and intensity.
      *
      * @param position  The position of the point light source.
@@ -38,6 +48,22 @@ public class PointLight extends Light implements LightSource {
     public PointLight(Color intensity, Point position) {
         super(intensity);
         this.position = position;
+    }
+
+    /**
+     * Copy constructor that creates a PointLight object from another PointLight object
+     *
+     * @param other    The PointLight object to copy.
+     * @param position The position of the new PointLight object.
+     */
+    public PointLight(PointLight other, Point position) {
+        super(other.intensity);
+        this.position = position;
+        this.kC = other.kC;
+        this.kL = other.kL;
+        this.kQ = other.kQ;
+        this.sizeOfLight = other.sizeOfLight;
+        this.numOfSamples = other.numOfSamples;
     }
 
     /**
@@ -79,6 +105,42 @@ public class PointLight extends Light implements LightSource {
         return this;
     }
 
+    /**
+     * Sets the radius of the point light source.
+     *
+     * @param size The radius of the point light source.
+     * @return The current PointLight object.
+     */
+    public PointLight setSizeOfLight(double size) {
+        if (size < 0)
+            throw new IllegalArgumentException("Radius must be greater than or equal to zero");
+        this.sizeOfLight = size;
+        return this;
+    }
+
+    /**
+     * Sets the number of samples for soft shadows.
+     *
+     * @param numOfSamples The number of samples for soft shadows.
+     * @return The current PointLight object.
+     */
+    public PointLight setNumOfSamples(int numOfSamples) {
+        if (numOfSamples < 1)
+            throw new IllegalArgumentException("Number of samples must be greater than or equal to one");
+        this.numOfSamples = numOfSamples;
+        return this;
+    }
+
+    @Override
+    public int getNumOfSamples() {
+        return numOfSamples;
+    }
+
+    @Override
+    public double getSizeOfLight() {
+        return sizeOfLight;
+    }
+
     @Override
     public Color getIntensity(Point p) {
         double d = position.distance(p);
@@ -89,6 +151,11 @@ public class PointLight extends Light implements LightSource {
     @Override
     public Vector getL(Point p) {
         return p.subtract(position).normalize();
+    }
+
+    @Override
+    public Point getPosition() {
+        return position;
     }
 
     @Override

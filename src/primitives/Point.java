@@ -90,4 +90,32 @@ public class Point {
         return (obj instanceof Point other)
                 && this.coordinates.equals(other.coordinates);
     }
+
+    /**
+     * returns the x coordinate of the point.
+     *
+     * @return the x coordinate
+     */
+    public int getX() {
+        return (int) coordinates.d1();
+    }
+
+    /**
+     * returns the y coordinate of the point.
+     *
+     * @return the y coordinate
+     */
+    public int getY() {
+        return (int) coordinates.d2();
+    }
+
+    /**
+     * returns the z coordinate of the point.
+     *
+     * @return the z coordinate
+     */
+    public int getZ() {
+        return (int) coordinates.d3();
+    }
+
 }

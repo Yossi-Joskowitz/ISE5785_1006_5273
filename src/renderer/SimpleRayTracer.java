@@ -2,12 +2,15 @@ package renderer;
 
 import geometries.Intersectable.Intersection;
 import lighting.LightSource;
+import lighting.PointLight;
+import lighting.SpotLight;
 import primitives.*;
 import scene.Scene;
 
 import java.util.List;
 
 import static primitives.Util.alignZero;
+import static primitives.Util.isZero;
 
 /**
  * The SimpleRayTracer class is a concrete implementation of the RayTracerBase class.
@@ -65,6 +68,24 @@ public class SimpleRayTracer extends RayTracerBase {
         intersection.lNormal = alignZero(intersection.l.dotProduct(intersection.normal));
         return intersection.vNormal * intersection.lNormal > 0;
     }
+
+    /**
+     * Sets the light sample for the intersection.
+     *
+     * @param intersection The intersection to set the light sample for.
+     * @param lightSource  The light source to set.
+     * @param samplePoint  The sample point from the light source.
+     * @return True if both of the dot product have the same sign.
+     */
+    public boolean setLightSample(Intersection intersection, LightSource lightSource, Point samplePoint) {
+        intersection.light = lightSource instanceof SpotLight
+                ? new SpotLight((SpotLight) lightSource, samplePoint)
+                : new PointLight((PointLight) lightSource, samplePoint);
+        intersection.l = intersection.point.subtract(samplePoint).normalize();
+        intersection.lNormal = alignZero(intersection.l.dotProduct(intersection.normal));
+        return intersection.vNormal * intersection.lNormal > 0;
+    }
+
 
     /**
      * Calculates the diffuse reflection at a given intersection.
@@ -140,14 +161,31 @@ public class SimpleRayTracer extends RayTracerBase {
      */
     private Color calcColorLocalEffects(Intersection intersection, Double3 k) {
         Color color = intersection.geometry.getEmission();
+        Double3 ktr = null;
         for (LightSource lightSource : scene.lights) {
-            if (setLightSource(intersection, lightSource)) {
-                Double3 ktr = transparency(intersection);
-                if (ktr.product(k).greaterThan(MIN_CALC_COLOR_K))
-                    color = color.add(lightSource.getIntensity(intersection.point).scale(ktr).scale(calcDiffusive(intersection)
-                            .add(calcSpecular(intersection))));
-            }
+            if (isZero(lightSource.getSizeOfLight()) || lightSource.getNumOfSamples() <= 1) {
+                if (setLightSource(intersection, lightSource)) {
+                    ktr = transparency(intersection);
+                }
+            } else {
+                ktr = Double3.ZERO;
+                int count = 0;
+                Blackboard blackboard = new Blackboard(lightSource.getPosition(),
+                        lightSource instanceof SpotLight ? ((SpotLight) lightSource).getDirection() :
+                                lightSource.getL(intersection.point).scale(-1)
+                        , lightSource.getSizeOfLight(), true);
+                for (Point p : blackboard.generateSamplePoints(lightSource.getNumOfSamples())) {
+                    if (setLightSample(intersection, lightSource, p)) {
+                        ktr = ktr.add(transparency(intersection));
+                        count++;
+                    }
+                }
 
+                ktr = count > 0 ? ktr.scale(1d / count) : Double3.ZERO;
+            }
+            if (ktr != null && ktr.product(k).greaterThan(MIN_CALC_COLOR_K))
+                color = color.add(lightSource.getIntensity(intersection.point).scale(ktr).scale(calcDiffusive(intersection)
+                        .add(calcSpecular(intersection))));
         }
         return color;
     }
