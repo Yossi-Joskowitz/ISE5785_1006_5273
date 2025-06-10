@@ -1,9 +1,7 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -25,7 +23,6 @@ class SphereTest {
      */
     private static final double DELTA = 0.000001;
 
-
     /**
      * A point used in some tests
      */
@@ -34,7 +31,6 @@ class SphereTest {
      * A vector used in some tests
      */
     private final Vector v001 = new Vector(0, 0, 1);
-
 
     /**
      * Test method for {@link Sphere#Sphere(Point, double)} constructor.
@@ -85,7 +81,6 @@ class SphereTest {
         final Vector v010 = new Vector(0, 1, 0);
         final Point p01 = new Point(-1, 0, 0);
         final Point p200 = new Point(2, 0, 0);
-
 
         // ============ Equivalence Partitions Tests ==============
         // TC01: Ray's line is outside the sphere (0 points)

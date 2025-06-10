@@ -1,9 +1,7 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -116,7 +114,6 @@ class PolygonTests {
         final Vector v100 = new Vector(1, 0, 0);
         final Point p100 = new Point(1, 0, 0);
 
-
         // ============ Equivalence Partitions Tests ==============
 
         // TC01: Ray intersects inside the polygon
@@ -141,7 +138,6 @@ class PolygonTests {
 
         // TC06: Ray intersects on edge continuation (extends beyond polygon)
         assertNull(polygon.findIntersections(new Ray(new Point(2.5, 0, 1), v1)), "Ray on edge continuation should not intersect");
-
 
         // =============== Plane Related Tests ==================
 
@@ -173,6 +169,5 @@ class PolygonTests {
         assertNull(polygon.findIntersections(new Ray(p100, new Vector(1, 1, 1))), "Ray starting in plane going upwards should not intersect");
 
     }
-
 
 }

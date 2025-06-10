@@ -1,9 +1,7 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -19,7 +17,6 @@ class TubeTest {
     TubeTest() {
     }
 
-
     /**
      * Delta value for accuracy when comparing the numbers of type 'double' in
      * assertEquals
@@ -29,7 +26,6 @@ class TubeTest {
      * Test point for the test cases
      */
     private static final Point p1 = new Point(2, 0, 0);
-
 
     /**
      * Test method for {@link Tube#Tube(double, Ray)} constructor.
@@ -58,7 +54,6 @@ class TubeTest {
 
         // TC01: Testing the getNormal in the tube
         assertDoesNotThrow(() -> tube.getNormal(p), "ERROR: getNormal of tube doesn't throw if the point is the center");
-
 
         //============== Boundary Values Tests ==================
         // TC02: Check if the normal vector is orthogonal to the tube's ray
@@ -331,6 +326,5 @@ class TubeTest {
         result = tube2.findIntersections(ray);
         assertNull(result, "Bad intersections");
     }
-
 
 }

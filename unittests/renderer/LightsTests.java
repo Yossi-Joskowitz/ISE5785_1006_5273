@@ -1,12 +1,7 @@
 package renderer;
 
-import geometries.Geometry;
-import geometries.Sphere;
-import geometries.Triangle;
-import lighting.AmbientLight;
-import lighting.DirectionalLight;
-import lighting.PointLight;
-import lighting.SpotLight;
+import geometries.*;
+import lighting.*;
 import org.junit.jupiter.api.Test;
 import primitives.*;
 import scene.Scene;
@@ -249,7 +244,6 @@ class LightsTests {
                 .renderImage() //
                 .writeToImage("lightTrianglesSpot");
     }
-
 
     /**
      * Produce a picture of a sphere lighted by all types of lights

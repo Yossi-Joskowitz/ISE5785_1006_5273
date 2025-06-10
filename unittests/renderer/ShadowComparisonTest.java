@@ -6,14 +6,13 @@ import org.junit.jupiter.api.Test;
 import primitives.*;
 import scene.Scene;
 
-import java.util.List;
-
-import static java.awt.Color.*;
-
 /**
  * Test class for comparing hard and soft shadows in a 3D scene.
  */
 public class ShadowComparisonTest {
+
+    private static final int SAMPLES_IN_ROW = 5;
+    private static final double RADIUS_BASIC = 2;
 
     /**
      * Default constructor to satisfy JavaDoc generator.
@@ -34,7 +33,7 @@ public class ShadowComparisonTest {
             .setVpDistance(100)
             .setVpSize(75, 60)
             .setMultithreading(-1)
-            .setDebugPrint(0)
+            .setDebugPrint(100)
             .setRayTracer(scene, RayTracerType.SIMPLE);
 
     /**
@@ -113,7 +112,6 @@ public class ShadowComparisonTest {
                 new Material().setKD(0.3).setKS(0.6).setShininess(60))
         );
 
-
         scene.geometries.add(new Sphere(
                 new Point(-8, 24.5, -5),
                 1.5)
@@ -138,7 +136,6 @@ public class ShadowComparisonTest {
                 .setMaterial(new Material().setKD(0.5).setKS(0.6).setShininess(80)));
 
     }
-
 
     /**
      * Adds a cabinet to the scene with hinges and a handle.
@@ -169,7 +166,6 @@ public class ShadowComparisonTest {
                 .setEmission(new Color(100, 100, 100)));
     }
 
-
     /**
      * Adds a sofa to the scene.
      */
@@ -179,7 +175,6 @@ public class ShadowComparisonTest {
 
         scene.geometries.add(createBox(
                 new Point(-65, 0, -75), new Point(-35, 15, -55), color, mat));
-
 
         scene.geometries.add(createBox(
                 new Point(-65, 15, -80), new Point(-35, 30, -75), color.scale(0.7), mat));
@@ -283,7 +278,6 @@ public class ShadowComparisonTest {
                 new Point(midX - frameThickness / 2, windowTop, wallZ + 0.03))
                 .setMaterial(frameMaterial).setEmission(frameColor));
 
-
         scene.geometries.add(new Polygon(
                 new Point(windowLeft, windowBottom, wallZ + 0.01),
                 new Point(windowRight, windowBottom, wallZ + 0.01),
@@ -307,18 +301,18 @@ public class ShadowComparisonTest {
                 new Vector(0.35, -0.7, 1))
                 .setKl(0.0005)
                 .setKq(0.00005)
-                .setSizeOfLight(soft ? 3.0 : 0)
-                .setNumOfSamples(soft ? 33 * 33 : 1));
+                .setSizeOfLight(soft ? 3.0 * RADIUS_BASIC : 0)
+                .setNumOfSamples(soft ? SAMPLES_IN_ROW * SAMPLES_IN_ROW : 1));
 
         scene.lights.add(new PointLight(new Color(180, 210, 255), new Point(-70, 70, 50))
                 .setKl(0.0007).setKq(0.0002)
-                .setSizeOfLight(soft ? 2.0 : 0)
-                .setNumOfSamples(soft ? 33 * 33 : 1));
+                .setSizeOfLight(soft ? 2.0 * RADIUS_BASIC : 0)
+                .setNumOfSamples(soft ? SAMPLES_IN_ROW * SAMPLES_IN_ROW : 1));
 
         scene.lights.add(new SpotLight(new Color(255, 220, 160), new Point(0, 100, 0), new Vector(0, -1, 0.2))
                 .setKl(0.0002).setKq(0.00005).setNarrowBeam(5)
-                .setSizeOfLight(soft ? 1.5 : 0)
-                .setNumOfSamples(soft ? 33 * 33 : 1));
+                .setSizeOfLight(soft ? 1.5 * RADIUS_BASIC : 0)
+                .setNumOfSamples(soft ? SAMPLES_IN_ROW * SAMPLES_IN_ROW : 1));
     }
 
     /**

@@ -1,13 +1,8 @@
 package renderer;
 
-import geometries.Intersectable;
-import geometries.Plane;
-import geometries.Sphere;
-import geometries.Triangle;
+import geometries.*;
 import org.junit.jupiter.api.Test;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -37,7 +32,6 @@ class CameraIntersectionsIntegrationTests {
             .setVpDistance(1)
             .setDirection(new Vector(0, 0, -1), new Vector(0, 1, 0))
             .setVpSize(3, 3);
-
 
     /**
      * Count the number of intersections between a camera and a geometry.
@@ -114,7 +108,6 @@ class CameraIntersectionsIntegrationTests {
         countIntersections(camera, new Triangle(new Point(0, 20, -2), new Point(1, -1, -2), new Point(-1, -1, -2)), 2);
         // TC03: Triangle is behind the camera – no ray intersects
         countIntersections(camera, new Triangle(new Point(0, 20, 2), new Point(1, -1, 2), new Point(-1, -1, 2)), 0);
-
 
     }
 }

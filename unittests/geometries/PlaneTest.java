@@ -1,9 +1,7 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -34,7 +32,6 @@ class PlaneTest {
      * Test point for the test cases
      */
     private static final Point p2 = new Point(0, 2, 0);
-
 
     /**
      * Test method for {@link Plane#Plane(Point, Point, Point)}.

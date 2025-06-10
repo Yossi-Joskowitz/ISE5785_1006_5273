@@ -1,5 +1,7 @@
 package primitives;
 
+import static primitives.Util.isZero;
+
 /**
  * This class represents a Vector in 3D space.
  * A Vector is essentially a Point in space, but with a direction and magnitude.
@@ -93,7 +95,6 @@ public class Vector extends Point {
                 this.coordinates.d1() * other.coordinates.d2() - this.coordinates.d2() * other.coordinates.d1());
     }
 
-
     /**
      * Calculates the squared length (magnitude) of the vector.
      *
@@ -119,6 +120,12 @@ public class Vector extends Point {
      */
     public Vector normalize() {
         return new Vector(this.coordinates.reduce(length()));
+    }
+
+    public Vector getOrthogonal() {
+        return isZero(coordinates.d1())
+                ? new Vector(0, -coordinates.d3(), coordinates.d2()).normalize()
+                : new Vector(coordinates.d2(), -coordinates.d1(), 0).normalize();
     }
 
     @Override

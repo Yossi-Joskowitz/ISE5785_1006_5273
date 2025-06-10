@@ -8,7 +8,6 @@ import primitives.*;
 import scene.Scene;
 
 import static java.awt.Color.BLUE;
-import static java.awt.Color.WHITE;
 
 /**
  * Testing soft shadows
@@ -36,7 +35,6 @@ public class SoftShadowTests {
             .setMultithreading(-1)
             .setDebugPrint(0)
             .setRayTracer(scene, RayTracerType.SIMPLE);
-
 
     /**
      * The sphere in the tests

@@ -1,9 +1,7 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -86,7 +84,6 @@ class CylinderTest {
         // TC07: Edge between curved surface and top base
         assertEquals(new Vector(0, 0, 1), cylinder.getNormal(new Point(1, 0, 3)), "ERROR: Incorrect normal at top edge");
     }
-
 
     /**
      * Test method for {@link Cylinder#findIntersections(Ray)}.

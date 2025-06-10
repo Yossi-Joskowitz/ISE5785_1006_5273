@@ -30,7 +30,6 @@ public interface LightSource {
      */
     double getDistance(Point point);
 
-
     /**
      * returns the number of samples for soft shadows.
      *
@@ -48,7 +47,6 @@ public interface LightSource {
     default double getSizeOfLight() {
         return 0;
     }
-
 
     /**
      * Returns the position of the light source.

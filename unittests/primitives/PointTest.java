@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-
 /**
  * Unit tests for the Point class.
  * <p>
@@ -45,7 +44,6 @@ class PointTest {
 
     }
 
-
     /**
      * Test method for {@link Point#subtract(Point)}.
      */
@@ -55,7 +53,6 @@ class PointTest {
         // TC01: Simple test
         assertEquals(new Vector(1, 2, 3), p.subtract(Point.ZERO), "ERROR: subtract() wrong result");
     }
-
 
     /**
      * Test method for {@link Point#subtract(Point)}.
@@ -72,7 +69,6 @@ class PointTest {
         // =============== Boundary Values Tests ==================
         // TC03: distance to itself
         assertEquals(0, p.distanceSquared(p), DELTA, "ERROR: distanceSquared() wrong result");
-
 
     }
 

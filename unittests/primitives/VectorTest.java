@@ -28,7 +28,6 @@ class VectorTest {
      */
     private static final Vector v = new Vector(1, 2, 3);
 
-
     /**
      * Test method for {@link Vector#Vector(double, double, double)}.
      */
@@ -44,7 +43,6 @@ class VectorTest {
         // TC02: Zero vector
         assertThrows(IllegalArgumentException.class, () -> new Vector(0, 0, 0), "Zero vector was created");
     }
-
 
     /**
      * Test method for {@link Vector#Vector(Double3)}.
@@ -62,7 +60,6 @@ class VectorTest {
         assertThrows(IllegalArgumentException.class, () -> new Vector(new Double3(0, 0, 0)), "Zero vector was created");
     }
 
-
     /**
      * Test method for {@link Vector#Vector(double, double, double)}.
      */
@@ -77,7 +74,6 @@ class VectorTest {
         // TC02: Adding a negative vector
         assertThrows(IllegalArgumentException.class, () -> v.add(new Vector(-1, -2, -3)), "Adding a negative vector did not throw an exception");
     }
-
 
     /**
      * Test method for {@link Vector#subtract(Point)}.
@@ -107,7 +103,6 @@ class VectorTest {
         assertEquals(new Vector(-2, -4, -6), v.scale(-2), "Vector scaling by negative scalar failed");
     }
 
-
     /**
      * Test method for {@link Vector#dotProduct(Vector)}.
      */
@@ -125,7 +120,6 @@ class VectorTest {
         // TC03:One vector is the unit vector.
         assertEquals(1, v.dotProduct(new Vector(1, 0, 0)), DELTA, "Dot product failed for unit vector");
     }
-
 
     /**
      * Test method for {@link Vector#crossProduct(Vector)}.
@@ -164,7 +158,6 @@ class VectorTest {
         assertEquals(14, v.lengthSquared(), DELTA, "Length squared failed for simple case");
     }
 
-
     /**
      * Test method for {@link Vector#length()}.
      * This test checks the length (magnitude) of a vector.
@@ -186,7 +179,6 @@ class VectorTest {
         // ============ Equivalence Partitions Tests ==============
         // TC01: Simple test
         assertEquals(new Vector(1 / Math.sqrt(14), 2 / Math.sqrt(14), 3 / Math.sqrt(14)), v.normalize(), "Normalization failed for simple case");
-
 
         // =============== Boundary Values Tests ==================
         // TC02: Test correct normalization result

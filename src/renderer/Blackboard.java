@@ -1,10 +1,9 @@
 package renderer;
 
-import primitives.*;
+import primitives.Point;
+import primitives.Vector;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 import static primitives.Util.isZero;
 
@@ -56,10 +55,9 @@ public class Blackboard {
         this.isCircle = isCircle;
 
         Vector arbitrary = isZero(direction.getX()) ? new Vector(1, 0, 0) : new Vector(0, 1, 0);
-        this.right = direction.crossProduct(arbitrary).normalize();
+        this.right = direction.getOrthogonal();
         this.up = direction.crossProduct(right).normalize();
     }
-
 
     /**
      * Generates a list of sample points on the blackboard.
@@ -68,21 +66,16 @@ public class Blackboard {
      * @return A list of sample points on the blackboard
      */
     public List<Point> generateSamplePoints(int numSamples) {
-        List<Point> points = new ArrayList<>();
+        List<Point> points = new LinkedList<>();
 
         final double areaRatio = 1.27324;
-
-        int gridSize = isCircle ? (int) Math.ceil(Math.sqrt(numSamples * areaRatio)) :
-                (int) Math.ceil(Math.sqrt(numSamples));
-
+        int gridSize = (int) Math.ceil(Math.sqrt(isCircle ? numSamples * areaRatio : numSamples));
         double cellSize = 2 * size / gridSize;
 
         for (int i = 0; i < gridSize; i++) {
-
             double baseX = -size + i * cellSize;
 
             for (int j = 0; j < gridSize; j++) {
-
                 double baseY = -size + j * cellSize;
 
                 double pointX = baseX + rand.nextDouble() * cellSize;

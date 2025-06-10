@@ -2,15 +2,13 @@ package renderer;
 
 import geometries.Intersectable.Intersection;
 import lighting.LightSource;
-import lighting.PointLight;
 import lighting.SpotLight;
 import primitives.*;
 import scene.Scene;
 
 import java.util.List;
 
-import static primitives.Util.alignZero;
-import static primitives.Util.isZero;
+import static primitives.Util.*;
 
 /**
  * The SimpleRayTracer class is a concrete implementation of the RayTracerBase class.
@@ -78,14 +76,11 @@ public class SimpleRayTracer extends RayTracerBase {
      * @return True if both of the dot product have the same sign.
      */
     public boolean setLightSample(Intersection intersection, LightSource lightSource, Point samplePoint) {
-        intersection.light = lightSource instanceof SpotLight
-                ? new SpotLight((SpotLight) lightSource, samplePoint)
-                : new PointLight((PointLight) lightSource, samplePoint);
+        intersection.light = lightSource;
         intersection.l = intersection.point.subtract(samplePoint).normalize();
         intersection.lNormal = alignZero(intersection.l.dotProduct(intersection.normal));
         return intersection.vNormal * intersection.lNormal > 0;
     }
-
 
     /**
      * Calculates the diffuse reflection at a given intersection.
@@ -115,6 +110,7 @@ public class SimpleRayTracer extends RayTracerBase {
      * @param intersection The intersection to check.
      * @return True if the intersection is unshaded, false otherwise.
      */
+    @SuppressWarnings("unused")
     private boolean unshaded(Intersection intersection) {
         Ray ray = new Ray(intersection.point, intersection.l.scale(-1), intersection.normal);
         List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
@@ -181,7 +177,7 @@ public class SimpleRayTracer extends RayTracerBase {
                     }
                 }
 
-                ktr = count > 0 ? ktr.scale(1d / count) : Double3.ZERO;
+                ktr = count > 0 ? ktr.reduce(count) : Double3.ZERO;
             }
             if (ktr != null && ktr.product(k).greaterThan(MIN_CALC_COLOR_K))
                 color = color.add(lightSource.getIntensity(intersection.point).scale(ktr).scale(calcDiffusive(intersection)

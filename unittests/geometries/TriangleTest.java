@@ -1,9 +1,7 @@
 package geometries;
 
 import org.junit.jupiter.api.Test;
-import primitives.Point;
-import primitives.Ray;
-import primitives.Vector;
+import primitives.*;
 
 import java.util.List;
 
@@ -24,7 +22,6 @@ class TriangleTest {
      * assertEquals
      */
     private static final double DELTA = 0.000001;
-
 
     /**
      * Test method for {@link Triangle#Triangle(Point, Point, Point)} constructor.
@@ -113,9 +110,7 @@ class TriangleTest {
         // TC04: Ray intersects outside the triangle - against vertex
         assertNull(triangle.findIntersections(new Ray(new Point(-1, -1, 1), v1)), "Ray outside triangle vertex edge should not intersect");
 
-
         // =============== Boundary Values Tests ==================
-
 
         // check if the ray is in the plane of the triangle
 
@@ -144,12 +139,10 @@ class TriangleTest {
         // TC31: Ray is neither parallel non orthogonal but starts in the plane
         assertNull(triangle.findIntersections(new Ray(p100, new Vector(1, 1, 1))), "Ray starts in plane and goes out");
 
-
         //Group 4: check if the ray is in the plane of the triangle
 
         // TC41: Ray intersects exactly on edge of triangle
         assertNull(triangle.findIntersections(new Ray(new Point(0, 0.5, 1), v1)), "Ray on triangle edge should not be considered intersection");
-
 
         // TC42: Ray intersects exactly on vertex of triangle
         assertNull(triangle.findIntersections(new Ray(new Point(0, 0, 1), v1)), "Ray on triangle vertex should not be considered intersection");

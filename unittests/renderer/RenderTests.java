@@ -9,7 +9,6 @@ import scene.Scene;
 
 import static java.awt.Color.*;
 
-
 /**
  * Test rendering a basic image
  *
@@ -57,7 +56,6 @@ public class RenderTests {
                 .printGrid(100, new Color(YELLOW)) //
                 .writeToImage("Two color render test");
     }
-
 
     /**
      * Produce a scene with basic 3D model - including individual lights of the

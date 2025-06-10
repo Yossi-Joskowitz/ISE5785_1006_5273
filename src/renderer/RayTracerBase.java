@@ -13,7 +13,6 @@ public abstract class RayTracerBase {
      */
     final protected Scene scene;
 
-
     /**
      * Constructor that creates a RayTracerBase object with a specified scene.
      *

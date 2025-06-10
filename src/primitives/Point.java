@@ -78,7 +78,6 @@ public class Point {
         return Math.sqrt(distanceSquared(other));
     }
 
-
     @Override
     public String toString() {
         return "Point" + coordinates;
