@@ -33,7 +33,7 @@ public class ShadowComparisonTest {
             .setVpDistance(100)
             .setVpSize(75, 60)
             .setMultithreading(-1)
-            .setDebugPrint(100)
+            .setDebugPrint(1)
             .setRayTracer(scene, RayTracerType.SIMPLE);
 
     /**

@@ -122,4 +122,25 @@ public class Polygon extends Geometry {
         return List.of(new Intersection(this, p));
     }
 
+    @Override
+    public AABB setBoundingBox() {
+        double minX = vertices.getFirst().getX();
+        double minY = vertices.getFirst().getY();
+        double minZ = vertices.getFirst().getZ();
+        double maxX = vertices.getFirst().getX();
+        double maxY = vertices.getFirst().getY();
+        double maxZ = vertices.getFirst().getZ();
+
+        for (Point vertex : vertices) {
+            if (vertex.getX() < minX) minX = vertex.getX();
+            if (vertex.getY() < minY) minY = vertex.getY();
+            if (vertex.getZ() < minZ) minZ = vertex.getZ();
+            if (vertex.getX() > maxX) maxX = vertex.getX();
+            if (vertex.getY() > maxY) maxY = vertex.getY();
+            if (vertex.getZ() > maxZ) maxZ = vertex.getZ();
+        }
+
+        this.boundingBox = new AABB(new Point(minX, minY, minZ), new Point(maxX, maxY, maxZ));
+        return this.boundingBox;
+    }
 }

@@ -11,6 +11,11 @@ import java.util.List;
 public abstract class Intersectable {
 
     /**
+     * The bounding box of the geometry.
+     */
+    protected AABB boundingBox = null;
+
+    /**
      * Empty explicit default constructor to make javadoc generator happy
      */
     Intersectable() {
@@ -118,5 +123,19 @@ public abstract class Intersectable {
         var list = calculateIntersections(ray);
         return list == null ? null : list.stream().map(intersection -> intersection.point).toList();
     }
+
+    /**
+     * Gets the bounding box of the geometry.
+     *
+     * @return The bounding box of the geometry.
+     */
+    public AABB getBoundingBox() {
+        return boundingBox == null ? setBoundingBox() : boundingBox;
+    }
+
+    /**
+     * Sets the bounding box of the geometry.
+     */
+    public abstract AABB setBoundingBox();
 
 }

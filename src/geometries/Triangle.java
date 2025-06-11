@@ -50,4 +50,21 @@ public class Triangle extends Polygon {
         return List.of(new Intersection(this, planeIntersections.getFirst()));
     }
 
+    @Override
+    public AABB setBoundingBox() {
+        Point minPoint = new Point(
+                Math.min(Math.min(vertices.get(0).getX(), vertices.get(1).getX()), vertices.get(2).getX()),
+                Math.min(Math.min(vertices.get(0).getY(), vertices.get(1).getY()), vertices.get(2).getY()),
+                Math.min(Math.min(vertices.get(0).getZ(), vertices.get(1).getZ()), vertices.get(2).getZ())
+        );
+        Point maxPoint = new Point(
+                Math.max(Math.max(vertices.get(0).getX(), vertices.get(1).getX()), vertices.get(2).getX()),
+                Math.max(Math.max(vertices.get(0).getY(), vertices.get(1).getY()), vertices.get(2).getY()),
+                Math.max(Math.max(vertices.get(0).getZ(), vertices.get(1).getZ()), vertices.get(2).getZ())
+        );
+
+        this.boundingBox = new AABB(minPoint, maxPoint);
+        return boundingBox;
+    }
+
 }

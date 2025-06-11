@@ -72,4 +72,9 @@ public class Tube extends RadialGeometry {
         return getRadialIntersections(ray, tm, th);
     }
 
+    @Override
+    public AABB setBoundingBox() {
+        return this.boundingBox;
+    }
+
 }

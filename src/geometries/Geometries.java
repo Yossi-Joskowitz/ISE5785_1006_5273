@@ -39,6 +39,23 @@ public class Geometries extends Intersectable {
         this.geometries.addAll(Arrays.asList(geometries));
     }
 
+    /**
+     * returns a list of all geometries in the collection.
+     *
+     * @return List of all geometries in the collection.
+     */
+    public List<Intersectable> getGeometries() {
+        List<Intersectable> geomtriesList = new LinkedList<>();
+        for (Intersectable geometry : geometries) {
+            if (geometry instanceof Geometries) {
+                geomtriesList.addAll(((Geometries) geometry).getGeometries());
+            } else {
+                geomtriesList.add(geometry);
+            }
+        }
+        return geomtriesList;
+    }
+
     @Override
     protected List<Intersection> calculateIntersectionsHelper(Ray ray) {
         List<Intersection> intersections = null;
@@ -54,5 +71,19 @@ public class Geometries extends Intersectable {
         }
 
         return intersections;
+    }
+
+    @Override
+    public AABB setBoundingBox() {
+        if (geometries.isEmpty()) {
+            return null;
+        }
+
+        this.boundingBox = geometries.getFirst().getBoundingBox();
+        for (Intersectable geometry : geometries) {
+            this.boundingBox = this.boundingBox.merge(geometry.getBoundingBox());
+        }
+
+        return this.boundingBox;
     }
 }

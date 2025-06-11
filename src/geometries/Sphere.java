@@ -50,4 +50,21 @@ public class Sphere extends RadialGeometry {
 
         return getRadialIntersections(ray, tm, th);
     }
+
+    @Override
+    public AABB setBoundingBox() {
+        Point minPoint = new Point(
+                center.getX() - radius,
+                center.getY() - radius,
+                center.getZ() - radius
+        );
+        Point maxPoint = new Point(
+                center.getX() + radius,
+                center.getY() + radius,
+                center.getZ() + radius
+        );
+
+        this.boundingBox = new AABB(minPoint, maxPoint);
+        return this.boundingBox;
+    }
 }

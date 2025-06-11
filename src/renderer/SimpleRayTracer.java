@@ -193,7 +193,7 @@ public class SimpleRayTracer extends RayTracerBase {
      * @param intersection The point at which to calculate the color.
      * @return The color at the given intersection.
      */
-    private Color calcColor(Intersection intersection, Ray ray) {
+    protected Color calcColor(Intersection intersection, Ray ray) {
         return preprocessIntersection(intersection, ray.getDirection()) ?
                 calcColor(intersection, MAX_CALC_COLOR_LEVEL, INITIAL_K)
                         .add(scene.ambientLight.getIntensity().scale(intersection.material.kA))
@@ -232,7 +232,7 @@ public class SimpleRayTracer extends RayTracerBase {
      * @param ray The ray to check for intersections.
      * @return The closest intersection, or null if there are no intersections.
      */
-    private Intersection findClosestIntersection(Ray ray) {
+    protected Intersection findClosestIntersection(Ray ray) {
         var intersections = scene.geometries.calculateIntersections(ray);
         return intersections == null ? null : ray.findClosestIntersection(intersections);
     }

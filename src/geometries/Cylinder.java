@@ -142,4 +142,21 @@ public class Cylinder extends Tube {
         intersections.sort(Comparator.comparingDouble(intersection -> intersection.point.distanceSquared(ray.getHead())));
         return intersections;
     }
+
+    @Override
+    public AABB setBoundingBox() {
+        Point minPoint = new Point(
+                Math.min(axis.getHead().getX(), axis.getPoint(height).getX()) - radius,
+                Math.min(axis.getHead().getY(), axis.getPoint(height).getY()) - radius,
+                Math.min(axis.getHead().getZ(), axis.getPoint(height).getZ()) - radius
+        );
+        Point maxPoint = new Point(
+                Math.max(axis.getHead().getX(), axis.getPoint(height).getX()) + radius,
+                Math.max(axis.getHead().getY(), axis.getPoint(height).getY()) + radius,
+                Math.max(axis.getHead().getZ(), axis.getPoint(height).getZ()) + radius
+        );
+
+        this.boundingBox = new AABB(minPoint, maxPoint);
+        return boundingBox;
+    }
 }

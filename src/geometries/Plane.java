@@ -71,4 +71,9 @@ public class Plane extends Geometry {
         double t = alignZero(numerator / denominator);
         return t <= 0 ? null : List.of(new Intersection(this, ray.getPoint(t)));
     }
+
+    @Override
+    public AABB setBoundingBox() {
+        return this.boundingBox;
+    }
 }

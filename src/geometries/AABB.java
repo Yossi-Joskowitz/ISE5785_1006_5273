@@ -2,16 +2,18 @@ package geometries;
 
 import primitives.*;
 
+import static primitives.Util.isZero;
+
 /**
  * A class representing an Axis-Aligned Bounding Box (AABB).
  */
 public class AABB {
     /**
-     * The minimum point of the AABB.
+     * The minimum point of the AABB lower-left-back corner.
      */
     private final Point min;
     /**
-     * The maximum point of the AABB.
+     * The maximum point of the AABB upper-right-front corner.
      */
     private final Point max;
 
@@ -51,6 +53,9 @@ public class AABB {
      * @return A new AABB that is the result of merging this AABB with the other AABB.
      */
     public AABB merge(AABB other) {
+        if (other == null) {
+            return this;
+        }
         double xMin = Math.min(this.min.getX(), other.min.getX());
         double yMin = Math.min(this.min.getY(), other.min.getY());
         double zMin = Math.min(this.min.getZ(), other.min.getZ());
@@ -76,14 +81,34 @@ public class AABB {
         Point Head = ray.getHead();
 
         for (int i = 0; i < 3; i++) {
-            double o = Head.coord(i);
-            double d = dir.coord(i);
-            double minVal = min.coord(i);
-            double maxVal = max.coord(i);
+            double o, d, minVal, maxVal;
 
-            if (d == 0) {
+            switch (i) {
+                case 0:
+                    o = Head.getX();
+                    d = dir.getX();
+                    minVal = min.getX();
+                    maxVal = max.getX();
+                    break;
+                case 1:
+                    o = Head.getY();
+                    d = dir.getY();
+                    minVal = min.getY();
+                    maxVal = max.getY();
+                    break;
+                case 2:
+                    o = Head.getZ();
+                    d = dir.getZ();
+                    minVal = min.getZ();
+                    maxVal = max.getZ();
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid coordinate index: " + i);
+            }
+
+            if (isZero(d)) {
                 if (o < minVal || o > maxVal)
-                    return false; // הקרן מקבילה לציר ומחוץ לתיבה
+                    return false;
             } else {
                 double t1 = (minVal - o) / d;
                 double t2 = (maxVal - o) / d;
@@ -104,4 +129,18 @@ public class AABB {
 
         return true;
     }
+
+    public Point clamp(Point p) {
+        double x = clamp(p.getX(), min.getX(), max.getX());
+        double y = clamp(p.getY(), min.getY(), max.getY());
+        double z = clamp(p.getZ(), min.getZ(), max.getZ());
+        return new Point(x, y, z);
+    }
+
+    private double clamp(double val, double minVal, double maxVal) {
+        if (val < minVal) return minVal;    // אם val קטן מדי - מחזיר מינימום
+        if (val > maxVal) return maxVal;    // אם val גדול מדי - מחזיר מקסימום
+        return val;                         // אחרת מחזיר את val כפי שהוא
+    }
+
 }
