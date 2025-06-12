@@ -67,38 +67,40 @@ public class AABB {
         return new AABB(new Point(xMin, yMin, zMin), new Point(xMax, yMax, zMax));
     }
 
-    /**
-     * Checks if this AABB intersects with a given ray.
-     *
-     * @param ray The ray to check for intersection with this AABB.
-     * @return True if the ray intersects with the AABB, false otherwise.
-     */
     public boolean intersects(Ray ray) {
+        return rayEntryPoint(ray) != null;
+    }
+
+    public Point rayEntryPoint(Ray ray) {
         double tMin = Double.NEGATIVE_INFINITY;
         double tMax = Double.POSITIVE_INFINITY;
 
         Vector dir = ray.getDirection();
         Point Head = ray.getHead();
 
+        if (contains(Head)) {
+            return Head;
+        }
+
         for (int i = 0; i < 3; i++) {
-            double o, d, minVal, maxVal;
+            double headCor, dirCor, minVal, maxVal;
 
             switch (i) {
                 case 0:
-                    o = Head.getX();
-                    d = dir.getX();
+                    headCor = Head.getX();
+                    dirCor = dir.getX();
                     minVal = min.getX();
                     maxVal = max.getX();
                     break;
                 case 1:
-                    o = Head.getY();
-                    d = dir.getY();
+                    headCor = Head.getY();
+                    dirCor = dir.getY();
                     minVal = min.getY();
                     maxVal = max.getY();
                     break;
                 case 2:
-                    o = Head.getZ();
-                    d = dir.getZ();
+                    headCor = Head.getZ();
+                    dirCor = dir.getZ();
                     minVal = min.getZ();
                     maxVal = max.getZ();
                     break;
@@ -106,12 +108,12 @@ public class AABB {
                     throw new IllegalArgumentException("Invalid coordinate index: " + i);
             }
 
-            if (isZero(d)) {
-                if (o < minVal || o > maxVal)
-                    return false;
+            if (isZero(dirCor)) {
+                if (headCor < minVal || headCor > maxVal)
+                    return null;
             } else {
-                double t1 = (minVal - o) / d;
-                double t2 = (maxVal - o) / d;
+                double t1 = (minVal - headCor) / dirCor;
+                double t2 = (maxVal - headCor) / dirCor;
 
                 if (t1 > t2) {
                     double tmp = t1;
@@ -123,24 +125,17 @@ public class AABB {
                 tMax = Math.min(tMax, t2);
 
                 if (tMin > tMax)
-                    return false;
+                    return null;
             }
         }
 
-        return true;
+        return ray.getPoint(tMin);
     }
 
-    public Point clamp(Point p) {
-        double x = clamp(p.getX(), min.getX(), max.getX());
-        double y = clamp(p.getY(), min.getY(), max.getY());
-        double z = clamp(p.getZ(), min.getZ(), max.getZ());
-        return new Point(x, y, z);
-    }
-
-    private double clamp(double val, double minVal, double maxVal) {
-        if (val < minVal) return minVal;    // אם val קטן מדי - מחזיר מינימום
-        if (val > maxVal) return maxVal;    // אם val גדול מדי - מחזיר מקסימום
-        return val;                         // אחרת מחזיר את val כפי שהוא
+    public boolean contains(Point p) {
+        return p.getX() >= min.getX() && p.getX() <= max.getX() &&
+                p.getY() >= min.getY() && p.getY() <= max.getY() &&
+                p.getZ() >= min.getZ() && p.getZ() <= max.getZ();
     }
 
 }

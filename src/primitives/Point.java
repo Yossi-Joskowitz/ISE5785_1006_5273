@@ -95,8 +95,8 @@ public class Point {
      *
      * @return the x coordinate
      */
-    public int getX() {
-        return (int) coordinates.d1();
+    public double getX() {
+        return coordinates.d1();
     }
 
     /**
@@ -104,8 +104,8 @@ public class Point {
      *
      * @return the y coordinate
      */
-    public int getY() {
-        return (int) coordinates.d2();
+    public double getY() {
+        return coordinates.d2();
     }
 
     /**
@@ -113,8 +113,8 @@ public class Point {
      *
      * @return the z coordinate
      */
-    public int getZ() {
-        return (int) coordinates.d3();
+    public double getZ() {
+        return coordinates.d3();
     }
 
 }

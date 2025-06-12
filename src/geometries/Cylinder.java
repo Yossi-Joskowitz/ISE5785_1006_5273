@@ -159,4 +159,9 @@ public class Cylinder extends Tube {
         this.boundingBox = new AABB(minPoint, maxPoint);
         return boundingBox;
     }
+
+    @Override
+    public boolean isInfinite() {
+        return false;
+    }
 }
