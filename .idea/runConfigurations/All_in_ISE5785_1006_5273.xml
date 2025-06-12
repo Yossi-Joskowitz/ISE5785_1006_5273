@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="All in ISE5785_1006_5273" type="JUnit" factoryName="JUnit" focusToolWindowBeforeRun="true" nameIsGenerated="true" show_console_on_std_out="true">
+    <module name="ISE5785_1006_5273" />
+    <option name="PACKAGE_NAME" value="" />
+    <option name="MAIN_CLASS_NAME" value="" />
+    <option name="METHOD_NAME" value="" />
+    <option name="TEST_OBJECT" value="package" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

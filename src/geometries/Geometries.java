@@ -81,7 +81,8 @@ public class Geometries extends Intersectable {
 
         this.boundingBox = geometries.getFirst().getBoundingBox();
         for (Intersectable geometry : geometries) {
-            this.boundingBox = this.boundingBox.merge(geometry.getBoundingBox());
+            this.boundingBox = this.boundingBox == null ? geometry.getBoundingBox() :
+                    this.boundingBox.merge(geometry.getBoundingBox());
         }
 
         return this.boundingBox;

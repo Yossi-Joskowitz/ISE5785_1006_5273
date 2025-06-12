@@ -349,6 +349,21 @@ public class ShadowComparisonTest {
     }
 
     /**
+     * Integration test for soft shadows in a regular grid..
+     */
+    @Test
+    public void testSoftShadowsRegularGrid() {
+        buildScene();
+        addLights(true);
+        baseCamera
+                .setResolution(800, 600)
+                .setRayTracer(scene, RayTracerType.GRID)
+                .build()
+                .renderImage()
+                .writeToImage("furniture_soft_grid");
+    }
+
+    /**
      * Builds the scene by adding various geometries and lights.
      */
     private void buildScene() {
