@@ -123,7 +123,7 @@ public class Polygon extends Geometry {
     }
 
     @Override
-    public AABB setBoundingBox() {
+    protected AABB setBoundingBox() {
         double minX = vertices.getFirst().getX();
         double minY = vertices.getFirst().getY();
         double minZ = vertices.getFirst().getZ();

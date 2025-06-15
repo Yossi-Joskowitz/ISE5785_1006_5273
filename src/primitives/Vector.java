@@ -122,6 +122,11 @@ public class Vector extends Point {
         return new Vector(this.coordinates.reduce(length()));
     }
 
+    /**
+     * Returns a new vector that is the opposite of this vector.
+     *
+     * @return A new Vector that is the negation of this vector.
+     */
     public Vector getOrthogonal() {
         return isZero(coordinates.d1())
                 ? new Vector(0, -coordinates.d3(), coordinates.d2()).normalize()

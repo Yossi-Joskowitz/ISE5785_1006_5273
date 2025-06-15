@@ -74,7 +74,7 @@ public class Geometries extends Intersectable {
     }
 
     @Override
-    public AABB setBoundingBox() {
+    protected AABB setBoundingBox() {
         if (geometries.isEmpty()) {
             return null;
         }

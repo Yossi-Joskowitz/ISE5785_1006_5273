@@ -52,7 +52,7 @@ public class Sphere extends RadialGeometry {
     }
 
     @Override
-    public AABB setBoundingBox() {
+    protected AABB setBoundingBox() {
         Point minPoint = new Point(
                 center.getX() - radius,
                 center.getY() - radius,

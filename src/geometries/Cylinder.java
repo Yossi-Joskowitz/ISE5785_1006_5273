@@ -144,7 +144,7 @@ public class Cylinder extends Tube {
     }
 
     @Override
-    public AABB setBoundingBox() {
+    protected AABB setBoundingBox() {
         Point minPoint = new Point(
                 Math.min(axis.getHead().getX(), axis.getPoint(height).getX()) - radius,
                 Math.min(axis.getHead().getY(), axis.getPoint(height).getY()) - radius,

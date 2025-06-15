@@ -11,7 +11,14 @@ import scene.Scene;
  */
 public class ShadowComparisonTest {
 
+    /**
+     * Number of samples in each row for soft shadows.
+     */
     private static final int SAMPLES_IN_ROW = 5;
+
+    /**
+     * Radius for basic light sources in the scene.
+     */
     private static final double RADIUS_BASIC = 2;
 
     /**

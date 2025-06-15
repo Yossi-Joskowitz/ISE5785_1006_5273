@@ -51,7 +51,7 @@ public class Triangle extends Polygon {
     }
 
     @Override
-    public AABB setBoundingBox() {
+    protected AABB setBoundingBox() {
         Point minPoint = new Point(
                 Math.min(Math.min(vertices.get(0).getX(), vertices.get(1).getX()), vertices.get(2).getX()),
                 Math.min(Math.min(vertices.get(0).getY(), vertices.get(1).getY()), vertices.get(2).getY()),

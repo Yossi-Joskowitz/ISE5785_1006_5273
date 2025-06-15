@@ -28,6 +28,9 @@ public class RegularGrid {
      */
     private final AABB bigBox;
 
+    /**
+     * The minimum and maximum points of the bounding box.
+     */
     private final Point bigBoxMin, bigBoxMax;
 
     /**
@@ -45,16 +48,17 @@ public class RegularGrid {
      */
     private final double voxelSizeX, voxelSizeY, voxelSizeZ;
 
-    /*
+    /**
      * A small epsilon value used for floating-point comparisons to avoid precision issues.
      */
     private static final double EPSILON = 1e-5;
 
-//    /**
-//     * The size of each voxel in the x, y, and z dimensions.
-//     */
-//    private final double voxelSizeX, voxelSizeY, voxelSizeZ;
-
+    /**
+     * Constructs a RegularGrid from the given geometries.
+     *
+     * @param geometries The geometries to build the grid from.
+     * @throws IllegalArgumentException if the geometries are empty or the bounding box is null.
+     */
     public RegularGrid(Geometries geometries) {
         this.bigBox = geometries.getBoundingBox();
         if (bigBox == null) {
@@ -89,6 +93,12 @@ public class RegularGrid {
         }
     }
 
+    /**
+     * Gets the voxel index for a given point in the grid.
+     *
+     * @param p The point to get the voxel index for.
+     * @return The voxel index corresponding to the point.
+     */
     private VoxelIndex getVoxelIndex(Point p) {
         int ix = (int) Math.floor((p.getX() - bigBoxMin.getX()) / voxelSizeX);
         int iy = (int) Math.floor((p.getY() - bigBoxMin.getY()) / voxelSizeY);
@@ -100,6 +110,12 @@ public class RegularGrid {
                 Math.max(0, Math.min(nz - 1, iz)));
     }
 
+    /**
+     * Traverses the grid with the given ray and returns a list of intersectable geometries.
+     *
+     * @param ray The ray to traverse the grid with.
+     * @return A list of intersectable geometries that the ray intersects.
+     */
     public List<Intersectable> traverse(Ray ray) {
         List<Intersectable> result = new ArrayList<>();
         Set<Intersectable> seen = new HashSet<>();
@@ -160,6 +176,16 @@ public class RegularGrid {
         return result;
     }
 
+    /**
+     * Calculates the next voxel boundary based on the current position and direction of the ray.
+     *
+     * @param minCord    The minimum coordinate of the bounding box in the respective dimension.
+     * @param voxelSize  The size of each voxel in the respective dimension.
+     * @param voxelIndex The index of the current voxel in the respective dimension.
+     * @param cord       The current coordinate of the ray in the respective dimension.
+     * @param direction  The direction of the ray in the respective dimension.
+     * @return The distance to the next voxel boundary, or Double.POSITIVE_INFINITY if the direction is zero.
+     */
     private double nextVoxelBoundary(double minCord, double voxelSize, int voxelIndex, double cord, double direction) {
         return isZero(direction) ? Double.POSITIVE_INFINITY :
                 (direction > 0 ? (minCord + (voxelIndex + 1) * voxelSize - cord) / direction :

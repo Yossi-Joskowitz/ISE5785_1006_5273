@@ -73,7 +73,7 @@ public class Plane extends Geometry {
     }
 
     @Override
-    public AABB setBoundingBox() {
+    protected AABB setBoundingBox() {
         return this.boundingBox;
     }
 

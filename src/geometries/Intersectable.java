@@ -144,7 +144,9 @@ public abstract class Intersectable {
 
     /**
      * Sets the bounding box of the geometry.
+     *
+     * @return The bounding box of the geometry.
      */
-    public abstract AABB setBoundingBox();
+    protected abstract AABB setBoundingBox();
 
 }

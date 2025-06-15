@@ -8,7 +8,16 @@ import scene.Scene;
 
 import java.util.List;
 
+/**
+ * Unit tests for the GridRayTracer class.
+ */
 public class GridRayTracerTest {
+
+    /**
+     * Empty explicit default constructor to make javadoc generator happy
+     */
+    public GridRayTracerTest() {
+    }
 
     /**
      * Scene for the tests

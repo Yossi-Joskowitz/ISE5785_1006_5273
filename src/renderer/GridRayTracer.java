@@ -24,6 +24,11 @@ public class GridRayTracer extends SimpleRayTracer {
      */
     private final List<Intersectable> infiniteGeometries;
 
+    /**
+     * Constructs a GridRayTracer with the specified scene.
+     *
+     * @param scene The scene containing the geometries to be traced.
+     */
     public GridRayTracer(Scene scene) {
         super(scene);
         this.grid = new RegularGrid(scene.geometries);
@@ -39,17 +44,11 @@ public class GridRayTracer extends SimpleRayTracer {
         return super.traceRay(ray);
     }
 
-    /**
-     * Traces a ray through the grid and returns the closest intersection.
-     *
-     * @param ray The ray to trace.
-     * @return The closest intersection or null if no intersection is found.
-     */
     @Override
     protected Intersection findClosestIntersection(Ray ray) {
         List<Intersectable> intersectable = grid.traverse(ray);
         intersectable.addAll(infiniteGeometries);
-        
+
         Geometries geometries = new Geometries(intersectable.toArray(new Intersectable[0]));
         List<Intersection> intersections = geometries.calculateIntersections(ray);
         return intersections == null ? null : ray.findClosestIntersection(intersections);

@@ -67,10 +67,22 @@ public class AABB {
         return new AABB(new Point(xMin, yMin, zMin), new Point(xMax, yMax, zMax));
     }
 
+    /**
+     * Checks if this AABB intersects with a given ray.
+     *
+     * @param ray The ray to check for intersection with this AABB.
+     * @return True if the ray intersects with this AABB, false otherwise.
+     */
     public boolean intersects(Ray ray) {
         return rayEntryPoint(ray) != null;
     }
 
+    /**
+     * Calculates the entry point of a ray into this AABB.
+     *
+     * @param ray The ray to check for entry into this AABB.
+     * @return The entry point of the ray into the AABB, or null if there is no entry point.
+     */
     public Point rayEntryPoint(Ray ray) {
         double tMin = Double.NEGATIVE_INFINITY;
         double tMax = Double.POSITIVE_INFINITY;
@@ -132,6 +144,12 @@ public class AABB {
         return ray.getPoint(tMin);
     }
 
+    /**
+     * Checks if a point is contained within this AABB.
+     *
+     * @param p The point to check.
+     * @return True if the point is within the AABB, false otherwise.
+     */
     public boolean contains(Point p) {
         return p.getX() >= min.getX() && p.getX() <= max.getX() &&
                 p.getY() >= min.getY() && p.getY() <= max.getY() &&
