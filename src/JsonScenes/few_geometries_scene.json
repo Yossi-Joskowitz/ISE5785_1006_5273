@@ -1,0 +1,145 @@
+{
+  "scene": {
+    "name": "Test scene",
+    "background-color": "20 20 40",
+    "ambient-light": {
+      "color": "0 0 50"
+    },
+    "geometries": [
+      {
+        "cylinder": {
+          "axis": {
+            "Head": "0 -350 200",
+            "direction": "0 1 0"
+          },
+          "radius": 70,
+          "height": 300
+        },
+        "emission": "20 20 20",
+        "material": {
+          "kd": "0.3",
+          "ks": "0.6",
+          "ns": 150,
+          "kr": "0.6"
+        }
+      },
+      {
+        "sphere": {
+          "center": "0 0 200",
+          "radius": 50
+        },
+        "emission": "30 30 60",
+        "material": {
+          "kd": "0.2",
+          "ks": "0.5",
+          "ns": 300,
+          "kt": "0.8"
+        }
+      },
+      {
+        "cylinder": {
+          "axis": {
+            "Head": "150 -360 -50",
+            "direction": "0 1 0"
+          },
+          "radius": 50,
+          "height": 320
+        },
+        "emission": "20 20 20",
+        "material": {
+          "kd": "0.3",
+          "ks": "0.6",
+          "ns": 150,
+          "kr": "0.6"
+        }
+      },
+      {
+        "sphere": {
+          "center": "150 0 -50",
+          "radius": 40
+        },
+        "emission": "10 10 10",
+        "material": {
+          "kd": "0.3",
+          "ks": "0.7",
+          "ns": 100,
+          "kr": "0.5"
+        }
+      },
+      {
+        "sphere": {
+          "center": "-100 50 80",
+          "radius": 30
+        },
+        "emission": "0 200 150",
+        "material": {
+          "kd": "0.4",
+          "ks": "0.4",
+          "ns": 80
+        }
+      },
+      {
+        "plane": {
+          "point": "0 0 -1000",
+          "normal": "0 0 1"
+        },
+        "emission": "20 20 20",
+        "material": {
+          "kd": "0.2",
+          "ks": "0.5",
+          "ns": 300,
+          "kr": "1.0"
+        }
+      },
+      {
+        "sphere": {
+          "center": "0 0 200",
+          "radius": 15
+        },
+        "emission": "200 0 100",
+        "material": {
+          "kd": "0.3",
+          "ks": "0.4",
+          "ns": 150
+        }
+      }
+    ],
+    "lights": [
+      {
+        "spot": {
+          "color": "700 300 0",
+          "position": "-200 -200 400",
+          "direction": "1 0.8 -1",
+          "kl": 0.0003,
+          "kq": 5e-07
+        }
+      },
+      {
+        "spot": {
+          "color": "0 400 800",
+          "position": "200 100 300",
+          "direction": "-1 -0.5 -1",
+          "kl": 0.0003,
+          "kq": 5e-07
+        }
+      },
+      {
+        "spot": {
+          "color": "300 400 0",
+          "position": "100 100 300",
+          "direction": "0.2 0.5 -1",
+          "kl": 0.0003,
+          "kq": 5e-07
+        }
+      },
+      {
+        "point": {
+          "color": "200 50 100",
+          "position": "-50 0 500",
+          "kl": 0.0004,
+          "kq": 6e-07
+        }
+      }
+    ]
+  }
+}
