@@ -30,7 +30,7 @@ public class FinalSceneTest {
             .setVpDistance(400)
             .setVpSize(250, 250)
             .setResolution(600, 600)
-            .setDebugPrint(0.01)
+            .setDebugPrint(0.1)
             .build();
 
     /**

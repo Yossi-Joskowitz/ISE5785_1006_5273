@@ -10,8 +10,8 @@
         "point": {
           "position": "0 180 0",
           "color": "200 200 200",
-          "size-of-light": 35,
-          "num-of-samples": 289
+          "size-of-light": 2,
+          "num-of-samples": 25
         }
       },
       {
@@ -20,8 +20,8 @@
           "color": "150 40 40",
           "kl": 0.001,
           "kq": 0.00001,
-          "size-of-light": 35,
-          "num-of-samples": 289
+          "size-of-light": 2,
+          "num-of-samples": 25
         }
       },
       {
@@ -30,8 +30,8 @@
           "color": "150 40 40",
           "kl": 0.001,
           "kq": 0.00001,
-          "size-of-light": 35,
-          "num-of-samples": 289
+          "size-of-light": 2,
+          "num-of-samples": 25
         }
       }
     ],
