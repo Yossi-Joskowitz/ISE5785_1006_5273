@@ -32,12 +32,12 @@ public class SimpleRayTracer extends RayTracerBase {
     /**
      * The minimum value for color calculation.
      */
-    private static final double MIN_CALC_COLOR_K = 0.001;
+    protected static final double MIN_CALC_COLOR_K = 0.001;
 
     /**
      * The minimum value for color calculation.
      */
-    private static final Double3 INITIAL_K = Double3.ONE;
+    protected static final Double3 INITIAL_K = Double3.ONE;
 
     /**
      * Preprocesses the intersection by calculating the normal vector and the dot product with the ray vector.
@@ -132,7 +132,7 @@ public class SimpleRayTracer extends RayTracerBase {
      */
     private Double3 transparency(Intersection intersection) {
         Ray ray = new Ray(intersection.point, intersection.l.scale(-1), intersection.normal);
-        List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
+        List<Intersection> intersections = findIntersections(ray);
         Double3 ktr = INITIAL_K;
         if (intersections == null)
             return ktr;
@@ -227,14 +227,24 @@ public class SimpleRayTracer extends RayTracerBase {
     }
 
     /**
+     * Finds all intersections of a ray with the geometries.
+     *
+     * @param ray The ray to check for intersections.
+     * @return A list of intersections, or an empty list if there are no intersections.
+     */
+    protected List<Intersection> findIntersections(Ray ray) {
+        return scene.geometries.calculateIntersections(ray);
+    }
+
+    /**
      * Finds the closest intersection of a ray with the geometries in the scene.
      *
      * @param ray The ray to check for intersections.
      * @return The closest intersection, or null if there are no intersections.
      */
     protected Intersection findClosestIntersection(Ray ray) {
-        var intersections = scene.geometries.calculateIntersections(ray);
-        return intersections == null ? null : ray.findClosestIntersection(intersections);
+        var intersections = findIntersections(ray);
+        return ray.findClosestIntersection(intersections);
     }
 
     /**

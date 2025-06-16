@@ -1,6 +1,5 @@
 package renderer;
 
-import geometries.Geometries;
 import geometries.Intersectable;
 import geometries.Intersectable.Intersection;
 import primitives.Color;
@@ -45,12 +44,17 @@ public class GridRayTracer extends SimpleRayTracer {
     }
 
     @Override
-    protected Intersection findClosestIntersection(Ray ray) {
+    protected List<Intersection> findIntersections(Ray ray) {
         List<Intersectable> intersectable = grid.traverse(ray);
         intersectable.addAll(infiniteGeometries);
 
-        Geometries geometries = new Geometries(intersectable.toArray(new Intersectable[0]));
-        List<Intersection> intersections = geometries.calculateIntersections(ray);
-        return intersections == null ? null : ray.findClosestIntersection(intersections);
+        List<Intersection> intersections = new LinkedList<>();
+        for (Intersectable inter : intersectable) {
+            List<Intersection> tempIntersections = inter.calculateIntersections(ray);
+            if (tempIntersections != null)
+                intersections.addAll(tempIntersections);
+        }
+
+        return intersections;
     }
 }
