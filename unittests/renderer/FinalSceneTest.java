@@ -37,7 +37,7 @@ public class FinalSceneTest {
      * Renders the final scene using multithreading with a grid ray tracer.
      */
     @Test
-    void renderGridSceneWhitMT() {
+    void renderGridSceneWithMT() {
         Camera gridCamera = Camera.getBuilder(camera)
                 .setMultithreading(-1)
                 .setRayTracer(scene, RayTracerType.GRID)
@@ -52,7 +52,7 @@ public class FinalSceneTest {
      * Renders the final scene using multithreading with a simple ray tracer.
      */
     @Test
-    void renderSimpleSceneWhitMT() {
+    void renderSimpleSceneWithMT() {
         Camera simpleCamera = Camera.getBuilder(camera)
                 .setMultithreading(-1)
                 .setRayTracer(scene, RayTracerType.SIMPLE)

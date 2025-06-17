@@ -27,6 +27,7 @@ public class RegularGrid {
      * The bounding box of the grid.
      */
     private final AABB bigBox;
+    private final List<Intersectable> infiniteGeometries = new LinkedList<>();
 
     /**
      * The minimum and maximum points of the bounding box.
@@ -61,32 +62,32 @@ public class RegularGrid {
      */
     public RegularGrid(Geometries geometries) {
         this.bigBox = geometries.getBoundingBox();
-        if (bigBox == null) {
-            throw new IllegalArgumentException("Cannot build grid from empty geometries.");
-        }
-        this.bigBoxMin = bigBox.getMin();
-        this.bigBoxMax = bigBox.getMax();
+        if (bigBox == null) throw new IllegalArgumentException("Cannot build grid from empty geometries.");
+        this.bigBoxMin = bigBox.min();
+        this.bigBoxMax = bigBox.max();
 
-        List<Intersectable> geometriesList = geometries.getGeometries();
+        var geometriesList = geometries.getGeometries();
         int cubeRoot = (int) Math.ceil(Math.cbrt(geometriesList.size() * 2));
 
         this.nx = this.ny = this.nz = cubeRoot;
-        this.voxelSizeX = (double) (bigBoxMax.getX() - bigBoxMin.getX()) / nx;
-        this.voxelSizeY = (double) (bigBoxMax.getY() - bigBoxMin.getY()) / ny;
-        this.voxelSizeZ = (double) (bigBoxMax.getZ() - bigBoxMin.getZ()) / nz;
+        this.voxelSizeX = (bigBoxMax.getX() - bigBoxMin.getX()) / nx;
+        this.voxelSizeY = (bigBoxMax.getY() - bigBoxMin.getY()) / ny;
+        this.voxelSizeZ = (bigBoxMax.getZ() - bigBoxMin.getZ()) / nz;
 
         for (Intersectable geom : geometriesList) {
             AABB box = geom.getBoundingBox();
-            if (box == null) continue;
+            if (box == null)
+                infiniteGeometries.add(geom);
+            else {
+                VoxelIndex minIdx = getVoxelIndex(box.min());
+                VoxelIndex maxIdx = getVoxelIndex(box.max().subtract(new Vector(EPSILON, EPSILON, EPSILON)));
 
-            VoxelIndex minIdx = getVoxelIndex(box.getMin());
-            VoxelIndex maxIdx = getVoxelIndex(box.getMax().subtract(new Vector(EPSILON, EPSILON, EPSILON)));
-
-            for (int x = minIdx.x; x <= maxIdx.x; x++) {
-                for (int y = minIdx.y; y <= maxIdx.y; y++) {
-                    for (int z = minIdx.z; z <= maxIdx.z; z++) {
-                        VoxelIndex index = new VoxelIndex(x, y, z);
-                        voxelMap.computeIfAbsent(index, key -> new ArrayList<>()).add(geom);
+                for (int x = minIdx.x; x <= maxIdx.x; x++) {
+                    for (int y = minIdx.y; y <= maxIdx.y; y++) {
+                        for (int z = minIdx.z; z <= maxIdx.z; z++) {
+                            VoxelIndex index = new VoxelIndex(x, y, z);
+                            voxelMap.computeIfAbsent(index, key -> new ArrayList<>()).add(geom);
+                        }
                     }
                 }
             }
@@ -113,15 +114,12 @@ public class RegularGrid {
     /**
      * Traverses the grid with the given ray and returns a list of intersectable geometries.
      *
-     * @param ray The ray to traverse the grid with.
+     * @param ray The ray to traverse through the grid.
      * @return A list of intersectable geometries that the ray intersects.
      */
     public List<Intersectable> traverse(Ray ray) {
-        List<Intersectable> result = new ArrayList<>();
-        Set<Intersectable> seen = new HashSet<>();
-
         if (!bigBox.intersects(ray))
-            return result;
+            return List.of();
 
         Point rayStart = bigBox.rayEntryPoint(ray);
         if (rayStart == null) rayStart = ray.getHead();
@@ -145,15 +143,14 @@ public class RegularGrid {
         double tDeltaY = isZero(dy) ? Double.POSITIVE_INFINITY : voxelSizeY / Math.abs(dir.getY());
         double tDeltaZ = isZero(dz) ? Double.POSITIVE_INFINITY : voxelSizeZ / Math.abs(dir.getZ());
 
-        int vix = voxelIndex.x, viy = voxelIndex.y, viz = voxelIndex.z;
+        Set<Intersectable> seen = new HashSet<>();
 
+        int vix = voxelIndex.x, viy = voxelIndex.y, viz = voxelIndex.z;
         while (vix >= 0 && vix < nx && viy >= 0 && viy < ny && viz >= 0 && viz < nz) {
             VoxelIndex current = new VoxelIndex(vix, viy, viz);
-            List<Intersectable> voxelGeometries = voxelMap.get(current);
+            var voxelGeometries = voxelMap.get(current);
             if (voxelGeometries != null)
-                for (Intersectable geom : voxelGeometries)
-                    if (seen.add(geom))
-                        result.add(geom);
+                seen.addAll(voxelGeometries);
 
             if (tMaxX < tMaxY) {
                 if (tMaxX < tMaxZ) {
@@ -173,6 +170,8 @@ public class RegularGrid {
                 }
             }
         }
+        var result = new ArrayList<>(infiniteGeometries);
+        result.addAll(seen);
         return result;
     }
 

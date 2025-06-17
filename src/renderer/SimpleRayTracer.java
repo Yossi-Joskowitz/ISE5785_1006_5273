@@ -113,7 +113,7 @@ public class SimpleRayTracer extends RayTracerBase {
     @SuppressWarnings("unused")
     private boolean unshaded(Intersection intersection) {
         Ray ray = new Ray(intersection.point, intersection.l.scale(-1), intersection.normal);
-        List<Intersection> intersections = scene.geometries.calculateIntersections(ray);
+        List<Intersection> intersections = findIntersections(ray);
         if (intersections == null)
             return true;
         double distance = intersection.light.getDistance(intersection.point);
@@ -132,12 +132,12 @@ public class SimpleRayTracer extends RayTracerBase {
      */
     private Double3 transparency(Intersection intersection) {
         Ray ray = new Ray(intersection.point, intersection.l.scale(-1), intersection.normal);
-        List<Intersection> intersections = findIntersections(ray);
+        var intersections = findIntersections(ray);
         Double3 ktr = INITIAL_K;
         if (intersections == null)
             return ktr;
-        double distance = intersection.light.getDistance(intersection.point);
 
+        double distance = intersection.light.getDistance(intersection.point);
         for (Intersection i : intersections) {
             if (i.point.distance(intersection.point) < distance) {
                 if (ktr.lowerThan(MIN_CALC_COLOR_K))

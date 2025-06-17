@@ -22,15 +22,6 @@ public abstract class Intersectable {
     }
 
     /**
-     * This method checks if the geometry is infinite.
-     *
-     * @return false by default, indicating that the geometry is not infinite.
-     */
-    public boolean isInfinite() {
-        return false;
-    }
-
-    /**
      * A static inner class that represents an intersection on a geometry.
      */
     public static class Intersection {

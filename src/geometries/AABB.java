@@ -6,26 +6,18 @@ import static primitives.Util.isZero;
 
 /**
  * A class representing an Axis-Aligned Bounding Box (AABB).
+ *
+ * @param min The minimum point of the AABB lower-left-back corner.
+ * @param max The maximum point of the AABB upper-right-front corner.
  */
-public class AABB {
-    /**
-     * The minimum point of the AABB lower-left-back corner.
-     */
-    private final Point min;
-    /**
-     * The maximum point of the AABB upper-right-front corner.
-     */
-    private final Point max;
-
+public record AABB(Point min, Point max) {
     /**
      * Constructs an AABB with the specified minimum and maximum points.
      *
      * @param min The minimum point of the AABB.
      * @param max The maximum point of the AABB.
      */
-    public AABB(Point min, Point max) {
-        this.min = min;
-        this.max = max;
+    public AABB {
     }
 
     /**
@@ -33,7 +25,8 @@ public class AABB {
      *
      * @return The minimum point of the AABB.
      */
-    public Point getMin() {
+    @Override
+    public Point min() {
         return min;
     }
 
@@ -42,7 +35,8 @@ public class AABB {
      *
      * @return The maximum point of the AABB.
      */
-    public Point getMax() {
+    @Override
+    public Point max() {
         return max;
     }
 

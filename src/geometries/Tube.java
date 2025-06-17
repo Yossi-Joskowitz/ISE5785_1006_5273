@@ -73,11 +73,6 @@ public class Tube extends RadialGeometry {
     }
 
     @Override
-    public boolean isInfinite() {
-        return true;
-    }
-
-    @Override
     protected AABB setBoundingBox() {
         return this.boundingBox;
     }

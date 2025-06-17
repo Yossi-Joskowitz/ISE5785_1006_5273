@@ -47,8 +47,8 @@ public class Geometries extends Intersectable {
     public List<Intersectable> getGeometries() {
         List<Intersectable> geomtriesList = new LinkedList<>();
         for (Intersectable geometry : geometries) {
-            if (geometry instanceof Geometries) {
-                geomtriesList.addAll(((Geometries) geometry).getGeometries());
+            if (geometry instanceof Geometries composite) {
+                geomtriesList.addAll(composite.getGeometries());
             } else {
                 geomtriesList.add(geometry);
             }
@@ -75,16 +75,12 @@ public class Geometries extends Intersectable {
 
     @Override
     protected AABB setBoundingBox() {
-        if (geometries.isEmpty()) {
-            return null;
-        }
-
-        this.boundingBox = geometries.getFirst().getBoundingBox();
+        this.boundingBox = null;
         for (Intersectable geometry : geometries) {
-            this.boundingBox = this.boundingBox == null ? geometry.getBoundingBox() :
-                    this.boundingBox.merge(geometry.getBoundingBox());
+            this.boundingBox = this.boundingBox == null
+                    ? geometry.getBoundingBox()
+                    : this.boundingBox.merge(geometry.getBoundingBox());
         }
-
         return this.boundingBox;
     }
 }

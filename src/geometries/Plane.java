@@ -74,11 +74,6 @@ public class Plane extends Geometry {
 
     @Override
     protected AABB setBoundingBox() {
-        return this.boundingBox;
-    }
-
-    @Override
-    public boolean isInfinite() {
-        return true;
+        return null;
     }
 }
