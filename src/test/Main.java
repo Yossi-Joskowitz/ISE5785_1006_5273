@@ -1,5 +1,5 @@
-//yossi joskowitz 212061006
-//israel hendlsman 318715273
+//yossi joskowitz
+//israel hendlsman
 package test;
 
 import primitives.*;
